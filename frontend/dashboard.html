@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AR-ISP v2.0 — 2D Motion Graphics Dashboard</title>
+  <style>
+    :root { --bg: #0f1115; --panel: #171a21; --border: rgba(255,255,255,0.10); --text: #f3f1ec; --muted: #9b9ea6; --accent: #c95c3f; --cyan: #00e5ff; --ok: #34d399; --warn: #f59e0b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    a { color: var(--cyan); text-decoration: none; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 60px; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 16px; font-weight: 800; letter-spacing: 0.1em; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .btn { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 12px; }
+    .btn.alt { background: #232833; border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; }
+    .ctitle { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+    .cval { font-size: 22px; font-weight: 800; }
+    .sec { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { color: #f6c945; font-size: 11px; text-transform: uppercase; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(52,211,153,0.12); color: var(--ok); }
+    .badge.warn { background: rgba(245,158,11,0.14); color: var(--warn); }
+    .vid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    video { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #000; }
+    .mono { font-family: Consolas, monospace; font-size: 11px; color: #cbc7be; white-space: pre-wrap; max-height: 200px; overflow: auto; }
+    @media (max-width: 900px) { .sec, .vid-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <div>
+        <div class="brand">AR-ISP v2.0 · 2D MOTION GRAPHICS STUDIO</div>
+        <div class="sub">HyperFrames + Remotion + Motion Design Craft + FFmpeg + Colab GPU Whisper · CS Skill Integrated</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn alt" href="/templates/saas-ui/index.html" target="_blank">SaaS UI</a>
+        <a class="btn alt" href="/templates/dark-tech/index.html" target="_blank">Dark Tech</a>
+        <a class="btn alt" href="/templates/vector-documentary/index.html" target="_blank">Vector Doc</a>
+        <a class="btn alt" href="/templates/bangla-explainer/index.html" target="_blank">Bangla Explainer</a>
+        <button class="btn" id="btn-ref">Refresh</button>
+      </div>
+    </div>
+
+    <div class="grid" id="kpis"></div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div class="ctitle">Rendered Acceptance Videos (Exports)</div>
+      <div class="vid-grid" id="vids"></div>
+    </div>
+
+    <div class="sec">
+      <div class="card">
+        <div class="ctitle">Engines &amp; Dependencies</div>
+        <table id="tbl-comp"><thead><tr><th>Component</th><th>Status</th><th>Detail</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="card">
+        <div class="ctitle">Render Queue</div>
+        <table id="tbl-jobs"><thead><tr><th>Job ID</th><th>Mode</th><th>Status</th><th>Attempts</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="card"><div class="ctitle">Error Log</div><div class="mono" id="err-log"></div></div>
+      <div class="card"><div class="ctitle">Repair History</div><div class="mono" id="rep-log"></div></div>
+    </div>
+  </div>
+  <script>
+    async function load() {
+      const d = await (await fetch('/api/status')).json();
+      const hw = d.hardware || {};
+      const q = d.queue_summary || {};
+      document.getElementById('kpis').innerHTML = `
+        <div class="card"><div class="ctitle">PC Health</div><div class="cval">${hw.status}</div><div class="sub">CPU ${hw.cpu_percent}% · Free RAM ${hw.ram_free_gb}/${hw.ram_total_gb} GB</div></div>
+        <div class="card"><div class="ctitle">Disk Free (C:)</div><div class="cval">${hw.disk_free_gb} GB</div><div class="sub">Zero local AI weights · No Blender</div></div>
+        <div class="card"><div class="ctitle">Master Skill &amp; CS</div><div class="cval">${d.skill_ready ? 'READY' : 'CHECK'}</div><div class="sub">ar-isp: ${d.skill_ready} · CS v2.2.0: ${d.cs_skill_ready}</div></div>
+        <div class="card"><div class="ctitle">Jobs Completed</div><div class="cval">${q.completed || 0} / ${q.total || 0}</div><div class="sub">Failed: ${q.failed || 0} · Pending: ${q.pending || 0}</div></div>
+      `;
+      document.querySelector('#tbl-comp tbody').innerHTML = (d.components || []).map(c =>
+        `<tr><td>${c.name}</td><td><span class="badge ${c.ok ? '' : 'warn'}">${c.status}</span></td><td style="color:var(--muted)">${c.detail}</td></tr>`
+      ).join('');
+      document.querySelector('#tbl-jobs tbody').innerHTML = (d.jobs || []).map(j =>
+        `<tr><td>${j.job_id}</td><td>${j.product_id}</td><td><span class="badge ${j.status === 'completed' ? '' : 'warn'}">${j.status}</span></td><td>${j.attempts}/${j.max_attempts}</td></tr>`
+      ).join('');
+      document.getElementById('vids').innerHTML = (d.exports || []).map(e =>
+        `<div><video controls src="/exports/${encodeURIComponent(e.name)}"></video><div class="sub" style="margin-top:4px;">${e.name} · ${e.size_mb} MB</div></div>`
+      ).join('') || '<div class="sub">No exports yet.</div>';
+      document.getElementById('err-log').textContent = d.error_log || 'None';
+      document.getElementById('rep-log').textContent = d.repair_history || 'None';
+    }
+    document.getElementById('btn-ref').onclick = load;
+    load();
+  </script>
+</body>
+</html>

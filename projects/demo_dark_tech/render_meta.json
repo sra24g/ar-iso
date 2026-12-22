@@ -1,0 +1,25 @@
+{
+  "contract": {
+    "valid": true,
+    "composition_id": "dark-tech-demo",
+    "duration_s": 12.0,
+    "clip_count": 3,
+    "has_timelines_registry": true,
+    "declares_bengali_font": false
+  },
+  "render": {
+    "output": "C:\\ar-isp\\exports\\demo_dark_tech.mp4",
+    "composition_id": "dark-tech-demo",
+    "width": 1280,
+    "height": 720,
+    "fps": 20,
+    "frames": 240,
+    "duration_s": 12.0,
+    "qc_frames": [
+      "C:\\ar-isp\\renders\\qc_frames\\demo_dark_tech\\demo_dark_tech_f0028.jpg",
+      "C:\\ar-isp\\renders\\qc_frames\\demo_dark_tech\\demo_dark_tech_f0108.jpg",
+      "C:\\ar-isp\\renders\\qc_frames\\demo_dark_tech\\demo_dark_tech_f0192.jpg"
+    ]
+  },
+  "qa_passed": true
+}

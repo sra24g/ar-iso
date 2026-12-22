@@ -1,0 +1,66 @@
+{
+  "presets": {
+    "landscape_1080p": {
+      "label": "Landscape 16:9 (1920x1080)",
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "16:9",
+      "video_codec": "libx264",
+      "crf": 18,
+      "preset": "medium",
+      "maxrate": "20M",
+      "bufsize": "40M",
+      "audio_codec": "aac",
+      "audio_bitrate": "320k",
+      "sample_rate": 48000,
+      "pixel_format": "yuv420p"
+    },
+    "vertical_1080x1920": {
+      "label": "Vertical 9:16 (1080x1920)",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "video_codec": "libx264",
+      "crf": 19,
+      "preset": "medium",
+      "maxrate": "14M",
+      "bufsize": "28M",
+      "audio_codec": "aac",
+      "audio_bitrate": "256k",
+      "sample_rate": 48000,
+      "pixel_format": "yuv420p"
+    },
+    "square_1080x1080": {
+      "label": "Square 1:1 (1080x1080)",
+      "width": 1080,
+      "height": 1080,
+      "aspect_ratio": "1:1",
+      "video_codec": "libx264",
+      "crf": 19,
+      "preset": "medium",
+      "maxrate": "14M",
+      "bufsize": "28M",
+      "audio_codec": "aac",
+      "audio_bitrate": "256k",
+      "sample_rate": 48000,
+      "pixel_format": "yuv420p"
+    },
+    "preview_draft": {
+      "label": "Preview Draft (640x360)",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": "16:9",
+      "video_codec": "libx264",
+      "crf": 24,
+      "preset": "fast",
+      "maxrate": "4M",
+      "bufsize": "8M",
+      "audio_codec": "aac",
+      "audio_bitrate": "128k",
+      "sample_rate": 48000,
+      "pixel_format": "yuv420p"
+    }
+  },
+  "supported_durations": [15, 30, 60],
+  "supported_fps": [24, 30, 60]
+}

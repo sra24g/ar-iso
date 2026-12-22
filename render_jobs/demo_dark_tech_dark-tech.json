@@ -1,0 +1,26 @@
+{
+  "job_id": "demo_dark_tech_dark-tech",
+  "project_id": "demo_dark_tech",
+  "product_id": "dark-tech",
+  "scene_id": "main",
+  "engine": "hyperframes_chrome_cdp_ffmpeg",
+  "output_directory": "C:\\ar-isp\\projects\\demo_dark_tech",
+  "frame_start": 1,
+  "frame_end": 240,
+  "duration_seconds": 12,
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 20,
+  "quality_preset": "hd_720p",
+  "chunk_size_frames": 48,
+  "status": "completed",
+  "attempts": 1,
+  "max_attempts": 3,
+  "last_error": null,
+  "worker": "local_chrome_cdp",
+  "created_at": "2026-12-22T16:13:29.709159+00:00",
+  "updated_at": "2026-12-22T16:14:04.463777+00:00",
+  "output_file": "C:\\ar-isp\\exports\\demo_dark_tech.mp4"
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>AR-ISP Mode D — Bangla Educational Explainer</title>
+  <script src="../../assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face {
+      font-family: "Hind Siliguri";
+      src: url("../../assets/fonts/HindSiliguri-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Hind Siliguri";
+      src: url("../../assets/fonts/HindSiliguri-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Hind Siliguri";
+      src: url("../../assets/fonts/HindSiliguri-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Noto Sans Bengali";
+      src: url("../../assets/fonts/NotoSansBengali.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    :root { --cream: #f7f1e3; --beige: #ece1cb; --ink: #1e1b18; --red: #c62828; --yellow: #f6c945; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--cream);
+      font-family: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", sans-serif;
+      color: var(--ink);
+    }
+    #stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: radial-gradient(circle at 80% 18%, #fffaf0 0%, var(--cream) 56%, var(--beige) 100%);
+    }
+    .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(30,27,24,0.08) 1.5px, transparent 1.5px); background-size: 32px 32px; }
+    .clip { position: absolute; inset: 0; }
+    .safe { position: absolute; inset: 46px 66px 118px 66px; }
+    .badge { display: inline-block; background: var(--red); color: #fff; font-weight: 700; font-size: 18px; padding: 7px 18px; border-radius: 999px; }
+    .bn-h1 { font-size: 58px; font-weight: 700; line-height: 1.24; margin-top: 20px; max-width: 720px; }
+    .hl-yellow { background: var(--yellow); padding: 2px 12px; border-radius: 10px; display: inline-block; }
+    .hl-red { color: var(--red); }
+    .bn-sub { font-size: 26px; font-weight: 600; color: #463f38; margin-top: 16px; max-width: 660px; line-height: 1.45; }
+    .steps-row { display: flex; gap: 24px; margin-top: 38px; }
+    .step-card { flex: 1; background: #fffdf8; border: 2.5px solid var(--ink); border-radius: 20px; padding: 24px 22px; box-shadow: 7px 7px 0 var(--ink); }
+    .step-num { width: 46px; height: 46px; border-radius: 50%; background: var(--yellow); border: 2.5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; }
+    .step-title { font-size: 27px; font-weight: 700; margin-top: 14px; line-height: 1.28; }
+    .step-desc { font-size: 19px; color: #4a433b; margin-top: 8px; line-height: 1.42; }
+    /* Bottom Subtitle Strip */
+    .subtitle-strip {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      bottom: 26px;
+      background: rgba(30, 27, 24, 0.94);
+      color: #fff;
+      border-radius: 14px;
+      padding: 13px 26px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    }
+    .subtitle-strip .kw { color: var(--yellow); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="bangla-explainer-demo" data-duration="12">
+    <div class="dots"></div>
+
+    <!-- Scene 1: Bangla Hook + SVG Educator Character -->
+    <div class="clip" data-start="0" data-duration="4.3">
+      <div class="safe" id="bn-s1">
+        <div class="badge bn1">বাংলা শিক্ষামূলক এক্সপ্লেইনার</div>
+        <h1 class="bn-h1 bn1">বাংলাদেশের <span class="hl-yellow">প্রযুক্তি বিপ্লব</span><br />এখন আরও <span class="hl-red">স্বয়ংক্রিয়</span></h1>
+        <p class="bn-sub bn1">হিন্দ শিলিগুড়ি ও নোটো স্যান্স বেঙ্গলি ফন্টে যুক্তবর্ণ ও কাইনেটিক বাংলা টাইপোগ্রাফির নিখুঁত উপস্থাপনা।</p>
+
+        <!-- SVG Friendly Educator Character -->
+        <svg id="bn-char" width="320" height="360" viewBox="0 0 320 360" style="position:absolute;right:0;bottom:0;overflow:visible;">
+          <path d="M 65 205 Q 140 180 215 205 L 236 360 L 44 360 Z" fill="#1e1b18"/>
+          <path d="M 105 200 L 140 265 L 175 200 Z" fill="#f6c945"/>
+          <g id="bn-hand">
+            <path d="M 205 220 Q 245 190 256 144" fill="none" stroke="#c62828" stroke-width="24" stroke-linecap="round"/>
+            <circle cx="256" cy="136" r="15" fill="#e5b08c"/>
+          </g>
+          <rect x="124" y="160" width="32" height="40" rx="8" fill="#d9a17d"/>
+          <circle cx="140" cy="115" r="56" fill="#e5b08c"/>
+          <path d="M 85 110 Q 86 52 142 52 Q 196 52 196 108 Q 168 82 134 82 Q 102 82 85 110 Z" fill="#1e1b18"/>
+          <circle cx="120" cy="112" r="5" fill="#1e1b18"/>
+          <circle cx="160" cy="112" r="5" fill="#1e1b18"/>
+          <path d="M 122 139 Q 140 155 158 139" fill="none" stroke="#1e1b18" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Scene 2: Step-by-Step Bangla Diagram Cards -->
+    <div class="clip" data-start="3.9" data-duration="4.5">
+      <div class="safe" id="bn-s2">
+        <div class="badge bn2">৩টি সহজ ধাপ</div>
+        <h2 class="bn-h1 bn2" style="font-size:46px;max-width:none;">কীভাবে <span class="hl-yellow">ভিডিও তৈরি</span> হয়?</h2>
+        <div class="steps-row">
+          <div class="step-card bcard">
+            <div class="step-num">১</div>
+            <div class="step-title">স্ক্রিপ্ট ও ভয়েসওভার</div>
+            <div class="step-desc">সহজ বাংলা স্ক্রিপ্ট ও অডিও থেকে মূল দৃশ্যগুলো সাজানো হয়।</div>
+          </div>
+          <div class="step-card bcard">
+            <div class="step-num" style="background:var(--red);color:#fff;">২</div>
+            <div class="step-title">স্বয়ংক্রিয় টাইমস্ট্যাম্প</div>
+            <div class="step-desc">কোল্যাব জিপিইউ ব্যবহার করে শব্দভিত্তিক সাবটাইটেল তৈরি হয়।</div>
+          </div>
+          <div class="step-card bcard">
+            <div class="step-num">৩</div>
+            <div class="step-title">এইচডি ভিডিও এক্সপোর্ট</div>
+            <div class="step-desc">নিখুঁত বাংলা যুক্তবর্ণ ও মান যাচাইয়ের পর চূড়ান্ত এমপি৪ তৈরি হয়।</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 3: Bangla Lock-Off -->
+    <div class="clip" data-start="8.1" data-duration="3.9">
+      <div class="safe" id="bn-s3" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+        <div class="badge bn3">AR-ISP বাংলা স্টুডিও</div>
+        <h2 class="bn-h1 bn3" style="font-size:60px;max-width:960px;">দ্রুত, পরিষ্কার এবং <span class="hl-yellow">মানসম্মত</span> শিক্ষামূলক ভিডিও</h2>
+      </div>
+    </div>
+
+    <!-- Synchronized Word-Highlight Subtitle Strip -->
+    <div class="subtitle-strip" id="sub-1">বাংলাদেশের <span class="kw">প্রযুক্তি বিপ্লব</span> এখন সবার হাতের নাগালে।</div>
+    <div class="subtitle-strip" id="sub-2" style="opacity:0;">মাত্র তিনটি ধাপে তৈরি করুন <span class="kw">পেশাদার বাংলা</span> এক্সপ্লেইনার ভিডিও।</div>
+    <div class="subtitle-strip" id="sub-3" style="opacity:0;"><span class="kw">স্বয়ংক্রিয় অ্যানিমেশন</span> ও নিখুঁত যুক্তবর্ণ — তৈরি করুন আত্মবিশ্বাসের সাথে।</div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Scene 1
+    tl.from(".bn1", { opacity: 0, y: 28, scale: 0.94, duration: 0.6, stagger: 0.14, ease: "back.out(1.4)" }, 0.1)
+      .from("#bn-char", { opacity: 0, y: 50, duration: 0.72, ease: "back.out(1.3)" }, 0.35)
+      .to("#bn-hand", { rotation: 16, svgOrigin: "205 220", duration: 0.5, ease: "sine.inOut" }, 1.1)
+      .to("#bn-hand", { rotation: -8, svgOrigin: "205 220", duration: 0.5, ease: "sine.inOut" }, 1.6)
+      .to("#bn-s1", { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 3.85)
+      .to("#sub-1", { opacity: 0, duration: 0.25 }, 3.9);
+
+    // Scene 2
+    tl.to("#sub-2", { opacity: 1, duration: 0.3 }, 4.0)
+      .from(".bn2", { opacity: 0, y: 24, scale: 0.95, duration: 0.55, stagger: 0.12, ease: "power3.out" }, 4.0)
+      .from(".bcard", { opacity: 0, y: 38, scale: 0.92, duration: 0.6, stagger: 0.18, ease: "back.out(1.4)" }, 4.35)
+      .to("#bn-s2", { opacity: 0, scale: 0.96, duration: 0.35, ease: "power2.in" }, 8.0)
+      .to("#sub-2", { opacity: 0, duration: 0.25 }, 8.05);
+
+    // Scene 3
+    tl.to("#sub-3", { opacity: 1, duration: 0.3 }, 8.2)
+      .from(".bn3", { opacity: 0, y: 30, scale: 0.93, duration: 0.65, stagger: 0.16, ease: "back.out(1.4)" }, 8.25);
+
+    window.__timelines["bangla-explainer-demo"] = tl;
+  </script>
+</body>
+</html>

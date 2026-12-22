@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AR-ISP Mode B — Dark Tech Explainer</title>
+  <script src="../../assets/vendor/gsap.min.js"></script>
+  <style>
+    :root { --bg: #050a14; --navy: #0c1729; --cyan: #00e5ff; --gold: #f0c040; --text: #e8f1fb; --muted: #8ea4c2; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); }
+    #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: radial-gradient(circle at 72% 28%, rgba(0,229,255,0.14) 0%, transparent 45%), radial-gradient(circle at 22% 78%, rgba(240,192,64,0.10) 0%, transparent 40%), var(--bg); }
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,229,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.06) 1px, transparent 1px); background-size: 60px 60px; }
+    .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 50%, rgba(2,5,10,0.68) 100%); }
+    .clip { position: absolute; inset: 0; }
+    .safe { position: absolute; inset: 50px 72px; }
+    .tag { display: inline-block; font-family: Consolas, monospace; font-size: 13px; letter-spacing: 0.16em; color: var(--cyan); border: 1px solid rgba(0,229,255,0.45); background: rgba(0,229,255,0.08); padding: 7px 14px; border-radius: 6px; }
+    .title { font-size: 60px; font-weight: 800; line-height: 1.06; margin-top: 22px; }
+    .title .c { color: var(--cyan); text-shadow: 0 0 28px rgba(0,229,255,0.45); }
+    .title .g { color: var(--gold); }
+    .sub { font-size: 21px; color: var(--muted); margin-top: 16px; max-width: 640px; }
+    .glass-card { position: absolute; background: rgba(12,23,41,0.82); border: 1px solid rgba(0,229,255,0.3); border-radius: 18px; padding: 24px; box-shadow: 0 0 40px rgba(0,229,255,0.08); }
+    .node { fill: #0c1729; stroke: #00e5ff; stroke-width: 3; }
+    .node-gold { fill: #19150b; stroke: #f0c040; stroke-width: 3; }
+    .conn { fill: none; stroke: #00e5ff; stroke-width: 3; stroke-dasharray: 260; stroke-dashoffset: 260; }
+    .metric-big { font-size: 52px; font-weight: 800; color: var(--gold); font-family: Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="dark-tech-demo" data-duration="12">
+    <div class="grid"></div>
+
+    <!-- Scene 1: Hero Tech Intro -->
+    <div class="clip" data-start="0" data-duration="4.2">
+      <div class="safe" id="dt-s1">
+        <div class="tag dt1">MODE B · DARK TECH EXPLAINER</div>
+        <h1 class="title dt1">How <span class="c">Autonomous</span><br />Video Pipelines <span class="g">Think</span></h1>
+        <p class="sub dt1">Event-driven scenes, SVG circuit choreography, and cloud-GPU audio preprocessing working as one system.</p>
+        <div class="glass-card dt1-ring" style="right: 0; top: 82px; width: 320px; text-align:center;">
+          <svg width="200" height="200" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(0,229,255,0.16)" stroke-width="10"/>
+            <circle id="ring-prog" cx="100" cy="100" r="82" fill="none" stroke="#00e5ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="515" transform="rotate(-90 100 100)"/>
+            <text x="100" y="108" text-anchor="middle" fill="#f0c040" font-size="38" font-weight="800" font-family="Consolas">99.4%</text>
+          </svg>
+          <div style="font-size:13px;letter-spacing:0.12em;color:var(--muted);margin-top:8px;">FRAME DETERMINISM</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 2: Circuit / Architecture Diagram -->
+    <div class="clip" data-start="3.8" data-duration="4.6">
+      <div class="safe" id="dt-s2">
+        <div class="tag dt2">SYSTEM ARCHITECTURE FLOW</div>
+        <svg width="1120" height="400" viewBox="0 0 1120 400" style="margin-top:40px;">
+          <path class="conn" d="M 210 200 L 420 115" />
+          <path class="conn" d="M 210 200 L 420 285" />
+          <path class="conn" d="M 620 115 L 860 200" />
+          <path class="conn" d="M 620 285 L 860 200" />
+
+          <g class="dnode">
+            <rect class="node" x="30" y="148" width="185" height="104" rx="14"/>
+            <text x="122" y="194" text-anchor="middle" fill="#00e5ff" font-size="18" font-weight="700">SCRIPT + VO</text>
+            <text x="122" y="220" text-anchor="middle" fill="#8ea4c2" font-size="13">Input Layer</text>
+          </g>
+          <g class="dnode">
+            <rect class="node-gold" x="420" y="62" width="210" height="104" rx="14"/>
+            <text x="525" y="108" text-anchor="middle" fill="#f0c040" font-size="18" font-weight="700">COLAB GPU</text>
+            <text x="525" y="134" text-anchor="middle" fill="#8ea4c2" font-size="13">Whisper Timestamps</text>
+          </g>
+          <g class="dnode">
+            <rect class="node" x="420" y="232" width="210" height="104" rx="14"/>
+            <text x="525" y="278" text-anchor="middle" fill="#00e5ff" font-size="18" font-weight="700">HYPERFRAMES</text>
+            <text x="525" y="304" text-anchor="middle" fill="#8ea4c2" font-size="13">SVG + GSAP Engine</text>
+          </g>
+          <g class="dnode">
+            <rect class="node-gold" x="855" y="148" width="215" height="104" rx="14"/>
+            <text x="962" y="194" text-anchor="middle" fill="#f0c040" font-size="18" font-weight="700">1080p MP4</text>
+            <text x="962" y="220" text-anchor="middle" fill="#8ea4c2" font-size="13">FFmpeg + Auto QA</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Scene 3: Telemetry Outro -->
+    <div class="clip" data-start="8.1" data-duration="3.9">
+      <div class="safe" id="dt-s3" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+        <div class="tag dt3">ZERO LOCAL AI BLOAT · GPU SMART</div>
+        <h2 class="title dt3" style="font-size:62px;">Precision <span class="c">Explainers</span><br />Built for <span class="g">Real Velocity</span></h2>
+        <div class="metric-big dt3" style="margin-top:26px;">AR-ISP v2.0</div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.from(".dt1", { opacity: 0, y: 30, scale: 0.94, duration: 0.65, stagger: 0.14, ease: "power3.out" }, 0.1)
+      .from(".dt1-ring", { opacity: 0, scale: 0.88, y: 24, duration: 0.7, ease: "back.out(1.4)" }, 0.45)
+      .to("#ring-prog", { strokeDashoffset: 32, duration: 1.5, ease: "power3.out" }, 0.65)
+      .to("#dt-s1", { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 3.75);
+
+    tl.from(".dt2", { opacity: 0, x: -24, duration: 0.5, ease: "power3.out" }, 3.95)
+      .from(".dnode", { opacity: 0, scale: 0.85, y: 20, duration: 0.55, stagger: 0.18, ease: "back.out(1.5)" }, 4.2)
+      .to(".conn", { strokeDashoffset: 0, duration: 0.75, stagger: 0.22, ease: "power2.out" }, 4.75)
+      .to("#dt-s2", { opacity: 0, scale: 0.95, duration: 0.35, ease: "power2.in" }, 7.95);
+
+    tl.from(".dt3", { opacity: 0, y: 30, scale: 0.92, duration: 0.65, stagger: 0.15, ease: "back.out(1.4)" }, 8.25);
+
+    window.__timelines["dark-tech-demo"] = tl;
+  </script>
+</body>
+</html>

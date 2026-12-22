@@ -1,0 +1,22 @@
+{
+  "job_id": "job_001",
+  "project_id": "perfume_luxury_001",
+  "product_id": "prod_perfume_001",
+  "scene_id": "scene_hero",
+  "engine": "python_webgl_ffmpeg",
+  "mode": "cloud_first_lightweight",
+  "target_runtime": "local_or_colab",
+  "output_directory": "renders/perfume_luxury_001/preview",
+  "duration_seconds": 15,
+  "resolution": [1280, 720],
+  "fps": 24,
+  "quality_preset": "preview",
+  "chunk_size_frames": 48,
+  "status": "pending",
+  "attempts": 0,
+  "max_attempts": 3,
+  "last_error": null,
+  "worker": null,
+  "created_at": "2026-12-22T00:00:00Z",
+  "updated_at": "2026-12-22T00:00:00Z"
+}

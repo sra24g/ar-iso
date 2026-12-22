@@ -1,0 +1,101 @@
+# AR-ISP Cloud-First AI & 3D Tool Registry
+# Local machine: Intel i3-5005U, 12 GB RAM (~3.8 GB free), Intel HD 5500, ~15.5 GB free disk.
+# POLICY: NO local Blender, NO local heavy AI model downloads, NO unapproved paid APIs.
+
+version: "2.0"
+architecture: "cloud_first_lightweight_webgl"
+policy:
+  install_blender: false
+  local_auto_install_ai: false
+  require_colab_gpu_for_ai: true
+  require_user_approval_for_paid_api: true
+  max_simultaneous_cloud_models: 1
+
+engines:
+  - id: threejs_webgl
+    name: Three.js + WebGL Procedural Engine
+    category: 3d_rendering_and_preview
+    website: https://threejs.org/
+    license: MIT (Free for commercial use)
+    runtime: browser_webgl_local
+    local_compatible: true
+    hardware_tuning:
+      max_pixel_ratio: 1.5
+      preview_resolution: [1280, 720]
+      max_particles: 80
+      shadow_map_size: 512
+      adaptive_fps_target: 24
+    status: active_primary
+
+  - id: gsap_motion
+    name: GSAP (GreenSock Animation Platform)
+    category: timeline_and_motion_graphics
+    website: https://gsap.com/
+    license: Standard free license (verify commercial terms for paid SaaS resale)
+    runtime: browser_js
+    local_compatible: true
+    status: active_primary
+
+  - id: spline_web
+    name: Spline 3D (Browser Editor)
+    category: interactive_3d_authoring
+    website: https://spline.design/
+    license: Free tier (mandatory watermark on web embeds; max 2 variables; API/webhooks & code export gated on Pro)
+    runtime: browser_cloud_ui
+    local_compatible: true
+    automation_limitations: "No free headless render API; cannot transfer GPU rendering to Google Colab. Export .glb manually and load in Three.js for watermark-free pipelines."
+    status: optional_authoring
+
+  - id: remotion_video
+    name: Remotion (React Video Composition)
+    category: programmatic_video_composition
+    website: https://www.remotion.dev/
+    license: "Free for individuals & companies with <= 3 people (commercial allowed). Teams of 4+ require paid Company License ($25/seat/mo Creators or $0.01/render Automators, $100/mo min)."
+    runtime: node_local_or_cloud
+    local_compatible: true
+    status: supported_optional
+    notes: "Use existing AR-ISP Python/Three.js/FFmpeg renderer directly when minimizing disk usage; scaffold Remotion project on demand for React template commercials."
+
+cloud_ai_models:
+  - id: real_esrgan
+    name: Real-ESRGAN (Image Enhancement)
+    repository: https://github.com/xinntao/Real-ESRGAN
+    license: BSD-3-Clause (commercial OK)
+    min_vram_gb: 4
+    runtime: colab_gpu
+    local_compatible: false
+    status: registered_optional
+    api_cost: "$0 on Colab Free GPU"
+
+  - id: sdxl_base
+    name: Stable Diffusion XL Base 1.0 (Backdrop / Texture Generation)
+    repository: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0
+    license: CreativeML Open RAIL++-M (verify commercial terms)
+    min_vram_gb: 8
+    recommended_vram_gb: 12
+    runtime: colab_gpu
+    local_compatible: false
+    status: registered_optional
+    api_cost: "$0 on Colab Free GPU (requires ~7 GB VRAM; use fp16 + cpu_offload)"
+
+  - id: comfyui_cloud
+    name: ComfyUI (Cloud Workflow Engine)
+    repository: https://github.com/comfyanonymous/ComfyUI
+    license: GPL-3.0
+    min_vram_gb: 6
+    recommended_vram_gb: 12
+    runtime: colab_gpu
+    local_compatible: false
+    status: registered_optional
+    api_cost: "$0 on Colab Free GPU (manual start; no unauthorized persistent tunnels)"
+
+  - id: triposr_cloud
+    name: TripoSR (Image-to-3D GLB Export)
+    repository: https://github.com/VAST-AI-Research/TripoSR
+    license: MIT (commercial OK)
+    min_vram_gb: 6
+    recommended_vram_gb: 8
+    runtime: colab_gpu
+    local_compatible: false
+    status: registered_optional
+    notes: "Use for organic shapes only; export GLB into Three.js. Prefer parametric 3D or 2.5D presentation to protect brand logos."

@@ -1,0 +1,25 @@
+{
+  "contract": {
+    "valid": true,
+    "composition_id": "bangla-explainer-demo",
+    "duration_s": 12.0,
+    "clip_count": 3,
+    "has_timelines_registry": true,
+    "declares_bengali_font": true
+  },
+  "render": {
+    "output": "C:\\ar-isp\\exports\\demo_bangla_explainer.mp4",
+    "composition_id": "bangla-explainer-demo",
+    "width": 1280,
+    "height": 720,
+    "fps": 20,
+    "frames": 240,
+    "duration_s": 12.0,
+    "qc_frames": [
+      "C:\\ar-isp\\renders\\qc_frames\\demo_bangla_explainer\\demo_bangla_explainer_f0028.jpg",
+      "C:\\ar-isp\\renders\\qc_frames\\demo_bangla_explainer\\demo_bangla_explainer_f0108.jpg",
+      "C:\\ar-isp\\renders\\qc_frames\\demo_bangla_explainer\\demo_bangla_explainer_f0192.jpg"
+    ]
+  },
+  "qa_passed": true
+}

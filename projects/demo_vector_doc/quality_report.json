@@ -1,0 +1,55 @@
+{
+  "file": "C:\\ar-isp\\exports\\demo_vector_doc.mp4",
+  "exists": true,
+  "passed": true,
+  "checks": {
+    "file_exists": true,
+    "non_empty": true,
+    "has_video_stream": true,
+    "has_audio_stream": true,
+    "resolution_match": true,
+    "fps_match": true,
+    "duration_match": true,
+    "no_long_black_frames": true,
+    "audio_no_clipping": true,
+    "audio_audible": true,
+    "clean_decode": true
+  },
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "20/1",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "12.000000",
+      "size": "1203008",
+      "bit_rate": "802005"
+    }
+  },
+  "black_segments": [],
+  "max_volume_db": -4.2,
+  "decode_errors": "",
+  "size_bytes": 1203008,
+  "size_mb": 1.147,
+  "duration_s": 12.0,
+  "width": 1280,
+  "height": 720,
+  "fps": 20.0
+}

@@ -1,0 +1,14 @@
+{
+  "project_id": "project_template_001",
+  "product_name": "Product Name",
+  "brand_name": "Brand Name",
+  "category": "perfume_bottle",
+  "product_image": null,
+  "style": "luxury_cinematic",
+  "duration_seconds": 15,
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tagline": "Crafted for timeless presence.",
+  "include_voiceover": false,
+  "audio_style": "luxury_ambient"
+}
