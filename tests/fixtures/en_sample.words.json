@@ -1,0 +1,31 @@
+{
+  "language": "en",
+  "segments": [
+    { "start": 0.2, "end": 3.2, "text": "Launch smarter and ship faster with code." },
+    { "start": 3.5, "end": 6.8, "text": "Automated motion cards sync to every beat." },
+    { "start": 7.1, "end": 10.2, "text": "Crisp vertical and widescreen ready for publish." }
+  ],
+  "words": [
+    { "word": "Launch", "start": 0.2, "end": 0.7 },
+    { "word": "smarter", "start": 0.75, "end": 1.2 },
+    { "word": "and", "start": 1.25, "end": 1.45 },
+    { "word": "ship", "start": 1.5, "end": 1.9 },
+    { "word": "faster", "start": 1.95, "end": 2.4 },
+    { "word": "with", "start": 2.45, "end": 2.7 },
+    { "word": "code.", "start": 2.75, "end": 3.2 },
+    { "word": "Automated", "start": 3.5, "end": 4.15 },
+    { "word": "motion", "start": 4.2, "end": 4.65 },
+    { "word": "cards", "start": 4.7, "end": 5.15 },
+    { "word": "sync", "start": 5.2, "end": 5.6 },
+    { "word": "to", "start": 5.65, "end": 5.85 },
+    { "word": "every", "start": 5.9, "end": 6.3 },
+    { "word": "beat.", "start": 6.35, "end": 6.8 },
+    { "word": "Crisp", "start": 7.1, "end": 7.55 },
+    { "word": "vertical", "start": 7.6, "end": 8.2 },
+    { "word": "and", "start": 8.25, "end": 8.45 },
+    { "word": "widescreen", "start": 8.5, "end": 9.15 },
+    { "word": "ready", "start": 9.2, "end": 9.55 },
+    { "word": "for", "start": 9.6, "end": 9.8 },
+    { "word": "publish.", "start": 9.85, "end": 10.25 }
+  ]
+}

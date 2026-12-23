@@ -2,123 +2,211 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AR-ISP Mode A — SaaS UI-Card Motion Graphics</title>
+  <title>AR-ISP v2.2 Mode A — SaaS UI-Card Motion Graphics</title>
   <script src="../../assets/vendor/gsap.min.js"></script>
   <style>
-    :root { --terracotta: #c95c3f; --cream: #f6f0e6; --charcoal: #1e1c1f; --sand: #e7ddd0; --sage: #3c6e63; }
+    :root { --terracotta: #c95c3f; --cream: #f6f0e6; --charcoal: #1e1c1f; --sand: #e7ddd0; --sage: #3c6e63; --yellow: #f6c945; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { width: 1280px; height: 720px; overflow: hidden; background: var(--cream); font-family: "Segoe UI", system-ui, sans-serif; color: var(--charcoal); }
+    html, body { background: var(--cream); font-family: "Segoe UI", system-ui, sans-serif; color: var(--charcoal); overflow: hidden; }
     #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: radial-gradient(circle at 18% 15%, #fff8ee 0%, var(--cream) 55%, #eadfcc 100%); }
-    .bg-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(30,28,31,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(30,28,31,0.045) 1px, transparent 1px); background-size: 48px 48px; }
-    .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 56%, rgba(30,28,31,0.14) 100%); }
-    .clip { position: absolute; inset: 0; }
-    .safe { position: absolute; inset: 48px 68px; }
-    .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--charcoal); color: var(--cream); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; padding: 8px 16px; border-radius: 999px; text-transform: uppercase; }
-    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); }
-    .hero-title { font-size: 62px; font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; margin-top: 22px; }
-    .hero-title span { color: var(--terracotta); }
-    .hero-sub { font-size: 22px; color: #534e49; margin-top: 16px; max-width: 680px; }
-    .card { position: absolute; background: #fffdf9; border: 1.5px solid rgba(30,28,31,0.1); border-radius: 20px; box-shadow: 0 22px 48px rgba(30,28,31,0.10); padding: 24px; }
-    .kpi-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #7a736b; text-transform: uppercase; }
-    .kpi-val { font-size: 46px; font-weight: 800; color: var(--charcoal); margin-top: 6px; }
-    .kpi-delta { font-size: 14px; font-weight: 700; color: var(--sage); margin-top: 4px; }
-    .terminal { background: var(--charcoal); color: #f1ebe2; border-radius: 18px; padding: 22px 26px; font-family: Consolas, monospace; font-size: 17px; box-shadow: 0 26px 54px rgba(30,28,31,0.22); }
-    .term-dots { display: flex; gap: 7px; margin-bottom: 14px; }
-    .term-dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
-    .bar-wrap { display: flex; align-items: flex-end; gap: 18px; height: 170px; margin-top: 20px; }
-    .bar { width: 46px; border-radius: 10px 10px 4px 4px; background: var(--sand); transform-origin: bottom center; }
+    .bg-grid { position: absolute; inset: -60px; background-image: linear-gradient(rgba(30,28,31,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(30,28,31,0.05) 1px, transparent 1px); background-size: 48px 48px; }
+    .bg-blob { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(18px); opacity: 0.28; }
+    .bg-blob.b1 { width: 320px; height: 320px; background: var(--terracotta); top: -70px; right: -50px; }
+    .bg-blob.b2 { width: 260px; height: 260px; background: var(--yellow); bottom: 60px; left: -60px; }
+    .float-icon { position: absolute; pointer-events: none; opacity: 0.22; }
+    .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 56%, rgba(30,28,31,0.14) 100%); z-index: 20; }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+
+    /* 16:9: 1280x720 scaled 1.5x -> 1920x1080 (Headline 58px=87px, Body 21px=31.5px) */
+    .safe { position: absolute; inset: 46px 78px 118px 78px; display: flex; flex-direction: column; justify-content: center; }
+    /* 9:16: 720x1280 scaled 1.5x -> 1080x1920 (Top 200px free=134px, Bottom 350px free=234px, Cards ~90% width) */
+    .is-vertical .safe { inset: 144px 46px 380px 46px; justify-content: space-between; }
+
+    .pill { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: var(--charcoal); color: var(--cream); font-size: 16px; font-weight: 700; letter-spacing: 0.1em; padding: 9px 18px; border-radius: 999px; text-transform: uppercase; }
+    .is-vertical .pill { font-size: 20px; padding: 10px 22px; }
+    .pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--terracotta); }
+
+    .hero-row { display: flex; align-items: center; gap: 40px; margin-top: 22px; }
+    .is-vertical .hero-row { flex-direction: column; gap: 30px; margin-top: 20px; align-items: stretch; }
+    .hero-left { flex: 1.25; }
+
+    .hero-title { font-size: 62px; font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; }
+    .is-vertical .hero-title { font-size: 64px; line-height: 1.06; }
+    .hero-title span.ac { color: var(--terracotta); }
+
+    .hero-sub { font-size: 22px; color: #4a453f; margin-top: 18px; line-height: 1.38; font-weight: 500; }
+    .is-vertical .hero-sub { font-size: 31px; line-height: 1.34; margin-top: 20px; }
+
+    .card { background: #fffdf9; border: 2px solid rgba(30,28,31,0.12); border-radius: 22px; box-shadow: 0 24px 52px rgba(30,28,31,0.11); padding: 28px; }
+    .s1-card { flex: 0.92; }
+    .is-vertical .s1-card { width: 100%; padding: 32px; }
+
+    .kpi-label { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; color: #6e675e; text-transform: uppercase; }
+    .is-vertical .kpi-label { font-size: 22px; }
+    .kpi-val { font-size: 62px; font-weight: 800; color: var(--charcoal); margin-top: 6px; line-height: 1.05; }
+    .is-vertical .kpi-val { font-size: 68px; }
+    .kpi-delta { font-size: 20px; font-weight: 700; color: var(--sage); margin-top: 8px; }
+    .is-vertical .kpi-delta { font-size: 28px; }
+
+    .s2-grid { display: flex; gap: 30px; margin-top: 24px; align-items: stretch; flex: 1; }
+    .is-vertical .s2-grid { flex-direction: column; gap: 26px; margin-top: 18px; }
+    .s2-card { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-h { font-size: 30px; font-weight: 800; margin-top: 8px; }
+    .is-vertical .card-h { font-size: 34px; }
+
+    .terminal { flex: 1; background: var(--charcoal); color: #f1ebe2; border-radius: 22px; padding: 28px 30px; font-family: Consolas, monospace; font-size: 21px; line-height: 1.5; box-shadow: 0 26px 54px rgba(30,28,31,0.22); display: flex; flex-direction: column; justify-content: center; }
+    .is-vertical .terminal { font-size: 26px; padding: 26px 26px; }
+    .term-dots { display: flex; gap: 8px; margin-bottom: 16px; }
+    .term-dots i { width: 13px; height: 13px; border-radius: 50%; display: block; }
+
+    .bar-wrap { display: flex; align-items: flex-end; gap: 18px; height: 220px; margin-top: 18px; }
+    .is-vertical .bar-wrap { height: 190px; }
+    .bar { flex: 1; border-radius: 12px 12px 4px 4px; background: var(--sand); transform-origin: bottom center; }
     .bar.accent { background: var(--terracotta); }
-    .end-badge { background: var(--terracotta); color: #fff; padding: 14px 32px; border-radius: 999px; font-size: 20px; font-weight: 700; display: inline-block; margin-top: 26px; }
+
+    .end-badge { background: var(--terracotta); color: #fff; padding: 18px 42px; border-radius: 999px; font-size: 28px; font-weight: 800; display: inline-block; margin-top: 28px; }
+    .is-vertical .end-badge { font-size: 34px; padding: 20px 44px; }
+
+    /* Subtitles: max 2 lines, single word highlight, 9:16 min 52px output (36px CSS = 54px output) */
+    .subtitle-strip {
+      position: absolute; left: 96px; right: 96px; bottom: 26px;
+      background: rgba(30,28,31,0.94); color: #fff; border-radius: 16px;
+      padding: 12px 26px; text-align: center; font-size: 24px; font-weight: 700;
+      line-height: 1.32; z-index: 25; overflow: hidden;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    }
+    .is-vertical .subtitle-strip { left: 36px; right: 36px; bottom: 242px; font-size: 36px; line-height: 1.24; padding: 14px 20px; }
+    .sub-w { display: inline-block; padding: 1px 5px; border-radius: 7px; color: #ddd8cf; }
+    .sub-w.past { color: #fff; }
+    .sub-w.active { background: var(--yellow); color: #1e1c1f; font-weight: 800; }
   </style>
 </head>
 <body>
-  <div id="stage" data-composition-id="saas-ui-demo" data-duration="12">
-    <div class="bg-grid"></div>
+  <div id="stage" data-composition-id="saas-ui-demo" data-duration="10.85">
+    <div class="bg-grid" id="bg-grid"></div>
+    <div class="bg-blob b1" id="blob1"></div>
+    <div class="bg-blob b2" id="blob2"></div>
+    <svg class="float-icon" id="fi1" width="64" height="64" viewBox="0 0 64 64" style="top:90px;left:560px;"><rect x="10" y="10" width="44" height="44" rx="12" fill="none" stroke="#c95c3f" stroke-width="5"/></svg>
+    <svg class="float-icon" id="fi2" width="54" height="54" viewBox="0 0 54 54" style="bottom:170px;right:70px;"><polygon points="27,4 50,46 4,46" fill="none" stroke="#1e1c1f" stroke-width="5"/></svg>
 
-    <!-- Scene 1: Kinetic Hook + Floating Metric Card -->
-    <div class="clip" data-start="0" data-duration="4.2">
-      <div class="safe" id="s1">
-        <div class="pill s1-item"><span class="dot"></span>AR-ISP · MODE A · SAAS UI MOTION</div>
-        <h1 class="hero-title s1-item">Launch Smarter.<br />Ship <span>10× Faster.</span></h1>
-        <p class="hero-sub s1-item">Automated UI-card storytelling built for product launches, SaaS dashboards, and modern explainer films.</p>
-
-        <div class="card s1-card" style="right: 0; top: 90px; width: 390px;">
-          <div class="kpi-label">Monthly Active Workspaces</div>
-          <div class="kpi-val" id="kpi-num">0</div>
-          <div class="kpi-delta">▲ +318% Quarter over Quarter</div>
-          <div style="margin-top:16px;height:10px;border-radius:999px;background:#ece4d8;overflow:hidden;">
-            <div id="kpi-bar" style="width:82%;height:100%;background:var(--terracotta);transform-origin:left;"></div>
+    <!-- Scene 1 -->
+    <div class="clip" id="c1" data-start="0" data-duration="4.0" data-transition="none">
+      <div class="cam" id="cam1">
+        <div class="safe">
+          <div class="pill s1-item"><span class="dot" id="live-dot"></span>AR-ISP v2.2 · SAAS UI</div>
+          <div class="hero-row">
+            <div class="hero-left">
+              <h1 class="hero-title s1-words">Launch Smarter.<br />Ship <span class="ac">10× Faster.</span></h1>
+              <p class="hero-sub s1-item">Automated UI-card storytelling crafted for product launches and modern explainer videos.</p>
+            </div>
+            <div class="card s1-card">
+              <div class="kpi-label">Active Workspaces</div>
+              <div class="kpi-val" id="kpi-num">0</div>
+              <div class="kpi-delta">▲ +318% Quarter Growth</div>
+              <div style="margin-top:20px;height:14px;border-radius:999px;background:#ece4d8;overflow:hidden;">
+                <div id="kpi-bar" style="width:88%;height:100%;background:var(--terracotta);transform-origin:left;"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Scene 2: Dashboard Chart + Terminal Window -->
-    <div class="clip" data-start="3.8" data-duration="4.6">
-      <div class="safe" id="s2">
-        <div class="pill s2-item"><span class="dot"></span>LIVE ANALYTICS &amp; AUTOMATION</div>
-        <div class="card s2-card" style="left: 0; top: 76px; width: 540px; height: 340px;">
-          <div class="kpi-label">Pipeline Throughput (Videos / Week)</div>
-          <div style="font-size:26px;font-weight:800;margin-top:6px;">Automated Render Growth</div>
-          <div class="bar-wrap">
-            <div class="bar" style="height:36%;"></div>
-            <div class="bar" style="height:52%;"></div>
-            <div class="bar" style="height:46%;"></div>
-            <div class="bar" style="height:68%;"></div>
-            <div class="bar" style="height:82%;"></div>
-            <div class="bar accent" style="height:100%;"></div>
+    <!-- Scene 2 (slide transition) -->
+    <div class="clip" id="c2" data-start="3.5" data-duration="4.0" data-transition="slide">
+      <div class="cam" id="cam2">
+        <div class="safe">
+          <div class="pill s2-item"><span class="dot"></span>LIVE ANALYTICS &amp; AUTOMATION</div>
+          <div class="s2-grid">
+            <div class="card s2-card">
+              <div>
+                <div class="kpi-label">Pipeline Throughput</div>
+                <div class="card-h">Automated Render Growth</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="height:36%;"></div>
+                <div class="bar" style="height:54%;"></div>
+                <div class="bar" style="height:46%;"></div>
+                <div class="bar" style="height:70%;"></div>
+                <div class="bar" style="height:84%;"></div>
+                <div class="bar accent" style="height:100%;"></div>
+              </div>
+            </div>
+            <div class="terminal s2-term">
+              <div class="term-dots"><i style="background:#e06c5b"></i><i style="background:#e5b557"></i><i style="background:#65a87a"></i></div>
+              <div class="tline" style="color:#f6c945;">$ ar-isp render --mode saas-ui</div>
+              <div class="tline" style="margin-top:12px;">✓ HyperFrames contract valid</div>
+              <div class="tline" style="margin-top:12px;">✓ Transitions + SFX synced</div>
+              <div class="tline" style="margin-top:12px;color:#7ed6a7;">✓ 30fps MP4 Exported · PASS</div>
+            </div>
           </div>
-        </div>
-
-        <div class="terminal s2-term" style="position:absolute;right:0;top:120px;width:540px;">
-          <div class="term-dots">
-            <i style="background:#e06c5b"></i><i style="background:#e5b557"></i><i style="background:#65a87a"></i>
-          </div>
-          <div class="tline" style="color:#d99a83;">$ ar-isp render --mode saas-ui</div>
-          <div class="tline" style="margin-top:8px;">✓ Validating HyperFrames contract...</div>
-          <div class="tline" style="margin-top:8px;">✓ Spring easing + stagger verified</div>
-          <div class="tline" style="margin-top:8px;color:#7ed6a7;">✓ Exported 1080p MP4 · QA PASS</div>
         </div>
       </div>
     </div>
 
-    <!-- Scene 3: Brand Lock-Off -->
-    <div class="clip" data-start="8.1" data-duration="3.9">
-      <div class="safe" id="s3" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
-        <div class="pill s3-item"><span class="dot"></span>HYPERFRAMES + REMOTION + FFMPEG</div>
-        <h2 class="hero-title s3-item" style="font-size:66px;max-width:900px;">Turn Any Idea Into<br /><span>Crisp Motion Graphics</span></h2>
-        <div class="end-badge s3-item">AR-ISP · Studio Ready</div>
+    <!-- Scene 3 (wipe transition) -->
+    <div class="clip" id="c3" data-start="7.1" data-duration="4.0" data-transition="wipe">
+      <div class="cam" id="cam3">
+        <div class="safe" style="align-items:center;text-align:center;justify-content:center;">
+          <div class="pill s3-item" style="align-self:center;"><span class="dot"></span>HYPERFRAMES + FFMPEG</div>
+          <h2 class="hero-title s3-words" style="margin-top:26px;max-width:980px;">Turn Any Idea Into<br /><span class="ac">Motion Graphics</span></h2>
+          <div class="end-badge s3-item">AR-ISP v2.2 · Ready</div>
+        </div>
       </div>
     </div>
 
     <div class="vignette"></div>
   </div>
 
+  <script src="../../assets/vendor/arisp_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const [sc0, sc1, sc2] = ARISP.scenes;
     const tl = gsap.timeline({ paused: true });
 
-    // Scene 1: staggered 3-property entrances + counter + fast exit
-    tl.from(".s1-item", { opacity: 0, y: 34, scale: 0.94, duration: 0.65, stagger: 0.14, ease: "back.out(1.4)" }, 0.1)
-      .from(".s1-card", { opacity: 0, y: 42, scale: 0.90, duration: 0.75, ease: "power3.out" }, 0.45)
-      .from("#kpi-bar", { scaleX: 0, duration: 1.1, ease: "power3.out" }, 0.7)
+    // Background shapes, grid & floating icons always alive
+    tl.to("#bg-grid", { x: -48, y: -48, duration: ARISP.duration, ease: "none" }, 0)
+      .to("#blob1", { x: -55, y: 45, scale: 1.15, duration: ARISP.duration, ease: "sine.inOut" }, 0)
+      .to("#blob2", { x: 60, y: -40, scale: 1.2, duration: ARISP.duration, ease: "sine.inOut" }, 0)
+      .to("#fi1", { rotation: 180, y: 30, duration: ARISP.duration, ease: "none" }, 0)
+      .to("#fi2", { rotation: -140, y: -35, duration: ARISP.duration, ease: "none" }, 0)
+      .to("#live-dot", { scale: 1.5, duration: 0.5, yoyo: true, repeat: Math.ceil(ARISP.duration / 0.5), ease: "sine.inOut" }, 0);
+
+    // Scene 1: visible 100% -> 108% camera push-in
+    const s1Words = ARISP.splitWordsInNode(document.querySelector(".s1-words"));
+    ARISP.sceneIn(tl, "#c1", sc0.start, "none");
+    ARISP.cameraPush(tl, "#cam1", sc0.start, sc0.end + 0.4, { z0: 1.0, z1: 1.08, x0: 0, x1: -8, y0: 0, y1: -6 });
+    tl.from(".s1-item", { opacity: 0, y: 26, scale: 0.94, duration: 0.5, stagger: 0.12, ease: "back.out(1.4)" }, sc0.start + 0.08)
+      .from(s1Words, { opacity: 0, y: 28, scale: 0.9, duration: 0.42, stagger: 0.1, ease: "back.out(1.5)" }, sc0.start + 0.14)
+      .from(".s1-card", { opacity: 0, y: 36, scale: 0.92, duration: 0.6, ease: "power3.out" }, sc0.start + 0.35)
+      .from("#kpi-bar", { scaleX: 0, duration: 1.0, ease: "power3.out" }, sc0.start + 0.55)
       .to({ v: 0 }, { v: 14820, duration: 1.6, ease: "power2.out", onUpdate: function() {
         document.getElementById("kpi-num").textContent = Math.round(this.targets()[0].v).toLocaleString();
-      }}, 0.55)
-      .to(".s1-card", { y: -8, duration: 1.4, ease: "sine.inOut" }, 1.6)
-      .to("#s1", { opacity: 0, y: -28, duration: 0.38, ease: "power2.in" }, 3.7);
+      }}, sc0.start + 0.45)
+      .to(".s1-card", { y: -10, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, sc0.start + 1.05);
+    ARISP.sceneOut(tl, "#c1", sc1.start + 0.28, sc1.transition);
 
-    // Scene 2: UI chart + terminal lines
-    tl.from(".s2-item", { opacity: 0, y: 24, scale: 0.94, duration: 0.55, ease: "back.out(1.4)" }, 3.95)
-      .from(".s2-card", { opacity: 0, y: 38, scale: 0.93, duration: 0.65, ease: "power3.out" }, 4.1)
-      .from(".bar", { scaleY: 0, duration: 0.6, stagger: 0.09, ease: "back.out(1.3)" }, 4.4)
-      .from(".s2-term", { opacity: 0, x: 42, scale: 0.94, duration: 0.65, ease: "power3.out" }, 4.35)
-      .from(".tline", { opacity: 0, x: -16, duration: 0.42, stagger: 0.35, ease: "power2.out" }, 4.75)
-      .to("#s2", { opacity: 0, scale: 0.96, duration: 0.38, ease: "power2.in" }, 7.95);
+    // Scene 2: slide (0.5s) + 100% -> 108% camera push + pulsing bars
+    ARISP.sceneIn(tl, "#c2", sc1.start, sc1.transition, 0.50);
+    ARISP.cameraPush(tl, "#cam2", sc1.start, sc1.end + 0.4, { z0: 1.0, z1: 1.08, x0: 6, x1: -6, y0: 0, y1: -5 });
+    tl.from(".s2-item", { opacity: 0, y: 20, scale: 0.94, duration: 0.45, ease: "back.out(1.4)" }, sc1.start + 0.2)
+      .from(".s2-card", { opacity: 0, y: 34, scale: 0.94, duration: 0.55, ease: "power3.out" }, sc1.start + 0.3)
+      .from(".bar", { scaleY: 0, duration: 0.55, stagger: 0.08, ease: "back.out(1.3)" }, sc1.start + 0.55)
+      .to(".bar", { scaleY: 0.90, duration: 0.55, stagger: { each: 0.09, yoyo: true, repeat: 3 }, ease: "sine.inOut" }, sc1.start + 1.15)
+      .from(".s2-term", { opacity: 0, x: 34, scale: 0.94, duration: 0.55, ease: "power3.out" }, sc1.start + 0.42)
+      .from(".tline", { opacity: 0, x: -14, duration: 0.38, stagger: 0.26, ease: "power2.out" }, sc1.start + 0.72);
+    ARISP.sceneOut(tl, "#c2", sc2.start + 0.28, sc2.transition);
 
-    // Scene 3: lock-off
-    tl.from(".s3-item", { opacity: 0, y: 32, scale: 0.92, duration: 0.65, stagger: 0.16, ease: "back.out(1.4)" }, 8.25)
-      .to(".end-badge", { scale: 1.04, duration: 1.2, ease: "sine.inOut" }, 9.6);
+    // Scene 3: wipe (0.5s) + 100% -> 108% camera push
+    const s3Words = ARISP.splitWordsInNode(document.querySelector(".s3-words"));
+    ARISP.sceneIn(tl, "#c3", sc2.start, sc2.transition, 0.50);
+    ARISP.cameraPush(tl, "#cam3", sc2.start, ARISP.duration, { z0: 1.0, z1: 1.08, x0: 0, x1: 0, y0: 4, y1: -6 });
+    tl.from(".s3-item", { opacity: 0, y: 26, scale: 0.92, duration: 0.52, stagger: 0.14, ease: "back.out(1.4)" }, sc2.start + 0.25)
+      .from(s3Words, { opacity: 0, y: 24, scale: 0.88, duration: 0.42, stagger: 0.1, ease: "back.out(1.5)" }, sc2.start + 0.36)
+      .to(".end-badge", { scale: 1.07, duration: 0.65, yoyo: true, repeat: 3, ease: "sine.inOut" }, sc2.start + 1.0);
 
     window.__timelines["saas-ui-demo"] = tl;
   </script>

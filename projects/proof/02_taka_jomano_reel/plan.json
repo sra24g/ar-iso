@@ -1,0 +1,76 @@
+{
+  "prompt": "টাকা জমানো নিয়ে reel",
+  "detected": {
+    "topic": "money_saving_habits",
+    "audience": "Young adults & earners on social media",
+    "language": "bn",
+    "format": "9:16",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "palette": "warm_savings",
+    "voice": "bn-BD-PradeepNeural",
+    "sample_data_labeled": true,
+    "neon_colors_allowed": false
+  },
+  "defaults_stated": [
+    "Language defaulted to 'bn' based on prompt text.",
+    "Format defaulted to '9:16' (1080x1920 @ 30fps).",
+    "Palette set to muted editorial 'warm_savings' (zero neon/glow).",
+    "Max 8 on-screen words per scene (subtitles excluded), 3+ moving layers per scene."
+  ],
+  "clarifying_question_if_needed": "Do you have a real brand name or custom voiceover file to replace the sample defaults?",
+  "script": "প্রতি মাসে টাকা জমানোর ৩টি সহজ নিয়ম। ১, আয়ের আগেই ২০% আলাদা রাখুন। ২, প্রতিদিনের ছোট খরচ লিখে রাখুন। ৩, অপ্রয়োজনীয় কেনার আগে ১ দিন ভাবুন। আজই শুরু করুন সঞ্চয়।",
+  "storyboard": [
+    {
+      "id": "s1",
+      "title": "Hook with jar",
+      "on_screen_words": "3 সঞ্চয় নিয়ম",
+      "visual": "Animated glass jar, bouncing gold coins, waving rigged character",
+      "transition": "none",
+      "layers": [
+        "bg:warm_grid",
+        "subject:coin_jar_char",
+        "detail:falling_coins"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Rule 1: 20% first",
+      "on_screen_words": "1. ২০% আগেই রাখুন",
+      "visual": "Coins splitting from paycheck envelope straight into savings jar",
+      "transition": "slide",
+      "layers": [
+        "bg:warm_grid",
+        "subject:envelope_to_jar",
+        "detail:coin_arcs"
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Rule 2: Track costs",
+      "on_screen_words": "2. খরচ লিখে রাখুন",
+      "visual": "Notebook checklist + rising olive bar chart with axis labels (Sample Data)",
+      "transition": "wipe",
+      "layers": [
+        "bg:warm_grid",
+        "subject:ledger_chart",
+        "detail:check_ticks"
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Rule 3: Wait 1 day",
+      "on_screen_words": "3. ১ দিন অপেক্ষা",
+      "visual": "Clock hand sweeping 24h while shopping cart pauses, jar grows full",
+      "transition": "zoom",
+      "layers": [
+        "bg:warm_grid",
+        "subject:clock_jar_char",
+        "detail:coin_sparkles"
+      ]
+    }
+  ]
+}

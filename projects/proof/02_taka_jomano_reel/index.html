@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proof 02 — টাকা জমানো নিয়ে reel (Muted Editorial 9:16)</title>
+  <script src="../../../assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Hind Siliguri"; src: url("../../../assets/fonts/HindSiliguri-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Hind Siliguri"; src: url("../../../assets/fonts/HindSiliguri-Bold.ttf") format("truetype"); font-weight: 700; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f5efe2; font-family: "Hind Siliguri", "Nirmala UI", sans-serif; color: #232528; overflow: hidden; }
+    #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; background: linear-gradient(180deg, #f5efe2 0%, #e7decb 100%); }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+    .safe { position: absolute; inset: 146px 46px 390px 46px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
+    .head { font-size: 62px; font-weight: 700; line-height: 1.18; color: #1d2d44; }
+    .card { width: 100%; background: #fffaf0; border: 3px solid #232528; border-radius: 26px; padding: 24px; box-shadow: 7px 7px 0 #232528; }
+    .subtitle-strip { position: absolute; left: 40px; right: 40px; bottom: 242px; background: rgba(35,37,40,0.95); color: #f5efe2; border-radius: 16px; padding: 14px 18px; text-align: center; font-size: 36px; font-weight: 700; line-height: 1.26; z-index: 30; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .sub-w { display: inline-block; padding: 1px 6px; border-radius: 6px; color: #c7c0b4; }
+    .sub-w.past { color: #f5efe2; }
+    .sub-w.active { background: #d4a23c; color: #232528; }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="proof02-money" data-duration="15">
+    <!-- Scene 1: Jar + rigged character + bouncing coins -->
+    <div class="clip" id="m0" data-start="0" data-duration="4">
+      <div class="cam" id="mc0"><div class="safe">
+        <div class="head" data-onscreen="1">3 সঞ্চয় নিয়ম</div>
+        <svg id="m0-svg" data-layer="subject" width="600" height="460" viewBox="0 0 600 460">
+          <rect data-layer="bg" x="0" y="380" width="600" height="80" rx="18" fill="#5f7145" opacity="0.25"/>
+          <g id="jar0">
+            <rect x="330" y="130" width="190" height="240" rx="34" fill="#d8e2e8" stroke="#1d2d44" stroke-width="6"/>
+            <rect x="352" y="102" width="146" height="32" rx="10" fill="#b85d43"/>
+            <rect id="jar-fill" x="342" y="290" width="166" height="68" rx="20" fill="#d4a23c"/>
+          </g>
+        </svg>
+        <svg id="m0-det" data-layer="detail" width="600" height="100" viewBox="0 0 600 100"></svg>
+      </div></div>
+    </div>
+
+    <!-- Scene 2: 20% envelope splits into jar -->
+    <div class="clip" id="m1" data-start="3.5" data-duration="4">
+      <div class="cam" id="mc1"><div class="safe">
+        <div class="head" data-onscreen="1">1. 20% আগেই রাখুন</div>
+        <svg data-layer="bg" width="600" height="480" viewBox="0 0 600 480" style="width:100%;">
+          <rect x="30" y="370" width="540" height="80" rx="20" fill="#d8e2e8" opacity="0.6"/>
+          <g data-layer="subject">
+            <rect x="55" y="140" width="210" height="140" rx="16" fill="#4a647d"/>
+            <polygon points="55,140 160,220 265,140" fill="#1d2d44"/>
+            <text x="160" y="260" text-anchor="middle" fill="#f5efe2" font-size="28" font-weight="700">100%</text>
+            <path class="arc2" d="M265 180 Q360 90 420 185" fill="none" stroke="#b85d43" stroke-width="8" stroke-linecap="round"/>
+            <rect x="360" y="190" width="165" height="175" rx="26" fill="#d4a23c" stroke="#1d2d44" stroke-width="5"/>
+            <text x="442" y="290" text-anchor="middle" fill="#1d2d44" font-size="44" font-weight="700">20%</text>
+          </g>
+          <g id="m1-coins" data-layer="detail"></g>
+        </svg>
+      </div></div>
+    </div>
+
+    <!-- Scene 3: Track daily spend chart (labeled sample) -->
+    <div class="clip" id="m2" data-start="7" data-duration="4">
+      <div class="cam" id="mc2"><div class="safe">
+        <div class="head" data-onscreen="1">2. খরচ লিখে রাখুন</div>
+        <div class="card" data-layer="subject" id="m2-chart">
+          <div style="font-size:26px;font-weight:700;color:#4a647d;margin-bottom:8px;">নমুনা মাসিক সঞ্চয় (Sample Data)</div>
+        </div>
+        <svg data-layer="bg" width="600" height="60" viewBox="0 0 600 60"><rect width="600" height="10" y="25" rx="5" fill="#d4a23c" opacity="0.5"/></svg>
+        <svg id="m2-det" data-layer="detail" width="600" height="60" viewBox="0 0 600 60"></svg>
+      </div></div>
+    </div>
+
+    <!-- Scene 4: 24h clock + full jar + character -->
+    <div class="clip" id="m3" data-start="10.5" data-duration="5">
+      <div class="cam" id="mc3"><div class="safe">
+        <div class="head" data-onscreen="1">3. 24 ঘণ্টা অপেক্ষা</div>
+        <svg id="m3-svg" data-layer="subject" width="600" height="450" viewBox="0 0 600 450">
+          <rect data-layer="bg" x="0" y="380" width="600" height="70" rx="16" fill="#5f7145" opacity="0.25"/>
+          <circle cx="210" cy="210" r="118" fill="#fffaf0" stroke="#1d2d44" stroke-width="10"/>
+          <line id="clk-hand" x1="210" y1="210" x2="210" y2="122" stroke="#b85d43" stroke-width="10" stroke-linecap="round"/>
+          <text x="210" y="278" text-anchor="middle" fill="#1d2d44" font-size="36" font-weight="700">24H</text>
+          <rect x="370" y="135" width="175" height="235" rx="30" fill="#d4a23c" stroke="#1d2d44" stroke-width="6"/>
+          <rect x="392" y="108" width="131" height="30" rx="10" fill="#5f7145"/>
+        </svg>
+        <svg id="m3-det" data-layer="detail" width="600" height="80" viewBox="0 0 600 80"></svg>
+      </div></div>
+    </div>
+  </div>
+  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../../assets/vendor/arisp_anim_lib.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const sc = ARISP.scenes;
+    const tl = gsap.timeline({ paused: true });
+
+    const char0 = ARISPLib.createRiggedCharacter(document.getElementById("m0-svg"), { id: "bnr", x: 38, y: 120, scale: 1.12, shirt: "#5f7145", pants: "#1d2d44" });
+    char0.blinkAndNod(tl, ARISP.duration);
+    char0.point(tl, 0.4, -22, 0.55);
+
+    const c0 = ARISPLib.spawnParticles(document.getElementById("m0-det"), { seed: 5, count: 10, color: "#d4a23c", x: 80, width: 440, y: 30, r: 14 });
+    const c1 = ARISPLib.spawnParticles(document.getElementById("m1-coins"), { seed: 9, count: 8, color: "#d4a23c", x: 260, width: 170, y: 110, r: 13 });
+    const c2 = ARISPLib.spawnParticles(document.getElementById("m2-det"), { seed: 13, count: 8, color: "#5f7145", x: 40, width: 520, y: 20, r: 10 });
+    const c3 = ARISPLib.spawnParticles(document.getElementById("m3-det"), { seed: 17, count: 10, color: "#b85d43", x: 60, width: 480, y: 20, r: 10 });
+
+    sc.forEach((s, i) => {
+      ARISP.sceneIn(tl, `#m${i}`, s.start, s.transition, 0.45);
+      ARISP.cameraPush(tl, `#mc${i}`, s.start, s.end + 0.25, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISP.sceneOut(tl, `#m${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.30);
+    });
+
+    tl.to(c0, { y: -30, duration: 0.7, stagger: { each: 0.1, yoyo: true, repeat: 4 }, ease: "sine.inOut" }, 0.1);
+    ARISPLib.pathDraw(tl, ".arc2", sc[1].start + 0.2, 0.9);
+    tl.to(c1, { y: 120, duration: 0.8, stagger: { each: 0.12, repeat: 3 }, ease: "power1.in" }, sc[1].start + 0.2);
+
+    ARISPLib.barChart(tl, document.getElementById("m2-chart"), [
+      { label: "মাস 1", value: 20, display: "20%" },
+      { label: "মাস 2", value: 45, display: "45%" },
+      { label: "মাস 3", value: 70, display: "70%" },
+    ], { start: sc[2].start + 0.25, fill: "#4a647d", accent: "#5f7145" });
+    tl.to(c2, { x: 24, duration: 0.9, yoyo: true, repeat: 3, ease: "sine.inOut" }, sc[2].start);
+
+    tl.to("#clk-hand", { rotation: 360, svgOrigin: "210 210", duration: 2.2, repeat: 1, ease: "power1.inOut" }, sc[3].start + 0.1)
+      .to(c3, { y: -18, duration: 0.65, yoyo: true, repeat: 4, ease: "sine.inOut" }, sc[3].start);
+
+    window.__timelines["proof02-money"] = tl;
+  </script>
+</body>
+</html>

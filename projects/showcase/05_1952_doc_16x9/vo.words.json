@@ -1,0 +1,249 @@
+{
+  "video_id": "05_1952_doc_16x9",
+  "engine": "edge-tts (free neural TTS WordBoundary)",
+  "voice": "en-US-AndrewNeural",
+  "language": "en",
+  "script": "February nineteen fifty two, Dhaka. Section one forty four fell as students marched on February twenty first. Police firing killed Barkat, Rafiq, Jabbar, injured Salam, then Shafiur on February twenty second. Bengali gained state status in nineteen fifty six, UNESCO honored it in nineteen ninety nine.",
+  "raw_word_count": 46,
+  "aligned_word_count": 46,
+  "corrections_applied": 0,
+  "words": [
+    {
+      "word": "February",
+      "start": 0.1,
+      "end": 0.608
+    },
+    {
+      "word": "nineteen",
+      "start": 0.619,
+      "end": 1.053
+    },
+    {
+      "word": "fifty",
+      "start": 1.064,
+      "end": 1.308
+    },
+    {
+      "word": "two,",
+      "start": 1.318,
+      "end": 1.551
+    },
+    {
+      "word": "Dhaka.",
+      "start": 1.731,
+      "end": 2.049
+    },
+    {
+      "word": "Section",
+      "start": 2.349,
+      "end": 2.741
+    },
+    {
+      "word": "one",
+      "start": 2.751,
+      "end": 2.91
+    },
+    {
+      "word": "forty",
+      "start": 2.921,
+      "end": 3.186
+    },
+    {
+      "word": "four",
+      "start": 3.196,
+      "end": 3.44
+    },
+    {
+      "word": "fell",
+      "start": 3.45,
+      "end": 3.725
+    },
+    {
+      "word": "as",
+      "start": 3.736,
+      "end": 3.816
+    },
+    {
+      "word": "students",
+      "start": 3.821,
+      "end": 4.213
+    },
+    {
+      "word": "marched",
+      "start": 4.224,
+      "end": 4.531
+    },
+    {
+      "word": "on",
+      "start": 4.542,
+      "end": 4.637
+    },
+    {
+      "word": "February",
+      "start": 4.647,
+      "end": 5.166
+    },
+    {
+      "word": "twenty",
+      "start": 5.177,
+      "end": 5.463
+    },
+    {
+      "word": "first.",
+      "start": 5.474,
+      "end": 5.898
+    },
+    {
+      "word": "Police",
+      "start": 6.205,
+      "end": 6.502
+    },
+    {
+      "word": "firing",
+      "start": 6.512,
+      "end": 6.787
+    },
+    {
+      "word": "killed",
+      "start": 6.798,
+      "end": 7.084
+    },
+    {
+      "word": "Barkat,",
+      "start": 7.095,
+      "end": 7.529
+    },
+    {
+      "word": "Rafiq,",
+      "start": 7.794,
+      "end": 8.218
+    },
+    {
+      "word": "Jabbar,",
+      "start": 8.472,
+      "end": 8.811
+    },
+    {
+      "word": "injured",
+      "start": 9.033,
+      "end": 9.245
+    },
+    {
+      "word": "Salam,",
+      "start": 9.255,
+      "end": 9.668
+    },
+    {
+      "word": "then",
+      "start": 9.902,
+      "end": 9.997
+    },
+    {
+      "word": "Shafiur",
+      "start": 10.008,
+      "end": 10.474
+    },
+    {
+      "word": "on",
+      "start": 10.484,
+      "end": 10.579
+    },
+    {
+      "word": "February",
+      "start": 10.59,
+      "end": 11.088
+    },
+    {
+      "word": "twenty",
+      "start": 11.099,
+      "end": 11.353
+    },
+    {
+      "word": "second.",
+      "start": 11.364,
+      "end": 11.745
+    },
+    {
+      "word": "Bengali",
+      "start": 12.052,
+      "end": 12.486
+    },
+    {
+      "word": "gained",
+      "start": 12.497,
+      "end": 12.762
+    },
+    {
+      "word": "state",
+      "start": 12.772,
+      "end": 13.005
+    },
+    {
+      "word": "status",
+      "start": 13.016,
+      "end": 13.397
+    },
+    {
+      "word": "in",
+      "start": 13.408,
+      "end": 13.493
+    },
+    {
+      "word": "nineteen",
+      "start": 13.503,
+      "end": 13.916
+    },
+    {
+      "word": "fifty",
+      "start": 13.927,
+      "end": 14.192
+    },
+    {
+      "word": "six,",
+      "start": 14.203,
+      "end": 14.606
+    },
+    {
+      "word": "UNESCO",
+      "start": 14.806,
+      "end": 15.304
+    },
+    {
+      "word": "honored",
+      "start": 15.315,
+      "end": 15.58
+    },
+    {
+      "word": "it",
+      "start": 15.59,
+      "end": 15.67
+    },
+    {
+      "word": "in",
+      "start": 15.654,
+      "end": 15.734
+    },
+    {
+      "word": "nineteen",
+      "start": 15.739,
+      "end": 16.131
+    },
+    {
+      "word": "ninety",
+      "start": 16.141,
+      "end": 16.374
+    },
+    {
+      "word": "nine.",
+      "start": 16.385,
+      "end": 16.66
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.1,
+      "end": 16.66,
+      "text": "February nineteen fifty two, Dhaka. Section one forty four fell as students marched on February twenty first. Police firing killed Barkat, Rafiq, Jabbar, injured Salam, then Shafiur on February twenty second. Bengali gained state status in nineteen fifty six, UNESCO honored it in nineteen ninety nine."
+    }
+  ]
+}

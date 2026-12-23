@@ -86,6 +86,9 @@ def analyze_reference(source: str, output_json: Path | None = None) -> dict[str,
 
 
 if __name__ == "__main__":
-    import sys
-    src = sys.argv[1] if len(sys.argv) > 1 else ""
-    print(json.dumps(analyze_reference(src), indent=2, ensure_ascii=False))
+    import argparse
+    p = argparse.ArgumentParser(description="AR-ISP Reference Video Style Analyzer")
+    p.add_argument("source", help="Local video file path or remote URL")
+    p.add_argument("--out", default=None, help="Optional JSON output path")
+    args = p.parse_args()
+    print(json.dumps(analyze_reference(args.source, Path(args.out) if args.out else None), indent=2, ensure_ascii=False))

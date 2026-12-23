@@ -5,7 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
-PRESETS_PATH = Path("C:/ar-isp/.agents/skills/ar-isp/presets/export_presets.json")
+ROOT = Path(__file__).resolve().parent.parent
+PRESETS_PATH = ROOT / ".agents" / "skills" / "ar-isp" / "presets" / "export_presets.json"
 
 
 def load_presets() -> dict:

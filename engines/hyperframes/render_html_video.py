@@ -1,22 +1,21 @@
-"""AR-ISP Deterministic HyperFrames-Contract Renderer (Chrome CDP + FFmpeg).
+"""AR-ISP v2.1 Deterministic HyperFrames-Contract Renderer (Chrome CDP + FFmpeg).
 
-Follows the official HyperFrames HTML/CSS/SVG/GSAP render contract:
-  - Root element declares data-composition-id & data-duration (seconds)
-  - Timed elements use class="clip", data-start, data-duration
-  - Composition registers a paused GSAP timeline at window.__timelines[id]
-
-Reuses the existing local Google Chrome binary via DevTools Protocol (Python websockets)
-so we avoid downloading a duplicate 400 MB Chromium binary on tight-disk laptops, AND
-gives native Chromium HarfBuzz shaping for Bengali (Hind Siliguri / Noto Sans Bengali)!
+Features:
+  - Relative project paths only (zero hardcoded drive letters)
+  - Scales cleanly at 720p, 1080p (16:9 1920x1080) & vertical (9:16 1080x1920)
+  - Default 30 fps
+  - Slide / wipe / zoom transition-matched synthesized SFX (whoosh, swish, sub-impact)
+  - Auto-synced Bangla/English word-level subtitle injection + audio-driven scene timing
+  - Automated DOM text-overflow / clipping check during QC
+  - Native Chromium HarfBuzz shaping for Hind Siliguri & Noto Sans Bengali
 """
 from __future__ import annotations
 
 import asyncio
 import base64
 import json
-import math
-import os
 import re
+import shutil
 import socket
 import subprocess
 import tempfile
@@ -28,17 +27,23 @@ from typing import Any
 import numpy as np
 import websockets
 
-CHROME_CANDIDATES = [
-    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
-    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-]
-
 
 def find_browser() -> str:
-    for p in CHROME_CANDIDATES:
-        if Path(p).exists():
-            return p
+    candidates = [
+        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+        Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
+        Path.home() / "AppData/Local/Google/Chrome/Application/chrome.exe",
+        Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+        Path("/usr/bin/google-chrome"),
+        Path("/usr/bin/chromium"),
+    ]
+    for p in candidates:
+        if p.exists():
+            return str(p)
+    for name in ("google-chrome", "chromium", "chrome", "msedge"):
+        found = shutil.which(name)
+        if found:
+            return found
     raise FileNotFoundError("No Chromium browser (Chrome/Edge) found for HyperFrames rendering.")
 
 
@@ -49,72 +54,112 @@ def _free_port() -> int:
 
 
 def validate_contract(html_path: Path) -> dict[str, Any]:
-    """Validate core HyperFrames composition contract before rendering."""
     html = html_path.read_text(encoding="utf-8")
     comp_match = re.search(r'data-composition-id=["\']([^"\']+)["\']', html)
     dur_match = re.search(r'data-duration=["\']([\d\.]+)["\']', html)
     has_timelines = "__timelines" in html
     clips = len(re.findall(r'class=["\'][^"\']*\bclip\b', html))
+    transitions = re.findall(r'data-transition=["\'](slide|wipe|zoom|none)["\']', html)
     has_bengali_font = ("Hind Siliguri" in html) or ("Noto Sans Bengali" in html)
     return {
         "valid": bool(comp_match and dur_match and has_timelines),
         "composition_id": comp_match.group(1) if comp_match else None,
         "duration_s": float(dur_match.group(1)) if dur_match else None,
         "clip_count": clips,
+        "transitions": transitions,
         "has_timelines_registry": has_timelines,
         "declares_bengali_font": has_bengali_font,
     }
 
 
-def generate_style_audio(wav_path: Path, duration_s: float, style: str = "saas-ui", sample_rate: int = 48000) -> Path:
-    """Synthesize royalty-free mode-matched ambient bed + crisp transition SFX cues."""
-    wav_path.parent.mkdir(parents=True, exist_ok=True)
-    n = int(duration_s * sample_rate)
-    t = np.linspace(0.0, duration_s, n, endpoint=False, dtype=np.float32)
+def _add_transition_sfx(
+    sig: np.ndarray,
+    t: np.ndarray,
+    at_s: float,
+    kind: str,
+    rng: np.random.Generator,
+    sample_rate: int,
+) -> None:
+    """Synthesize distinct matching SFX for slide (whoosh), wipe (swish), and zoom (sub-impact)."""
+    dt_t = t - at_s
+    if kind == "slide":
+        # Smooth bandpass-like air whoosh sweep
+        m = (dt_t >= -0.10) & (dt_t < 0.34)
+        if not np.any(m):
+            return
+        u = (dt_t[m] + 0.10) / 0.44
+        env = np.sin(np.pi * u) ** 1.6
+        freq = 280.0 + 920.0 * (u ** 1.3)
+        tone = np.sin(2.0 * np.pi * freq * np.maximum(dt_t[m] + 0.10, 0.0))
+        noise = rng.normal(0.0, 0.45, size=int(np.sum(m))).astype(np.float32)
+        # Lightweight 5-tap smoothing for warm air texture
+        noise = np.convolve(noise, np.ones(5, dtype=np.float32) / 5.0, mode="same")
+        sig[m] += env * (0.14 * tone + 0.20 * noise)
+    elif kind == "wipe":
+        # Crisp rising shimmer swish
+        m = (dt_t >= -0.05) & (dt_t < 0.30)
+        if not np.any(m):
+            return
+        u = (dt_t[m] + 0.05) / 0.35
+        env = np.sin(np.pi * u) ** 1.4
+        freq = 540.0 + 1600.0 * u
+        sig[m] += env * 0.16 * np.sin(2.0 * np.pi * freq * np.maximum(dt_t[m] + 0.05, 0.0))
+        noise = rng.normal(0.0, 0.22, size=int(np.sum(m))).astype(np.float32)
+        sig[m] += env * noise
+    elif kind == "zoom":
+        # Punchy low sub-impact + harmonic chime
+        m = (dt_t >= 0.0) & (dt_t < 0.48)
+        if not np.any(m):
+            return
+        p = np.maximum(dt_t[m], 0.0)
+        sub_env = np.exp(-p * 9.0) * np.minimum(p * 120.0, 1.0)
+        sub_freq = 125.0 * np.exp(-p * 5.0) + 42.0
+        chime_env = np.exp(-p * 11.0) * np.minimum(p * 90.0, 1.0)
+        sig[m] += 0.34 * sub_env * np.sin(2.0 * np.pi * sub_freq * p)
+        sig[m] += 0.12 * chime_env * np.sin(2.0 * np.pi * 880.0 * p)
 
-    if style == "dark-tech":
-        freqs = [65.41, 130.81, 196.0, 246.94, 329.63]
-        amps = [0.22, 0.16, 0.11, 0.08, 0.06]
-        pulse_hz = 2.0
-        sfx_freq = 987.77
-    elif style == "vector-documentary":
-        freqs = [73.42, 110.0, 146.83, 174.61, 220.0]
-        amps = [0.24, 0.15, 0.13, 0.10, 0.07]
-        pulse_hz = 0.5
-        sfx_freq = 587.33
-    elif style == "bangla-explainer":
-        freqs = [130.81, 164.81, 196.0, 261.63, 329.63]
-        amps = [0.18, 0.14, 0.13, 0.10, 0.08]
-        pulse_hz = 1.5
-        sfx_freq = 783.99
-    else:  # saas-ui
-        freqs = [110.0, 164.81, 220.0, 277.18, 329.63]
-        amps = [0.18, 0.15, 0.12, 0.09, 0.06]
-        pulse_hz = 1.6
-        sfx_freq = 880.0
+
+def generate_style_audio(
+    wav_path: Path,
+    duration_s: float,
+    style: str = "saas-ui",
+    transition_events: list[tuple[float, str]] | None = None,
+    sample_rate: int = 48000,
+) -> Path:
+    """Synthesize royalty-free ambient music bed + exact transition-matched SFX."""
+    wav_path.parent.mkdir(parents=True, exist_ok=True)
+    n = max(1, int(round(duration_s * sample_rate)))
+    t = np.linspace(0.0, duration_s, n, endpoint=False, dtype=np.float32)
+    rng = np.random.default_rng(1337)
+
+    presets = {
+        "dark-tech": ([65.41, 130.81, 196.0, 246.94, 329.63], [0.22, 0.16, 0.11, 0.08, 0.06], 2.0),
+        "vector-documentary": ([73.42, 110.0, 146.83, 174.61, 220.0], [0.24, 0.15, 0.13, 0.10, 0.07], 0.5),
+        "bangla-explainer": ([130.81, 164.81, 196.0, 261.63, 329.63], [0.18, 0.14, 0.13, 0.10, 0.08], 1.5),
+        "saas-ui": ([110.0, 164.81, 220.0, 277.18, 329.63], [0.18, 0.15, 0.12, 0.09, 0.06], 1.6),
+    }
+    freqs, amps, pulse_hz = presets.get(style, presets["saas-ui"])
 
     sig = np.zeros(n, dtype=np.float32)
     for i, (f, a) in enumerate(zip(freqs, amps)):
-        lfo = 0.78 + 0.22 * np.sin(2.0 * np.pi * (0.2 + i * 0.05) * t)
+        lfo = 0.78 + 0.22 * np.sin(2.0 * np.pi * (0.22 + i * 0.05) * t)
         sig += a * lfo * np.sin(2.0 * np.pi * f * t)
+    sig *= 0.85 + 0.15 * np.sin(2.0 * np.pi * pulse_hz * t)
 
-    # Subtle rhythmic pulse bed
-    sig *= 0.84 + 0.16 * np.sin(2.0 * np.pi * pulse_hz * t)
+    # Opening soft pop + transition-matched SFX
+    _add_transition_sfx(sig, t, 0.12, "zoom", rng, sample_rate)
+    events = transition_events or [
+        (duration_s * 0.33, "slide"),
+        (duration_s * 0.66, "wipe"),
+    ]
+    for at_s, kind in events:
+        if kind != "none":
+            _add_transition_sfx(sig, t, float(at_s), kind, rng, sample_rate)
 
-    # Crisp transition pop / whoosh SFX at scene boundaries (guard against negative exp overflow!)
-    for frac in (0.04, 0.33, 0.66, 0.88):
-        ct = duration_s * frac
-        dt_t = t - ct
-        pos_dt = np.maximum(dt_t, 0.0)
-        m = (dt_t >= 0.0) & (dt_t < 0.35)
-        env = np.zeros(n, dtype=np.float32)
-        env[m] = np.exp(-pos_dt[m] * 14.0) * np.minimum(pos_dt[m] * 80.0, 1.0)
-        sig += env * 0.14 * np.sin(2.0 * np.pi * (sfx_freq * (1.0 + 0.25 * np.exp(-pos_dt * 25.0))) * pos_dt)
-
-    # Fade in / out cleanly
-    sig *= np.minimum(t / 0.4, 1.0) * np.minimum((duration_s - t) / 0.6, 1.0)
+    # Clean fade in/out
+    sig *= np.minimum(t / 0.3, 1.0) * np.minimum(np.maximum(duration_s - t, 0.0) / 0.5, 1.0)
     peak = float(np.max(np.abs(sig))) or 1.0
-    sig = (sig / peak) * 0.62
+    sig = (sig / peak) * 0.65
 
     delay = int(0.006 * sample_rate)
     right = np.roll(sig, delay)
@@ -138,14 +183,18 @@ async def _cdp_render_loop(
     fps: int,
     duration_s: float,
     style: str,
+    aspect: str,
+    sync_config: dict[str, Any] | None = None,
     audio_file: Path | None = None,
-    crf: int = 20,
+    crf: int = 21,
     qc_dir: Path | None = None,
+    jpeg_quality: int = 88,
 ) -> dict[str, Any]:
     browser = find_browser()
     port = _free_port()
     tmp_profile = Path(tempfile.mkdtemp(prefix="ar_isp_cdp_"))
-    url = html_path.resolve().as_uri()
+    base_url = html_path.resolve().as_uri()
+    url = f"{base_url}?w={width}&h={height}&aspect={aspect}&duration={duration_s:.3f}"
 
     chrome_cmd = [
         browser,
@@ -175,40 +224,62 @@ async def _cdp_render_loop(
                     ws_url = page["webSocketDebuggerUrl"]
                     break
         except Exception:
-            await asyncio.sleep(0.15)
+            await asyncio.sleep(0.12)
     if not ws_url:
         chrome_proc.terminate()
         raise RuntimeError("Could not connect to Chrome DevTools Protocol.")
 
-    # Prepare audio (user voiceover or synthesized mode bed)
-    temp_wav = None
-    if audio_file and audio_file.exists():
-        audio_input = audio_file
+    # Derive transition SFX events from sync_config scenes (or evenly spaced fallback)
+    trans_events: list[tuple[float, str]] = []
+    if sync_config and sync_config.get("scenes"):
+        for sc in sync_config["scenes"][1:]:
+            trans_events.append((float(sc["start"]), str(sc.get("transition", "slide"))))
     else:
-        temp_wav = output_mp4.with_suffix(".wav")
-        generate_style_audio(temp_wav, duration_s, style=style)
-        audio_input = temp_wav
+        trans_events = [(duration_s * 0.34, "slide"), (duration_s * 0.67, "wipe")]
+
+    # Prepare audio (mix user VO + subtle SFX or synthesized mode bed + SFX)
+    temp_wav = output_mp4.with_suffix(".wav")
+    generate_style_audio(temp_wav, duration_s, style=style, transition_events=trans_events)
+    has_user_audio = bool(audio_file and audio_file.exists())
 
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
     ffmpeg_log = output_mp4.with_suffix(".ffmpeg.log")
     total_frames = int(round(duration_s * fps))
-    ff_cmd = [
-        "ffmpeg", "-y", "-hide_banner", "-loglevel", "warning",
-        "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
-        "-i", str(audio_input),
-        "-vf", f"scale={width}:{height},format=yuv420p",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf),
-        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
-        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-        "-shortest", "-movflags", "+faststart",
-        str(output_mp4),
-    ]
+
+    if has_user_audio:
+        ff_cmd = [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "warning",
+            "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
+            "-i", str(audio_file),
+            "-i", str(temp_wav),
+            "-filter_complex", "[2:a]volume=0.22[bed];[1:a][bed]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
+            "-map", "0:v", "-map", "[aout]",
+            "-vf", f"scale={width}:{height},format=yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf),
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+            "-shortest", "-movflags", "+faststart",
+            str(output_mp4),
+        ]
+    else:
+        ff_cmd = [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "warning",
+            "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
+            "-i", str(temp_wav),
+            "-vf", f"scale={width}:{height},format=yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf),
+            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+            "-shortest", "-movflags", "+faststart",
+            str(output_mp4),
+        ]
+
     log_fh = ffmpeg_log.open("wb")
     ff_proc = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=log_fh)
     assert ff_proc.stdin is not None
 
     msg_id = 0
     saved_qc: list[str] = []
+    overflow_warnings: list[dict[str, Any]] = []
 
     async def send(ws, method: str, params: dict | None = None) -> dict:
         nonlocal msg_id
@@ -224,42 +295,73 @@ async def _cdp_render_loop(
                 return data.get("result", {})
 
     try:
-        async with websockets.connect(ws_url, max_size=25_000_000) as ws:
+        async with websockets.connect(ws_url, max_size=30_000_000) as ws:
             await send(ws, "Page.enable")
             await send(ws, "Emulation.setDeviceMetricsOverride", {
                 "width": width, "height": height, "deviceScaleFactor": 1, "mobile": False,
             })
+            # Inject runtime config BEFORE page scripts execute
+            if sync_config:
+                cfg_json = json.dumps({**sync_config, "width": width, "height": height, "aspect": aspect}, ensure_ascii=False)
+                await send(ws, "Page.addScriptToEvaluateOnNewDocument", {
+                    "source": f"window.__AR_ISP_CONFIG__ = {cfg_json};"
+                })
             await send(ws, "Page.navigate", {"url": url})
-            await asyncio.sleep(0.9)
-            # Wait for web fonts & timeline registry
-            for _ in range(40):
+            await asyncio.sleep(0.55)
+
+            for _ in range(45):
                 res = await send(ws, "Runtime.evaluate", {
                     "expression": f"document.fonts.ready.then(() => Boolean(window.__timelines && window.__timelines['{comp_id}']))",
                     "awaitPromise": True, "returnByValue": True,
                 })
                 if res.get("result", {}).get("value") is True:
                     break
-                await asyncio.sleep(0.15)
+                await asyncio.sleep(0.12)
             else:
                 raise RuntimeError(f"Timeline window.__timelines['{comp_id}'] not registered.")
 
-            qc_indices = {int(total_frames * f) for f in (0.12, 0.45, 0.80)} if qc_dir else set()
+            qc_indices = {int(total_frames * f) for f in (0.14, 0.46, 0.80)} if qc_dir else set()
             if qc_dir:
                 qc_dir.mkdir(parents=True, exist_ok=True)
 
             for fi in range(total_frames):
                 t_sec = fi / fps
                 await send(ws, "Runtime.evaluate", {
-                    "expression": f"(function(){{ const tl = window.__timelines['{comp_id}']; if(tl) tl.seek({t_sec:.5f}, false); return true; }})()",
+                    "expression": (
+                        f"(function(){{"
+                        f" const tl = window.__timelines['{comp_id}'];"
+                        f" if(tl) tl.seek({t_sec:.5f}, false);"
+                        f" if(window.__arispRenderCaption) window.__arispRenderCaption({t_sec:.5f});"
+                        f" return true; }})()"
+                    ),
                     "returnByValue": True,
                 })
-                shot = await send(ws, "Page.captureScreenshot", {"format": "jpeg", "quality": 92})
+                shot = await send(ws, "Page.captureScreenshot", {"format": "jpeg", "quality": jpeg_quality})
                 jpg_bytes = base64.b64decode(shot["data"])
                 ff_proc.stdin.write(jpg_bytes)
+
                 if fi in qc_indices and qc_dir:
                     qc_path = qc_dir / f"{output_mp4.stem}_f{fi:04d}.jpg"
                     qc_path.write_bytes(jpg_bytes)
                     saved_qc.append(str(qc_path))
+                    # Lightweight DOM overflow check on visible text elements
+                    chk = await send(ws, "Runtime.evaluate", {
+                        "expression": (
+                            f"(function(){{"
+                            f" const W={width}, H={height}; const bad=[];"
+                            f" const isVisible=el=>{{"
+                            f"   let cur=el; while(cur&&cur!==document.body){{ const s=getComputedStyle(cur); if(parseFloat(s.opacity)<0.2||s.display==='none'||s.visibility==='hidden') return false; cur=cur.parentElement; }} return true; }};"
+                            f" document.querySelectorAll('h1,h2,p,.subtitle-strip,.sub-box,.card,.step-card,.terminal,.doc-card').forEach(el=>{{"
+                            f"   if(!isVisible(el)) return;"
+                            f"   const r=el.getBoundingClientRect(); if(r.width===0||r.height===0) return;"
+                            f"   if(r.right>W+6||r.left<-6||r.bottom>H+6||r.top<-6){{ bad.push({{tag:el.tagName,cls:el.className,l:Math.round(r.left),t:Math.round(r.top),r:Math.round(r.right),b:Math.round(r.bottom)}}); }}"
+                            f" }}); return bad; }})()"
+                        ),
+                        "returnByValue": True,
+                    })
+                    bad_items = chk.get("result", {}).get("value") or []
+                    if bad_items:
+                        overflow_warnings.append({"frame": fi, "time_s": round(t_sec, 2), "elements": bad_items})
     finally:
         if ff_proc.stdin and not ff_proc.stdin.closed:
             ff_proc.stdin.close()
@@ -270,11 +372,8 @@ async def _cdp_render_loop(
             chrome_proc.wait(timeout=5)
         except Exception:
             chrome_proc.kill()
-        if temp_wav:
-            temp_wav.unlink(missing_ok=True)
-        # Safe cleanup of temp chrome profile we just created
-        import shutil as _sh
-        _sh.rmtree(tmp_profile, ignore_errors=True)
+        temp_wav.unlink(missing_ok=True)
+        shutil.rmtree(tmp_profile, ignore_errors=True)
 
     err_txt = ffmpeg_log.read_text(encoding="utf-8", errors="ignore") if ffmpeg_log.exists() else ""
     ffmpeg_log.unlink(missing_ok=True)
@@ -285,28 +384,34 @@ async def _cdp_render_loop(
         "composition_id": comp_id,
         "width": width,
         "height": height,
+        "aspect": aspect,
         "fps": fps,
         "frames": total_frames,
-        "duration_s": duration_s,
+        "duration_s": round(duration_s, 3),
+        "transitions": trans_events,
         "qc_frames": saved_qc,
+        "overflow_warnings": overflow_warnings,
     }
 
 
 def render_html_video(
     html_path: str | Path,
     output_mp4: str | Path,
-    width: int = 1280,
-    height: int = 720,
-    fps: int = 24,
+    width: int = 1920,
+    height: int = 1080,
+    fps: int = 30,
     style: str = "saas-ui",
+    aspect: str = "16:9",
+    sync_config: dict[str, Any] | None = None,
     audio_file: str | Path | None = None,
-    crf: int = 20,
+    crf: int = 21,
     qc_dir: str | Path | None = None,
 ) -> dict[str, Any]:
     hp = Path(html_path)
     info = validate_contract(hp)
     if not info["valid"]:
         raise ValueError(f"HyperFrames contract validation failed for {hp}: {info}")
+    duration_s = float((sync_config or {}).get("duration") or info["duration_s"])
     return asyncio.run(
         _cdp_render_loop(
             html_path=hp,
@@ -315,27 +420,12 @@ def render_html_video(
             width=width,
             height=height,
             fps=fps,
-            duration_s=float(info["duration_s"]),
+            duration_s=duration_s,
             style=style,
+            aspect=aspect,
+            sync_config=sync_config,
             audio_file=Path(audio_file) if audio_file else None,
             crf=crf,
             qc_dir=Path(qc_dir) if qc_dir else None,
         )
     )
-
-
-if __name__ == "__main__":
-    import argparse
-    p = argparse.ArgumentParser(description="AR-ISP HyperFrames-Contract Renderer")
-    p.add_argument("html")
-    p.add_argument("output")
-    p.add_argument("--width", type=int, default=1280)
-    p.add_argument("--height", type=int, default=720)
-    p.add_argument("--fps", type=int, default=24)
-    p.add_argument("--style", default="saas-ui")
-    p.add_argument("--audio", default=None)
-    p.add_argument("--crf", type=int, default=20)
-    p.add_argument("--qc-dir", default=None)
-    args = p.parse_args()
-    res = render_html_video(args.html, args.output, args.width, args.height, args.fps, args.style, args.audio, args.crf, args.qc_dir)
-    print(json.dumps(res, indent=2))

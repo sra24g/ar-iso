@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>09 — Strong Password Tutorial</title>
+  <script src="../../../assets/vendor/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #071b16; font-family: "Segoe UI", system-ui, sans-serif; color: #ecfdf5; overflow: hidden; }
+    #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: radial-gradient(circle at 80% 20%, rgba(16,185,129,0.18), transparent 50%), #071b16; }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+    .safe { position: absolute; inset: 46px 76px 116px 76px; display: flex; flex-direction: column; justify-content: center; }
+    .badge { display: inline-block; align-self: flex-start; background: #10b981; color: #052e16; font-size: 18px; font-weight: 800; padding: 8px 18px; border-radius: 999px; }
+    h1 { font-size: 60px; font-weight: 800; line-height: 1.08; margin-top: 14px; }
+    .body { font-size: 24px; color: #a7f3d0; margin-top: 12px; }
+    .chk { background: rgba(16,185,129,0.14); border: 2px solid #10b981; border-radius: 16px; padding: 18px 24px; font-size: 26px; font-weight: 700; margin-top: 14px; }
+    .meter-wrap { width: 100%; height: 28px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 24px; }
+    .meter-fill { height: 100%; transform-origin: left; }
+    .subtitle-strip { position: absolute; left: 96px; right: 96px; bottom: 26px; background: rgba(5,20,16,0.94); border: 1.5px solid rgba(16,185,129,0.45); color: #fff; border-radius: 16px; padding: 12px 24px; text-align: center; font-size: 24px; font-weight: 700; line-height: 1.32; z-index: 30; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .sub-w { display: inline-block; padding: 1px 6px; border-radius: 6px; color: #86efac; }
+    .sub-w.past { color: #fff; }
+    .sub-w.active { background: #10b981; color: #052e16; }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="sc09-password" data-duration="18">
+    <div class="clip" id="p0" data-start="0" data-duration="3.6"><div class="cam" id="pc0"><div class="safe" style="align-items:center;text-align:center;">
+      <div class="badge" style="align-self:center;background:#f43f5e;color:#fff;">SECURITY TUTORIAL</div>
+      <h1>One Weak Password<br/><span style="color:#f43f5e;">Unlocks Everything</span></h1>
+      <p class="body">Build a stronger password in 4 quick steps.</p>
+    </div></div></div>
+
+    <div class="clip" id="p1" data-start="3.4" data-duration="3.7"><div class="cam" id="pc1"><div class="safe">
+      <div class="badge">STEPS 1 &amp; 2</div>
+      <div class="chk c1">01 · Use 12+ characters (longer is stronger)</div>
+      <div class="chk c1">02 · Mix UPPER, lower, numbers &amp; symbols!</div>
+      <div class="meter-wrap"><div class="meter-fill" id="pw-weak" style="width:28%;background:#f43f5e;"></div></div>
+      <div style="font-size:22px;color:#fda4af;margin-top:8px;">Weak example: password123 (avoid!)</div>
+    </div></div></div>
+
+    <div class="clip" id="p2" data-start="6.9" data-duration="3.7"><div class="cam" id="pc2"><div class="safe">
+      <div class="badge">STEPS 3 &amp; 4</div>
+      <div class="chk c2">03 · Avoid names, phone numbers &amp; birthdays</div>
+      <div class="chk c2">04 · Turn ON Two-Factor Authentication (2FA)</div>
+      <div class="meter-wrap"><div class="meter-fill" id="pw-strong" style="width:96%;background:#10b981;"></div></div>
+      <div style="font-size:22px;color:#6ee7b7;margin-top:8px;">Sample strong format: River#92!Cloud?Mint</div>
+    </div></div></div>
+
+    <div class="clip" id="p3" data-start="10.4" data-duration="3.7"><div class="cam" id="pc3"><div class="safe">
+      <div class="badge">QUICK CHECKLIST</div>
+      <div class="chk">✓ 12+ Characters &nbsp; ✓ Symbols &amp; Numbers</div>
+      <div class="chk">✓ Unique Per Account &nbsp; ✓ 2FA Enabled</div>
+    </div></div></div>
+
+    <div class="clip" id="p4" data-start="13.9" data-duration="4.2"><div class="cam" id="pc4"><div class="safe" style="align-items:center;text-align:center;">
+      <div class="badge" style="align-self:center;">STAY PROTECTED</div>
+      <h1>Stay <span style="color:#10b981;">Safe Online</span><br/>Today</h1>
+    </div></div></div>
+  </div>
+  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const sc = ARISP.scenes;
+    const tl = gsap.timeline({ paused: true });
+    sc.forEach((s, i) => {
+      ARISP.sceneIn(tl, `#p${i}`, s.start, s.transition, 0.48);
+      ARISP.cameraPush(tl, `#pc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISP.sceneOut(tl, `#p${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
+    });
+    tl.from(".c1", { x: -30, opacity: 0, duration: 0.45, stagger: 0.25, ease: "back.out(1.4)" }, sc[1].start + 0.25)
+      .from("#pw-weak", { scaleX: 0, duration: 0.8, ease: "power3.out" }, sc[1].start + 0.5)
+      .from(".c2", { x: -30, opacity: 0, duration: 0.45, stagger: 0.25, ease: "back.out(1.4)" }, sc[2].start + 0.25)
+      .from("#pw-strong", { scaleX: 0, duration: 1.0, ease: "power3.out" }, sc[2].start + 0.5);
+    window.__timelines["sc09-password"] = tl;
+  </script>
+</body>
+</html>

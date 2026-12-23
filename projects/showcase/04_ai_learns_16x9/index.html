@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>04 — How AI Learns (Neural Network)</title>
+  <script src="../../../assets/vendor/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #050816; font-family: "Segoe UI", system-ui, sans-serif; color: #eef4ff; overflow: hidden; }
+    #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: radial-gradient(circle at 20% 25%, rgba(124,58,237,0.22), transparent 46%), radial-gradient(circle at 80% 75%, rgba(0,229,255,0.2), transparent 46%), #050816; }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+    .safe { position: absolute; inset: 46px 76px 116px 76px; display: flex; flex-direction: column; justify-content: center; }
+    .tag { display: inline-block; align-self: flex-start; font-family: Consolas, monospace; font-size: 18px; color: #00e5ff; border: 1.5px solid #00e5ff; padding: 7px 16px; border-radius: 8px; }
+    h1 { font-size: 62px; font-weight: 800; line-height: 1.06; margin-top: 16px; }
+    .body { font-size: 24px; color: #a9b8d8; margin-top: 14px; line-height: 1.4; }
+    .edge { stroke: rgba(0,229,255,0.45); stroke-width: 3; }
+    .pulse { fill: #f472b6; }
+    .nd { fill: #0e1730; stroke: #00e5ff; stroke-width: 4; }
+    .nd-v { stroke: #a78bfa; }
+    .subtitle-strip { position: absolute; left: 96px; right: 96px; bottom: 26px; background: rgba(5,8,22,0.94); border: 1.5px solid rgba(167,139,250,0.45); color: #fff; border-radius: 16px; padding: 12px 24px; text-align: center; font-size: 24px; font-weight: 700; line-height: 1.32; z-index: 30; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .sub-w { display: inline-block; padding: 1px 6px; border-radius: 6px; color: #9db0d4; }
+    .sub-w.past { color: #fff; }
+    .sub-w.active { background: #00e5ff; color: #050816; }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="sc04-ai" data-duration="17">
+    <div id="grid" style="position:absolute;inset:-50px;background-image:linear-gradient(rgba(167,139,250,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.08) 1px,transparent 1px);background-size:56px 56px;"></div>
+
+    <div class="clip" id="n0" data-start="0" data-duration="3.5"><div class="cam" id="nc0"><div class="safe" style="align-items:center;text-align:center;">
+      <div class="tag" style="align-self:center;">DARK TECH EXPLAINER</div>
+      <h1>How <span style="color:#00e5ff;">AI</span> Actually<br/><span style="color:#a78bfa;">Learns From Data</span></h1>
+      <p class="body">Nodes, weights, and error feedback in four steps.</p>
+    </div></div></div>
+
+    <div class="clip" id="n1" data-start="3.3" data-duration="3.6"><div class="cam" id="nc1"><div class="safe">
+      <div class="tag">STEP 1 · INPUT → WEIGHTED CONNECTIONS</div>
+      <svg width="1120" height="390" viewBox="0 0 1120 390" style="margin-top:20px;width:100%;">
+        <line class="edge" x1="180" y1="80" x2="560" y2="95"/><line class="edge" x1="180" y1="195" x2="560" y2="195"/><line class="edge" x1="180" y1="310" x2="560" y2="295"/><line class="edge" x1="180" y1="80" x2="560" y2="195"/><line class="edge" x1="180" y1="310" x2="560" y2="195"/>
+        <line class="edge" x1="560" y1="95" x2="940" y2="195"/><line class="edge" x1="560" y1="195" x2="940" y2="195"/><line class="edge" x1="560" y1="295" x2="940" y2="195"/>
+        <circle class="pulse p1" cx="180" cy="80" r="10"/><circle class="pulse p2" cx="180" cy="195" r="10"/><circle class="pulse p3" cx="180" cy="310" r="10"/>
+        <circle class="nd" cx="180" cy="80" r="32"/><circle class="nd" cx="180" cy="195" r="32"/><circle class="nd" cx="180" cy="310" r="32"/>
+        <circle class="nd nd-v" cx="560" cy="95" r="34"/><circle class="nd nd-v" cx="560" cy="195" r="34"/><circle class="nd nd-v" cx="560" cy="295" r="34"/>
+        <circle class="nd" cx="940" cy="195" r="46" stroke="#f472b6"/>
+        <text x="180" y="376" text-anchor="middle" fill="#a9b8d8" font-size="22" font-weight="700">INPUT</text>
+        <text x="560" y="376" text-anchor="middle" fill="#a78bfa" font-size="22" font-weight="700">HIDDEN LAYER</text>
+        <text x="940" y="376" text-anchor="middle" fill="#f472b6" font-size="22" font-weight="700">OUTPUT</text>
+      </svg>
+    </div></div></div>
+
+    <div class="clip" id="n2" data-start="6.6" data-duration="3.6"><div class="cam" id="nc2"><div class="safe">
+      <div class="tag">STEP 2 · PREDICT &amp; MEASURE ERROR</div>
+      <div style="display:flex;gap:30px;margin-top:26px;">
+        <div style="flex:1;background:rgba(14,23,48,0.9);border:2px solid #00e5ff;border-radius:20px;padding:30px;">
+          <div style="font-size:22px;color:#00e5ff;font-weight:700;">LOSS CURVE (CONCEPTUAL)</div>
+          <svg width="500" height="220" viewBox="0 0 500 220" style="margin-top:16px;width:100%;">
+            <path id="loss-path" d="M20 26 C110 150 240 175 480 198" fill="none" stroke="#f472b6" stroke-width="6" stroke-dasharray="600" stroke-dashoffset="600"/>
+          </svg>
+        </div>
+        <div style="flex:0.8;background:rgba(14,23,48,0.9);border:2px solid #a78bfa;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:22px;color:#a78bfa;font-weight:700;">WEIGHT UPDATE</div>
+          <h1 style="font-size:50px;margin-top:10px;">Adjust every<br/>connection</h1>
+        </div>
+      </div>
+    </div></div></div>
+
+    <div class="clip" id="n3" data-start="9.9" data-duration="3.6"><div class="cam" id="nc3"><div class="safe" style="align-items:center;text-align:center;">
+      <div class="tag" style="align-self:center;">STEP 3 · ITERATE</div>
+      <h1 style="margin-top:20px;">Repeat Thousands<br/>of Times → <span style="color:#00e5ff;">Patterns Emerge</span></h1>
+      <p class="body">Conceptual illustration — real models train on large datasets.</p>
+    </div></div></div>
+
+    <div class="clip" id="n4" data-start="13.2" data-duration="4.0"><div class="cam" id="nc4"><div class="safe" style="align-items:center;text-align:center;">
+      <div class="tag" style="align-self:center;">AR-ISP DARK TECH</div>
+      <h1 style="margin-top:20px;">Explore How<br/><span style="color:#a78bfa;">Intelligence Scales</span></h1>
+    </div></div></div>
+  </div>
+  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const sc = ARISP.scenes;
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#grid", { x: -56, y: -56, duration: ARISP.duration, ease: "none" }, 0);
+    sc.forEach((s, i) => {
+      ARISP.sceneIn(tl, `#n${i}`, s.start, s.transition, 0.48);
+      ARISP.cameraPush(tl, `#nc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISP.sceneOut(tl, `#n${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
+    });
+    tl.to(".p1", { x: 760, y: 115, duration: 1.4, repeat: 2, ease: "power1.inOut" }, sc[1].start)
+      .to(".p2", { x: 760, y: 0, duration: 1.3, repeat: 2, ease: "power1.inOut" }, sc[1].start + 0.2)
+      .to(".p3", { x: 760, y: -115, duration: 1.5, repeat: 2, ease: "power1.inOut" }, sc[1].start + 0.35)
+      .to("#loss-path", { strokeDashoffset: 0, duration: 1.6, ease: "power2.out" }, sc[2].start + 0.3);
+    window.__timelines["sc04-ai"] = tl;
+  </script>
+</body>
+</html>

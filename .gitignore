@@ -1,20 +1,51 @@
-# AR-ISP v2.0 .gitignore
+# AR-ISP .gitignore — Keep secrets, renders, backups, and caches out of GitHub
+
+# Python & test caches
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.venv/
+venv/
+node_modules/
+
+# Secrets, credentials, keys & environment files
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.pfx
+*.p12
+*secret*
+*credential*
+*credentials*
+*token*
+*oauth*
+client_secrets*.json
+service_account*.json
+
+# Temp, locks, logs & intermediate audio
 *.lock
 *.tmp
 *.log
 *.wav
 *.ffmpeg.log
-.env
-.env.*
-*credentials*
-*secret*
-*token*
 
-# Local backups, cloud staging mirrors & generated video binaries
+# Backups, cloud mirrors & rendered media outputs
 backups/
 cloud/drive_mirror/
-exports/*.mp4
+exports/
 renders/
+products/
+projects/*/captions.srt
+projects/*/sync_config.json
+projects/*/quality_report.*
+projects/*/render_meta.json
+render_jobs/*.json
+
+# Generated voiceover audio & nested report artifacts
+*.mp3
+*.mp4
+projects/*/*/quality_gate.json
+projects/*/*/quality_report.*
+projects/showcase/qa_summary_partial.json

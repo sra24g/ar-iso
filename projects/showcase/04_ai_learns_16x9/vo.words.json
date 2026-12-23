@@ -1,0 +1,234 @@
+{
+  "video_id": "04_ai_learns_16x9",
+  "engine": "edge-tts (free neural TTS WordBoundary)",
+  "voice": "en-US-AriaNeural",
+  "language": "en",
+  "script": "How does an AI actually learn from data? Information enters through input nodes and flows across weighted connections. The network predicts an answer, measures the error, and adjusts every weight. Repeat that cycle thousands of times, and patterns emerge. Explore how intelligence scales.",
+  "raw_word_count": 43,
+  "aligned_word_count": 43,
+  "corrections_applied": 0,
+  "words": [
+    {
+      "word": "How",
+      "start": 0.097,
+      "end": 0.286
+    },
+    {
+      "word": "does",
+      "start": 0.298,
+      "end": 0.439
+    },
+    {
+      "word": "an",
+      "start": 0.451,
+      "end": 0.604
+    },
+    {
+      "word": "AI",
+      "start": 0.616,
+      "end": 1.005
+    },
+    {
+      "word": "actually",
+      "start": 1.017,
+      "end": 1.465
+    },
+    {
+      "word": "learn",
+      "start": 1.477,
+      "end": 1.736
+    },
+    {
+      "word": "from",
+      "start": 1.748,
+      "end": 1.901
+    },
+    {
+      "word": "data?",
+      "start": 1.913,
+      "end": 2.314
+    },
+    {
+      "word": "Information",
+      "start": 3.125,
+      "end": 3.856
+    },
+    {
+      "word": "enters",
+      "start": 3.868,
+      "end": 4.198
+    },
+    {
+      "word": "through",
+      "start": 4.21,
+      "end": 4.351
+    },
+    {
+      "word": "input",
+      "start": 4.363,
+      "end": 4.752
+    },
+    {
+      "word": "nodes",
+      "start": 4.764,
+      "end": 5.106
+    },
+    {
+      "word": "and",
+      "start": 5.118,
+      "end": 5.271
+    },
+    {
+      "word": "flows",
+      "start": 5.283,
+      "end": 5.649
+    },
+    {
+      "word": "across",
+      "start": 5.66,
+      "end": 5.978
+    },
+    {
+      "word": "weighted",
+      "start": 5.991,
+      "end": 6.298
+    },
+    {
+      "word": "connections.",
+      "start": 6.309,
+      "end": 7.04
+    },
+    {
+      "word": "The",
+      "start": 7.866,
+      "end": 8.019
+    },
+    {
+      "word": "network",
+      "start": 8.031,
+      "end": 8.479
+    },
+    {
+      "word": "predicts",
+      "start": 8.491,
+      "end": 8.857
+    },
+    {
+      "word": "an",
+      "start": 8.868,
+      "end": 8.962
+    },
+    {
+      "word": "answer,",
+      "start": 8.974,
+      "end": 9.399
+    },
+    {
+      "word": "measures",
+      "start": 9.587,
+      "end": 9.929
+    },
+    {
+      "word": "the",
+      "start": 9.941,
+      "end": 10.035
+    },
+    {
+      "word": "error,",
+      "start": 10.047,
+      "end": 10.401
+    },
+    {
+      "word": "and",
+      "start": 10.566,
+      "end": 10.66
+    },
+    {
+      "word": "adjusts",
+      "start": 10.672,
+      "end": 11.073
+    },
+    {
+      "word": "every",
+      "start": 11.085,
+      "end": 11.344
+    },
+    {
+      "word": "weight.",
+      "start": 11.356,
+      "end": 11.792
+    },
+    {
+      "word": "Repeat",
+      "start": 12.606,
+      "end": 13.019
+    },
+    {
+      "word": "that",
+      "start": 13.031,
+      "end": 13.184
+    },
+    {
+      "word": "cycle",
+      "start": 13.196,
+      "end": 13.538
+    },
+    {
+      "word": "thousands",
+      "start": 13.55,
+      "end": 13.986
+    },
+    {
+      "word": "of",
+      "start": 13.998,
+      "end": 14.078
+    },
+    {
+      "word": "times,",
+      "start": 14.08,
+      "end": 14.528
+    },
+    {
+      "word": "and",
+      "start": 14.67,
+      "end": 14.811
+    },
+    {
+      "word": "patterns",
+      "start": 14.823,
+      "end": 15.271
+    },
+    {
+      "word": "emerge.",
+      "start": 15.283,
+      "end": 15.837
+    },
+    {
+      "word": "Explore",
+      "start": 16.651,
+      "end": 17.193
+    },
+    {
+      "word": "how",
+      "start": 17.205,
+      "end": 17.382
+    },
+    {
+      "word": "intelligence",
+      "start": 17.394,
+      "end": 17.948
+    },
+    {
+      "word": "scales.",
+      "start": 17.96,
+      "end": 18.502
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.097,
+      "end": 18.502,
+      "text": "How does an AI actually learn from data? Information enters through input nodes and flows across weighted connections. The network predicts an answer, measures the error, and adjusts every weight. Repeat that cycle thousands of times, and patterns emerge. Explore how intelligence scales."
+    }
+  ]
+}

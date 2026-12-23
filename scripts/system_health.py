@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import platform
 import shutil
 import sys
@@ -9,12 +10,36 @@ from pathlib import Path
 
 import psutil
 
-ROOT = Path("C:/ar-isp")
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _cs_skill_exists() -> bool:
+    env_path = os.environ.get("CS_SKILL_PATH")
+    candidates = [Path(env_path)] if env_path else []
+    candidates.append(Path.home() / ".gemini" / "config" / "plugins" / "cs" / "skills" / "cs" / "SKILL.md")
+    return any(p.exists() for p in candidates)
+
+
+def _remotion_refs_exist() -> bool:
+    return (Path.home() / ".gemini" / "config" / "skills" / "remotion-video" / "references").is_dir()
+
+
+def _chrome_exists() -> bool:
+    for p in (
+        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+        Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
+        Path.home() / "AppData/Local/Google/Chrome/Application/chrome.exe",
+        Path("/usr/bin/google-chrome"),
+        Path("/usr/bin/chromium"),
+    ):
+        if p.exists():
+            return True
+    return shutil.which("google-chrome") is not None or shutil.which("chromium") is not None
 
 
 def check_health() -> dict:
     vm = psutil.virtual_memory()
-    disk = shutil.disk_usage("C:/")
+    disk = shutil.disk_usage(str(ROOT))
     cpu_pct = psutil.cpu_percent(interval=0.2)
     ram_free_gb = round(vm.available / (1024 ** 3), 2)
     disk_free_gb = round(disk.free / (1024 ** 3), 2)
@@ -31,18 +56,20 @@ def check_health() -> dict:
         "git_ok": shutil.which("git") is not None,
         "ffmpeg_ok": shutil.which("ffmpeg") is not None,
         "ffprobe_ok": shutil.which("ffprobe") is not None,
-        "chrome_ok": Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe").exists(),
+        "chrome_ok": _chrome_exists(),
         "master_skill_ok": (ROOT / ".agents" / "skills" / "ar-isp" / "SKILL.md").exists(),
-        "cs_skill_ok": Path("C:/Users/antua/.gemini/config/plugins/cs/skills/cs/SKILL.md").exists(),
+        "cs_skill_ok": _cs_skill_exists(),
         "hyperframes_runner_ok": (ROOT / "engines" / "hyperframes" / "render_html_video.py").exists(),
-        "remotion_refs_ok": Path("C:/Users/antua/.gemini/config/skills/remotion-video/references").is_dir(),
+        "remotion_refs_ok": _remotion_refs_exist(),
         "motion_rules_ok": (ROOT / "engines" / "remotion" / "motion_design_source.md").exists(),
+        "subtitle_sync_ok": (ROOT / "core" / "subtitle_sync.py").exists(),
         "bangla_fonts_ok": (
             (ROOT / "assets" / "fonts" / "HindSiliguri-Bold.ttf").exists()
             and (ROOT / "assets" / "fonts" / "NotoSansBengali.ttf").exists()
         ),
         "gsap_local_ok": (ROOT / "assets" / "vendor" / "gsap.min.js").exists(),
         "colab_notebook_ok": (ROOT / "colab" / "ar_isp_motion_graphics.ipynb").exists(),
+        "reference_workflow_ok": (ROOT / ".agents" / "skills" / "ar-isp" / "workflows" / "reference_analysis.md").exists(),
         "all_4_templates_ok": all(
             (ROOT / "templates" / m / "index.html").exists()
             for m in ("saas-ui", "dark-tech", "vector-documentary", "bangla-explainer")

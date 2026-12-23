@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>01 — বৃষ্টি কীভাবে হয়? (Water Cycle)</title>
+  <script src="../../../assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Hind Siliguri"; src: url("../../../assets/fonts/HindSiliguri-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Hind Siliguri"; src: url("../../../assets/fonts/HindSiliguri-Bold.ttf") format("truetype"); font-weight: 700; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #0c2b44; font-family: "Hind Siliguri", "Nirmala UI", sans-serif; color: #f2f9ff; overflow: hidden; }
+    #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: linear-gradient(180deg, #0d3b66 0%, #1c6ea4 52%, #0b4f6c 100%); }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+    .safe { position: absolute; inset: 44px 72px 118px 72px; display: flex; flex-direction: column; justify-content: center; }
+    .chip { display: inline-block; align-self: flex-start; background: #ffd166; color: #0c2b44; font-weight: 700; font-size: 20px; padding: 6px 18px; border-radius: 999px; }
+    h1 { font-size: 62px; font-weight: 700; line-height: 1.22; margin-top: 16px; }
+    .body { font-size: 26px; line-height: 1.4; color: #d6ecff; margin-top: 12px; font-weight: 400; }
+    .card-row { display: flex; align-items: center; gap: 36px; width: 100%; }
+    .glass { background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.28); border-radius: 22px; padding: 26px 30px; }
+    .cycle-arrow { fill: none; stroke: #ffd166; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; }
+    .drop { fill: #7ce8ff; }
+    .wave { fill: none; stroke: #a8f0ff; stroke-width: 4; opacity: 0.7; }
+    .subtitle-strip { position: absolute; left: 90px; right: 90px; bottom: 26px; background: rgba(6,22,36,0.92); border: 1.5px solid rgba(124,232,255,0.45); color: #fff; border-radius: 16px; padding: 12px 24px; text-align: center; font-size: 25px; font-weight: 700; line-height: 1.32; z-index: 30; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .sub-w { display: inline-block; padding: 1px 6px; border-radius: 6px; color: #b9dcf2; }
+    .sub-w.past { color: #fff; }
+    .sub-w.active { background: #ffd166; color: #0c2b44; }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="sc01-rain" data-duration="17">
+    <svg width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;opacity:0.25;pointer-events:none;">
+      <circle id="bg-sun" cx="1080" cy="120" r="88" fill="#ffd166"/>
+      <path id="bg-wave" d="M0 640 Q160 610 320 640 T640 640 T960 640 T1280 640 L1280 720 L0 720Z" fill="#062135"/>
+    </svg>
+
+    <!-- Scene 1: Hook -->
+    <div class="clip" id="s0" data-start="0" data-duration="3.6">
+      <div class="cam" id="cm0"><div class="safe" style="align-items:center;text-align:center;">
+        <div class="chip" style="align-self:center;">বাংলা বিজ্ঞান পাঠ</div>
+        <h1 class="h0" style="margin-top:22px;">আকাশ থেকে <span style="color:#ffd166;">বৃষ্টি</span><br/>কীভাবে পড়ে?</h1>
+        <p class="body">জলচক্রের ৪টি সহজ ধাপ দেখে নিন।</p>
+      </div></div>
+    </div>
+
+    <!-- Scene 2: Evaporation -->
+    <div class="clip" id="s1" data-start="3.4" data-duration="3.8">
+      <div class="cam" id="cm1"><div class="safe">
+        <div class="card-row">
+          <div style="flex:1;">
+            <div class="chip">ধাপ ১ · বাষ্পীভবন</div>
+            <h1>সূর্যের তাপে<br/><span style="color:#ffd166;">বাষ্প হয়ে ওড়ে</span></h1>
+            <p class="body">সাগর ও নদীর পানি গরম হয়ে হালকা বাষ্প আকারে আকাশে ওঠে।</p>
+          </div>
+          <svg width="440" height="360" viewBox="0 0 440 360">
+            <circle class="sun-rot" cx="350" cy="70" r="46" fill="#ffd166"/>
+            <path d="M0 280 Q110 250 220 280 T440 280 L440 360 L0 360Z" fill="#0a3d62"/>
+            <path class="evap" d="M90 255 Q70 200 100 140 T95 55" fill="none" stroke="#9be7ff" stroke-width="6" stroke-linecap="round"/>
+            <path class="evap" d="M200 255 Q180 190 215 130 T205 45" fill="none" stroke="#9be7ff" stroke-width="6" stroke-linecap="round"/>
+            <path class="evap" d="M310 255 Q290 200 320 145 T310 65" fill="none" stroke="#9be7ff" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- Scene 3: Condensation / Cloud -->
+    <div class="clip" id="s2" data-start="6.8" data-duration="3.8">
+      <div class="cam" id="cm2"><div class="safe">
+        <div class="card-row">
+          <svg width="460" height="330" viewBox="0 0 460 330">
+            <g id="big-cloud">
+              <ellipse cx="230" cy="185" rx="145" ry="66" fill="#e8f4fc"/>
+              <circle cx="145" cy="150" r="56" fill="#f3faff"/>
+              <circle cx="245" cy="118" r="72" fill="#ffffff"/>
+              <circle cx="328" cy="152" r="52" fill="#eaf5ff"/>
+            </g>
+            <path class="cycle-arrow" d="M120 290 C90 220 140 160 200 160"/>
+          </svg>
+          <div style="flex:1;">
+            <div class="chip">ধাপ ২ · ঘনীভবন</div>
+            <h1>ঠান্ডা বাতাসে<br/><span style="color:#7ce8ff;">মেঘ তৈরি হয়</span></h1>
+            <p class="body">উপরের শীতল স্তরে জলীয় বাষ্প জমে ক্ষুদ্র জলকণা ও ঘন মেঘ বানায়।</p>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- Scene 4: Precipitation + Full Water Cycle Diagram -->
+    <div class="clip" id="s3" data-start="10.2" data-duration="3.8">
+      <div class="cam" id="cm3"><div class="safe">
+        <div class="chip">ধাপ ৩ · বৃষ্টিপাত (সম্পূর্ণ জলচক্র)</div>
+        <div class="card-row" style="margin-top:14px;">
+          <div style="flex:0.95;">
+            <h1>ভারী মেঘ থেকে<br/><span style="color:#ffd166;">ঝরে পড়ে বৃষ্টি</span></h1>
+            <p class="body">জলকণা বড় ও ভারী হলে অভিকর্ষের টানে বৃষ্টি হয়ে পৃথিবীতে ফেরে।</p>
+          </div>
+          <svg width="520" height="360" viewBox="0 0 520 360" class="glass" style="padding:0;">
+            <g id="rain-cloud"><ellipse cx="260" cy="95" rx="120" ry="44" fill="#d0e8fa"/><circle cx="195" cy="78" r="40" fill="#e1f1fd"/><circle cx="275" cy="64" r="50" fill="#c3e0f7"/><circle cx="338" cy="82" r="36" fill="#d8ecfb"/></g>
+            <circle class="drop d1" cx="195" cy="165" r="7"/><circle class="drop d2" cx="245" cy="185" r="7"/><circle class="drop d3" cx="295" cy="155" r="7"/><circle class="drop d4" cx="340" cy="180" r="7"/><circle class="drop d5" cx="220" cy="215" r="6"/><circle class="drop d6" cx="315" cy="220" r="6"/>
+            <path d="M0 300 Q130 275 260 300 T520 300 L520 360 L0 360Z" fill="#093855"/>
+            <path class="cycle-arrow" d="M85 280 C65 180 110 100 165 95"/>
+            <path class="cycle-arrow" d="M365 110 C430 140 445 220 420 278"/>
+          </svg>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- Scene 5: CTA -->
+    <div class="clip" id="s4" data-start="13.6" data-duration="4.0">
+      <div class="cam" id="cm4"><div class="safe" style="align-items:center;text-align:center;">
+        <div class="chip" style="align-self:center;">জলচক্র · সংরক্ষণ করুন</div>
+        <h1 style="margin-top:18px;">প্রকৃতির এই চক্রেই<br/><span style="color:#ffd166;">চলে আমাদের পৃথিবী</span></h1>
+        <p class="body" style="background:#ffd166;color:#0c2b44;padding:12px 32px;border-radius:999px;font-weight:700;margin-top:26px;">আরও বাংলা বিজ্ঞান ভিডিওর জন্য সাথে থাকুন</p>
+      </div></div>
+    </div>
+  </div>
+  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const sc = ARISP.scenes;
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#bg-sun", { scale: 1.15, transformOrigin: "center", duration: ARISP.duration, ease: "sine.inOut" }, 0)
+      .to("#bg-wave", { x: -45, duration: ARISP.duration, ease: "none" }, 0);
+    sc.forEach((s, i) => {
+      ARISP.sceneIn(tl, `#s${i}`, s.start, s.transition, 0.48);
+      ARISP.cameraPush(tl, `#cm${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISP.sceneOut(tl, `#s${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
+    });
+    tl.from(".h0", { y: 30, opacity: 0, scale: 0.92, duration: 0.55, ease: "back.out(1.4)" }, 0.1)
+      .to(".evap", { y: -45, opacity: 0.2, duration: 0.9, stagger: 0.2, yoyo: true, repeat: 4, ease: "sine.inOut" }, sc[1].start)
+      .to("#big-cloud", { scale: 1.08, x: 18, transformOrigin: "center", duration: 1.6, yoyo: true, repeat: 2, ease: "sine.inOut" }, sc[2].start)
+      .to(".cycle-arrow", { strokeDashoffset: 0, duration: 1.1, stagger: 0.25, ease: "power2.out" }, sc[2].start + 0.2)
+      .to(".drop", { y: 115, duration: 0.62, stagger: { each: 0.1, repeat: 5 }, ease: "power1.in" }, sc[3].start);
+    window.__timelines["sc01-rain"] = tl;
+  </script>
+</body>
+</html>

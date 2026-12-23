@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>08 — Bangla Online Course Ad (Sample)</title>
+  <script src="../../../assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Hind Siliguri"; src: url("../../../assets/fonts/HindSiliguri-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Hind Siliguri"; src: url("../../../assets/fonts/HindSiliguri-Bold.ttf") format("truetype"); font-weight: 700; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #2e1065; font-family: "Hind Siliguri", "Nirmala UI", sans-serif; color: #fff; overflow: hidden; }
+    #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; background: radial-gradient(circle at 30% 20%, #6d28d9 0%, #2e1065 65%, #1e0b42 100%); }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+    .safe { position: absolute; inset: 148px 46px 390px 46px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .badge { background: #facc15; color: #1e0b42; font-size: 24px; font-weight: 700; padding: 8px 24px; border-radius: 999px; }
+    h1 { font-size: 62px; font-weight: 700; line-height: 1.2; margin-top: 20px; }
+    .ben { width: 100%; background: rgba(255,255,255,0.14); border: 2px solid rgba(250,204,21,0.5); border-radius: 22px; padding: 24px; font-size: 34px; font-weight: 700; margin-top: 18px; }
+    .cd { font-size: 170px; font-weight: 700; color: #facc15; line-height: 1; }
+    .cta { background: #facc15; color: #1e0b42; font-size: 36px; font-weight: 700; padding: 20px 44px; border-radius: 999px; margin-top: 28px; }
+    .subtitle-strip { position: absolute; left: 40px; right: 40px; bottom: 242px; background: rgba(20,7,46,0.95); border: 2px solid rgba(250,204,21,0.55); color: #fff; border-radius: 16px; padding: 14px 18px; text-align: center; font-size: 36px; font-weight: 700; line-height: 1.24; z-index: 30; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .sub-w { display: inline-block; padding: 1px 6px; border-radius: 6px; color: #d0c0ef; }
+    .sub-w.past { color: #fff; }
+    .sub-w.active { background: #facc15; color: #1e0b42; }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="sc08-course" data-duration="16">
+    <div class="clip" id="k0" data-start="0" data-duration="3.3"><div class="cam" id="kc0"><div class="safe">
+      <div class="badge">নমুনা অনলাইন কোর্স</div>
+      <h1>নতুন দক্ষতা<br/><span style="color:#facc15;">শিখতে চান?</span></h1>
+      <p style="font-size:32px;color:#e4d9ff;margin-top:18px;">নমুনা বিজ্ঞাপন কনসেপ্ট</p>
+    </div></div></div>
+
+    <div class="clip" id="k1" data-start="3.1" data-duration="3.4"><div class="cam" id="kc1"><div class="safe">
+      <div class="badge">কোর্সে যা থাকছে</div>
+      <div class="ben">✓ সহজ বাংলা পাঠ</div>
+      <div class="ben">✓ বাস্তব প্রজেক্ট</div>
+      <div class="ben">✓ সরাসরি গাইডলাইন</div>
+    </div></div></div>
+
+    <div class="clip" id="k2" data-start="6.3" data-duration="3.4"><div class="cam" id="kc2"><div class="safe">
+      <div class="badge">নতুন ব্যাচ কাউন্টডাউন</div>
+      <div class="cd" id="cd-num">৩</div>
+      <p style="font-size:34px;margin-top:14px;">শুরু হচ্ছে শিগগিরই</p>
+    </div></div></div>
+
+    <div class="clip" id="k3" data-start="9.5" data-duration="3.4"><div class="cam" id="kc3"><div class="safe">
+      <h1>শিখুন সহজ<br/><span style="color:#facc15;">বাংলায়</span></h1>
+      <p style="font-size:32px;color:#e4d9ff;margin-top:18px;">নিজের সময়ে, নিজের গতিতে</p>
+    </div></div></div>
+
+    <div class="clip" id="k4" data-start="12.7" data-duration="3.8"><div class="cam" id="kc4"><div class="safe">
+      <div class="badge">নমুনা বিজ্ঞাপন</div>
+      <h1>আজই আসন<br/><span style="color:#facc15;">নিশ্চিত করুন</span></h1>
+      <div class="cta" id="cta-btn">এখনই যোগ দিন →</div>
+    </div></div></div>
+  </div>
+  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const sc = ARISP.scenes;
+    const tl = gsap.timeline({ paused: true });
+    sc.forEach((s, i) => {
+      ARISP.sceneIn(tl, `#k${i}`, s.start, s.transition, 0.48);
+      ARISP.cameraPush(tl, `#kc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISP.sceneOut(tl, `#k${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
+    });
+    tl.from(".ben", { x: -40, opacity: 0, duration: 0.48, stagger: 0.22, ease: "back.out(1.4)" }, sc[1].start + 0.2)
+      .call(() => { document.getElementById("cd-num").textContent = "৩"; }, null, sc[2].start + 0.1)
+      .call(() => { document.getElementById("cd-num").textContent = "২"; }, null, sc[2].start + 1.0)
+      .call(() => { document.getElementById("cd-num").textContent = "১"; }, null, sc[2].start + 1.9)
+      .call(() => { document.getElementById("cd-num").textContent = "শুরু!"; }, null, sc[2].start + 2.7)
+      .to("#cta-btn", { scale: 1.08, duration: 0.55, yoyo: true, repeat: 4, ease: "sine.inOut" }, sc[4].start + 0.4);
+    window.__timelines["sc08-course"] = tl;
+  </script>
+</body>
+</html>

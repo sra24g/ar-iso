@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "segments": [
+    { "start": 0.2, "end": 3.3, "text": "Autonomous pipelines turn raw code into motion." },
+    { "start": 3.6, "end": 6.9, "text": "Cloud GPU whisper syncs every spoken word." },
+    { "start": 7.2, "end": 10.3, "text": "Precision explainers rendered at thirty frames." }
+  ],
+  "words": [
+    { "word": "Autonomous", "start": 0.2, "end": 0.85 },
+    { "word": "pipelines", "start": 0.9, "end": 1.45 },
+    { "word": "turn", "start": 1.5, "end": 1.85 },
+    { "word": "raw", "start": 1.9, "end": 2.2 },
+    { "word": "code", "start": 2.25, "end": 2.6 },
+    { "word": "into", "start": 2.65, "end": 2.9 },
+    { "word": "motion.", "start": 2.95, "end": 3.35 },
+    { "word": "Cloud", "start": 3.6, "end": 4.0 },
+    { "word": "GPU", "start": 4.05, "end": 4.45 },
+    { "word": "whisper", "start": 4.5, "end": 5.0 },
+    { "word": "syncs", "start": 5.05, "end": 5.45 },
+    { "word": "every", "start": 5.5, "end": 5.95 },
+    { "word": "spoken", "start": 6.0, "end": 6.45 },
+    { "word": "word.", "start": 6.5, "end": 6.9 },
+    { "word": "Precision", "start": 7.2, "end": 7.8 },
+    { "word": "explainers", "start": 7.85, "end": 8.45 },
+    { "word": "rendered", "start": 8.5, "end": 9.0 },
+    { "word": "at", "start": 9.05, "end": 9.25 },
+    { "word": "thirty", "start": 9.3, "end": 9.75 },
+    { "word": "frames.", "start": 9.8, "end": 10.3 }
+  ]
+}

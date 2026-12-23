@@ -6,7 +6,8 @@ import json
 import shutil
 from pathlib import Path
 
-MIRROR_ROOT = Path("C:/ar-isp/cloud/drive_mirror")
+ROOT = Path(__file__).resolve().parent.parent
+MIRROR_ROOT = ROOT / "cloud" / "drive_mirror"
 MANIFEST = MIRROR_ROOT / "sync_manifest.json"
 
 

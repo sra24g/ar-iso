@@ -1,0 +1,76 @@
+{
+  "prompt": "app er ad",
+  "detected": {
+    "topic": "saas_app_promo",
+    "audience": "Founders, creators & busy teams",
+    "language": "en",
+    "format": "16:9",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "palette": "slate_app",
+    "voice": "en-US-AndrewNeural",
+    "sample_data_labeled": true,
+    "neon_colors_allowed": false
+  },
+  "defaults_stated": [
+    "Language defaulted to 'en' based on prompt text.",
+    "Format defaulted to '16:9' (1920x1080 @ 30fps).",
+    "Palette set to muted editorial 'slate_app' (zero neon/glow).",
+    "Max 8 on-screen words per scene (subtitles excluded), 3+ moving layers per scene."
+  ],
+  "clarifying_question_if_needed": "Do you have a real brand name or custom voiceover file to replace the sample defaults?",
+  "script": "Too many apps slow your team down. Meet TaskFlow, a sample workspace app. Click once to sort every project card. Watch progress bars jump with live sample stats. Try the sample demo today.",
+  "storyboard": [
+    {
+      "id": "s1",
+      "title": "Clutter hook",
+      "on_screen_words": "5 apps slow teams",
+      "visual": "Five messy floating app windows wobbling around stressed character",
+      "transition": "none",
+      "layers": [
+        "bg:muted_grid",
+        "subject:messy_windows",
+        "detail:alert_dots"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Single workspace click",
+      "on_screen_words": "1 workspace · TaskFlow",
+      "visual": "Animated cursor glides onto Sort button, clicks with overshoot ripple",
+      "transition": "slide",
+      "layers": [
+        "bg:muted_grid",
+        "subject:app_ui_cursor",
+        "detail:click_ripple"
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Sample stats chart",
+      "on_screen_words": "Sample data · 38% faster",
+      "visual": "Labeled bar chart (Sample Data) rising cleanly as character points",
+      "transition": "wipe",
+      "layers": [
+        "bg:muted_grid",
+        "subject:chart_character",
+        "detail:data_ticks"
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "CTA mockup",
+      "on_screen_words": "Try TaskFlow sample",
+      "visual": "Phone & laptop mockups slide together with pulsing button",
+      "transition": "zoom",
+      "layers": [
+        "bg:muted_grid",
+        "subject:device_mockups",
+        "detail:floating_shapes"
+      ]
+    }
+  ]
+}

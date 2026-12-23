@@ -1,0 +1,76 @@
+{
+  "prompt": "rain video",
+  "detected": {
+    "topic": "rain_water_cycle",
+    "audience": "Students & curious general viewers",
+    "language": "en",
+    "format": "16:9",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "palette": "editorial_rain",
+    "voice": "en-US-AriaNeural",
+    "sample_data_labeled": true,
+    "neon_colors_allowed": false
+  },
+  "defaults_stated": [
+    "Language defaulted to 'en' based on prompt text.",
+    "Format defaulted to '16:9' (1920x1080 @ 30fps).",
+    "Palette set to muted editorial 'editorial_rain' (zero neon/glow).",
+    "Max 8 on-screen words per scene (subtitles excluded), 3+ moving layers per scene."
+  ],
+  "clarifying_question_if_needed": "Do you have a real brand name or custom voiceover file to replace the sample defaults?",
+  "script": "Sunlight warms the ocean and lifts water vapor into the sky. Cool air gathers that vapor into drifting clouds. Heavy droplets fall as rain to feed rivers and hills. The water cycle keeps running every day.",
+  "storyboard": [
+    {
+      "id": "s1",
+      "title": "Sun heats ocean",
+      "on_screen_words": "Sun heats water",
+      "visual": "Animated sun rays, rippling ocean waves, rising vapor arrows",
+      "transition": "none",
+      "layers": [
+        "bg:sky_hills",
+        "subject:ocean_sun",
+        "detail:vapor_particles"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Evaporation rises",
+      "on_screen_words": "Vapor rises upward",
+      "visual": "Vapor ribbons climbing along curved SVG path toward cool sky",
+      "transition": "slide",
+      "layers": [
+        "bg:sky_gradient",
+        "subject:vapor_ribbons",
+        "detail:floating_droplets"
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Clouds condense",
+      "on_screen_words": "Clouds form above",
+      "visual": "Puffing cloud morphing bigger and darker with drifting mist",
+      "transition": "wipe",
+      "layers": [
+        "bg:sky_hills",
+        "subject:morphing_cloud",
+        "detail:wind_streaks"
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Rain falls",
+      "on_screen_words": "Rain feeds earth",
+      "visual": "Falling raindrop particles, puddle ripples, cycle loop arrow",
+      "transition": "zoom",
+      "layers": [
+        "bg:sky_hills",
+        "subject:rain_cloud_ground",
+        "detail:splash_ripples"
+      ]
+    }
+  ]
+}

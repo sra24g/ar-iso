@@ -7,10 +7,10 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path("C:/ar-isp/scripts")))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 from system_health import check_health  # noqa: E402
 
-ROOT = Path("C:/ar-isp")
 ERROR_LOG = ROOT / "logs" / "error_log.md"
 
 

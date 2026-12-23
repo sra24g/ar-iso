@@ -1,0 +1,30 @@
+{
+  "language": "en",
+  "segments": [
+    { "start": 0.2, "end": 3.3, "text": "Meet the studio built entirely in code." },
+    { "start": 3.6, "end": 6.9, "text": "Every archival brief animates on the beat." },
+    { "start": 7.2, "end": 10.3, "text": "Vector stories crafted for modern audiences." }
+  ],
+  "words": [
+    { "word": "Meet", "start": 0.2, "end": 0.6 },
+    { "word": "the", "start": 0.65, "end": 0.85 },
+    { "word": "studio", "start": 0.9, "end": 1.4 },
+    { "word": "built", "start": 1.45, "end": 1.8 },
+    { "word": "entirely", "start": 1.85, "end": 2.45 },
+    { "word": "in", "start": 2.5, "end": 2.75 },
+    { "word": "code.", "start": 2.8, "end": 3.3 },
+    { "word": "Every", "start": 3.6, "end": 4.05 },
+    { "word": "archival", "start": 4.1, "end": 4.7 },
+    { "word": "brief", "start": 4.75, "end": 5.2 },
+    { "word": "animates", "start": 5.25, "end": 5.85 },
+    { "word": "on", "start": 5.9, "end": 6.1 },
+    { "word": "the", "start": 6.15, "end": 6.35 },
+    { "word": "beat.", "start": 6.4, "end": 6.9 },
+    { "word": "Vector", "start": 7.2, "end": 7.7 },
+    { "word": "stories", "start": 7.75, "end": 8.3 },
+    { "word": "crafted", "start": 8.35, "end": 8.85 },
+    { "word": "for", "start": 8.9, "end": 9.15 },
+    { "word": "modern", "start": 9.2, "end": 9.65 },
+    { "word": "audiences.", "start": 9.7, "end": 10.3 }
+  ]
+}

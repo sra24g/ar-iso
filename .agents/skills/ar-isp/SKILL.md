@@ -1,70 +1,52 @@
 ---
 name: ar-isp
 description: >-
-  Autonomous Rendering & Intelligent Studio Platform (AR-ISP) Master Skill for
-  AI-powered 2D motion graphics, SaaS UI-card animations, dark-tech explainers,
-  2D vector cartoon documentaries, and Bangla educational explainer videos using
-  HyperFrames, Remotion, Motion Design craft rules, FFmpeg, Google Colab GPU
-  preprocessing, and the existing CS Computer Skill.
+  Autonomous Rendering & Intelligent Studio Platform (AR-ISP v3.0) Master Skill
+  for visual-first 2D animated videos (explainers, reels, SaaS ads,
+  documentaries, Bangla educational content) using mandatory prompt expansion,
+  muted editorial palettes (zero neon/glow), a reusable GSAP/SVG animation
+  library, voice-synced word-level subtitles, FFmpeg audio ducking, and an
+  automated pre-export Quality Gate.
 ---
 
-# AR-ISP — 2D Motion Graphics & Explainer Studio Platform
+# AR-ISP v3.0 — Visual-First 2D Animation Studio
 
-Single unified Master Skill for `C:/ar-isp/` (**Architecture v2.0 — 2D Motion Graphics Replacement**).
+Single unified Master Skill at `.agents/skills/ar-isp/SKILL.md`. Zero hardcoded paths.
 
-> Old 3D product advertisement architecture (Blender, Spline, Three.js 3D product modeling, perfume/cosmetics rendering) has been backed up to `C:/ar-isp/backups/pre_2d_migration_20261222/` and replaced by this HyperFrames + Remotion + FFmpeg 2D production system.
+## 1. Mandatory Prompt Expansion (Step 0)
+For any short or vague request (e.g., `"rain video"`, `"টাকা জমানো নিয়ে reel"`, `"app er ad"`), run [workflows/prompt_expansion.md](./workflows/prompt_expansion.md) via `core/prompt_expander.py` **before coding**:
+- Detect topic, audience, language, and format (`9:16` for reels/shorts, `16:9` default).
+- Write script (numbers/years as **digits**), storyboard, and shot list.
+- State sensible defaults explicitly; ask **at most one** clarifying question.
 
-## Primary Engines
+## 2. Visual-First Rules (Mandatory)
+- **Show, don't just label:** Every scene explains the idea with **cause-and-effect animated visuals** (water evaporates → cloud condenses → rain falls).
+- **Max 8 on-screen words per scene** (subtitles excluded).
+- **Zero text-only scenes** — including the hook and ending.
+- **At least 3 moving layers** per scene: `data-layer="bg"`, `data-layer="subject"`, `data-layer="detail"`.
+- Visuals fill the frame; no large empty areas.
 
-1. **Primary — HyperFrames (`heygen-com/hyperframes`, Apache-2.0, CLI `0.10.62`):**
-   - HTML/CSS/SVG/GSAP deterministic video rendering contract (`data-composition-id`, `data-duration`, `class="clip"`, `data-start`, `window.__timelines[id]`).
-   - Built-in repo skill ecosystem: `hyperframes`, `hyperframes-registry`, `media-use`, `reverse-any-video` (note: cloud `reverse-any-video` features require HeyGen Pro/auth).
-   - Local zero-bloat Chrome CDP runner (`engines/hyperframes/render_html_video.py`) reuses installed Google Chrome (`HarfBuzz` native Bengali shaping) + `FFmpeg 9.0.2`.
-2. **Secondary — Remotion (`remotion-dev/antigravity-plugin` & cached `remotion-video` skill):**
-   - Use for React/TypeScript reusable component libraries and complex multi-scene compositions.
-   - Free for individuals and teams `<= 3` people (commercial OK); teams `4+` require a paid Remotion Company License.
-3. **Motion Design Quality Rules (adapted from `haidrrrry/claude-remotion-skill`, MIT):**
-   - Zero linear interpolation — always spring/Bezier (`back.out`, `power3.out`, `expo.out`).
-   - 2–3 property staggered entrances (`opacity + y + scale`), 3–6 frame offsets.
-   - Punchier exits than entrances.
-   - 5-layer depth stack (gradient mesh, media/assets, vector/type, grade, vignette).
-   - Render → inspect extracted frames → fix visual errors → final export.
-4. **Video & Audio Assembly — FFmpeg `9.0.2` / FFprobe:**
-   - Frame encoding, `-14 LUFS` loudness normalization, audio mixing, subtitles, frame extraction, black-frame & decode QA.
-5. **Cloud Preprocessing — Google Colab Free GPU (`colab/ar_isp_motion_graphics.ipynb`):**
-   - Bangla/English `faster-whisper` transcription, word-level timestamps, optional AI illustrations/backdrops.
-   - Never waste Colab GPU on ordinary HTML/CSS/SVG rendering.
-6. **Desktop Automation — Existing CS Computer Skill (`2.2.0`):**
-   - Reuse `C:/Users/antua/.gemini/config/plugins/cs/skills/cs/SKILL.md`. Do NOT create duplicate computer-use tools.
+## 3. Mandatory Color Rule (Zero Neon / Zero Glow)
+- **FORBIDDEN:** Neon cyan (`#00e5ff`, `#00f0ff`), lime (`#a3e635`, `#39ff14`), hot pink (`#ec4899`, `#f472b6`), electric purple (`#a78bfa`, `#7c3aed`), and CSS `text-shadow: 0 0` / `box-shadow: 0 0` glow effects — even for tech, party, or futuristic topics.
+- **APPROVED PALETTES (`assets/vendor/arisp_palettes.json`):** Cream `#f5efe2`, navy `#1d2d44`, terracotta `#b85d43`, olive `#5f7145`, mustard `#d4a23c`, charcoal `#232528`, slate blue `#4a647d` / `#6e9bb5`.
 
-## Four Production Modes
+## 4. Reusable Animation Library (`assets/vendor/arisp_anim_lib.js`)
+- Rigged SVG characters (`createRiggedCharacter`: `walk`, `point`, `talk`, `blink`, `setEmotion`).
+- Motion primitives with **anticipation, easing, overshoot (`back.out`), follow-through, and staggering**: `pathDraw`, `morphShape`, `spawnParticles` (seeded deterministic), `barChart` (labeled axes + matching narration values), `uiClick`.
+- Runtime (`assets/vendor/arisp_runtime.js`): `100%→108%` camera push-in, `slide`/`wipe`/`zoom` transitions (`0.4–0.6s`) + matching SFX, voice-synced active-word subtitles (max 2 lines, single active word, digits for numbers, correct Bangla conjuncts via Chromium HarfBuzz).
 
-| Mode Key | Style | Template | Key Visuals |
-| --- | --- | --- | --- |
-| `saas-ui` | SaaS UI-Card Motion Graphics | `templates/saas-ui/index.html` | Terracotta, cream, charcoal, floating UI cards, chart bars, terminal window |
-| `dark-tech` | Dark Tech Explainer | `templates/dark-tech/index.html` | Deep navy/obsidian, neon cyan, gold accents, animated SVG circuit & HUD ring |
-| `vector-documentary` | 2D Vector Cartoon Documentary | `templates/vector-documentary/index.html` | Flat-shaded SVG narrator rig, archival parchment card, animated yellow highlight |
-| `bangla-explainer` | Bangla Educational Explainer | `templates/bangla-explainer/index.html` | Cream/beige, bold `Hind Siliguri` + `Noto Sans Bengali`, red/yellow highlights, SVG educator, bottom subtitle strip |
+## 5. Formats, Audio & Accuracy
+- **`16:9`:** `1920×1080 @ 30fps`. **`9:16`:** `1080×1920 @ 30fps` (top `200px` and bottom `350px` clear of key content).
+- **Audio:** `-14 LUFS`, `AAC 48 kHz`, music ducks smoothly under voice (`sidechaincompress`), SFX synced to visual actions.
+- **Accuracy:** Verify factual claims and cite sources; label sample data explicitly; chart labels/values must match narration.
 
-## Bangla Typography System
+## 6. Automated Quality Gate (`core/quality_gate.py`)
+Runs before delivery and rejects scenes that are text-only, exceed 8 on-screen words, have `<3` moving layers, use neon/glow colors, stay static `>1s` (OpenCV frame-diff check), clip, or fail FFprobe/decode checks. **Max 3 retries**, then report remaining failures honestly.
 
-- Local bundled fonts in `C:/ar-isp/assets/fonts/`: `HindSiliguri-Regular/SemiBold/Bold.ttf` + `NotoSansBengali.ttf` (with `Nirmala UI` fallback).
-- **Mandatory shaping rule:** Never render Bengali conjuncts (`যুক্তবর্ণ`) via Pillow without `libraqm`. Always render via Chromium/HyperFrames (`HarfBuzz` native shaping).
-
-## Automated Pipeline
-
-```text
-Reference Video -> core/reference_analyzer.py
-Script / VO     -> colab/ar_isp_motion_graphics.ipynb (Faster-Whisper word timestamps)
-Scene HTML/SVG  -> templates/<mode>/index.html
-Preview & QA    -> core/motion_pipeline.py (contract check + Chrome CDP + FFmpeg + frame QC)
-Final Export    -> exports/<project_id>.mp4 + quality_report.md
-```
-
-## References & Workflows
-
-- [references/motion_design_rules.md](./references/motion_design_rules.md)
-- [references/engines_and_licensing.md](./references/engines_and_licensing.md)
-- [references/bangla_typography.md](./references/bangla_typography.md)
+## Workflows & References
+- [workflows/prompt_expansion.md](./workflows/prompt_expansion.md)
 - [workflows/produce_2d_video.md](./workflows/produce_2d_video.md)
 - [workflows/reference_analysis.md](./workflows/reference_analysis.md)
+- [references/motion_design_rules.md](./references/motion_design_rules.md)
+- [references/bangla_typography.md](./references/bangla_typography.md)
+- [references/engines_and_licensing.md](./references/engines_and_licensing.md)

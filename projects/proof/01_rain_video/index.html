@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proof 01 — rain video (Editorial Muted Water Cycle)</title>
+  <script src="../../../assets/vendor/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #d8e2e8; font-family: "Segoe UI", system-ui, sans-serif; color: #1d2d44; overflow: hidden; }
+    #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: linear-gradient(180deg, #cddae2 0%, #eef2f3 58%, #e2dfd5 100%); }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+    .label { position: absolute; left: 74px; top: 44px; font-size: 56px; font-weight: 800; color: #1d2d44; background: rgba(245,239,226,0.9); padding: 10px 26px; border-radius: 16px; border-left: 8px solid #b85d43; z-index: 12; }
+    .subtitle-strip { position: absolute; left: 96px; right: 96px; bottom: 26px; background: rgba(29,45,68,0.95); color: #f5efe2; border-radius: 16px; padding: 12px 24px; text-align: center; font-size: 25px; font-weight: 700; line-height: 1.3; z-index: 30; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .sub-w { display: inline-block; padding: 1px 6px; border-radius: 6px; color: #c4d1de; }
+    .sub-w.past { color: #f5efe2; }
+    .sub-w.active { background: #d4a23c; color: #1d2d44; }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="proof01-rain" data-duration="15">
+    <!-- Scene 1: Sun warms ocean -->
+    <div class="clip" id="r0" data-start="0" data-duration="4">
+      <div class="cam" id="rc0">
+        <svg data-layer="bg" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <rect width="1280" height="720" fill="#dbe5eb"/>
+          <path d="M0 470 Q320 400 640 460 T1280 430 L1280 720 L0 720Z" fill="#5f7145" opacity="0.35"/>
+          <g id="s0-sun"><circle cx="990" cy="175" r="76" fill="#d4a23c"/><circle cx="990" cy="175" r="108" fill="#d4a23c" opacity="0.22"/></g>
+        </svg>
+        <svg data-layer="subject" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <path id="ocean1" d="M-80 490 Q120 455 320 490 T720 490 T1120 490 T1520 490 L1520 720 L-80 720Z" fill="#4a647d"/>
+          <path id="ocean2" d="M-80 535 Q120 505 320 535 T720 535 T1120 535 T1520 535 L1520 720 L-80 720Z" fill="#1d2d44"/>
+        </svg>
+        <svg id="s0-detail" data-layer="detail" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;"></svg>
+        <div class="label" data-onscreen="1">Sun heats water</div>
+      </div>
+    </div>
+
+    <!-- Scene 2: Vapor rises along path -->
+    <div class="clip" id="r1" data-start="3.5" data-duration="4">
+      <div class="cam" id="rc1">
+        <svg data-layer="bg" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <rect width="1280" height="720" fill="#d4e0e7"/>
+          <circle cx="240" cy="160" r="64" fill="#d4a23c" opacity="0.85"/>
+          <path d="M0 540 Q320 510 640 540 T1280 540 L1280 720 L0 720Z" fill="#4a647d"/>
+        </svg>
+        <svg data-layer="subject" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <path class="vap-path" d="M290 520 C240 390 360 280 310 160" fill="none" stroke="#f5efe2" stroke-width="14" stroke-linecap="round"/>
+          <path class="vap-path" d="M620 520 C560 370 700 260 640 150" fill="none" stroke="#f5efe2" stroke-width="14" stroke-linecap="round"/>
+          <path class="vap-path" d="M950 520 C890 390 1010 270 960 155" fill="none" stroke="#f5efe2" stroke-width="14" stroke-linecap="round"/>
+        </svg>
+        <svg id="s1-detail" data-layer="detail" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;"></svg>
+        <div class="label" data-onscreen="1">Vapor rises upward</div>
+      </div>
+    </div>
+
+    <!-- Scene 3: Clouds condense & morph -->
+    <div class="clip" id="r2" data-start="7" data-duration="4">
+      <div class="cam" id="rc2">
+        <svg data-layer="bg" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <rect width="1280" height="720" fill="#cbd6de"/>
+          <path d="M0 540 Q320 470 640 530 T1280 480 L1280 720 L0 720Z" fill="#5f7145" opacity="0.5"/>
+        </svg>
+        <svg data-layer="subject" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <g id="morph-cloud">
+            <ellipse cx="640" cy="340" rx="220" ry="88" fill="#f5efe2"/>
+            <circle cx="510" cy="295" r="82" fill="#f5efe2"/>
+            <circle cx="660" cy="255" r="106" fill="#eef2f3"/>
+            <circle cx="805" cy="300" r="76" fill="#e1e7ec"/>
+          </g>
+        </svg>
+        <svg id="s2-detail" data-layer="detail" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;"></svg>
+        <div class="label" data-onscreen="1">Clouds form above</div>
+      </div>
+    </div>
+
+    <!-- Scene 4: Rain falls & feeds earth + cycle loop -->
+    <div class="clip" id="r3" data-start="10.5" data-duration="5">
+      <div class="cam" id="rc3">
+        <svg data-layer="bg" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <rect width="1280" height="720" fill="#b7c6d1"/>
+          <path d="M0 540 Q340 480 680 530 T1280 490 L1280 720 L0 720Z" fill="#5f7145"/>
+          <path d="M0 570 Q320 555 640 570 T1280 560 L1280 720 L0 720Z" fill="#4a647d"/>
+        </svg>
+        <svg data-layer="subject" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <g id="heavy-cloud">
+            <ellipse cx="640" cy="220" rx="235" ry="74" fill="#4a647d"/>
+            <circle cx="515" cy="186" r="72" fill="#56728c"/>
+            <circle cx="660" cy="160" r="88" fill="#3c546a"/>
+            <circle cx="790" cy="192" r="66" fill="#4a647d"/>
+          </g>
+          <path class="loop-arrow" d="M220 530 C160 350 260 220 390 215" fill="none" stroke="#d4a23c" stroke-width="10" stroke-linecap="round"/>
+          <path class="loop-arrow" d="M895 215 C1030 240 1090 380 1020 530" fill="none" stroke="#d4a23c" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <svg id="s3-detail" data-layer="detail" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;"></svg>
+        <div class="label" data-onscreen="1">Rain feeds earth</div>
+      </div>
+    </div>
+  </div>
+  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../../assets/vendor/arisp_anim_lib.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const sc = ARISP.scenes;
+    const tl = gsap.timeline({ paused: true });
+
+    // Seeded deterministic particles (vapor + raindrops)
+    const vap0 = ARISPLib.spawnParticles(document.getElementById("s0-detail"), { seed: 11, count: 16, color: "#f5efe2", x: 160, width: 920, y: 430, r: 9 });
+    const vap1 = ARISPLib.spawnParticles(document.getElementById("s1-detail"), { seed: 22, count: 18, color: "#f5efe2", x: 200, width: 880, y: 440, r: 8 });
+    const wind2 = ARISPLib.spawnParticles(document.getElementById("s2-detail"), { seed: 33, count: 14, color: "#f5efe2", x: 260, width: 760, y: 240, r: 7 });
+    const drops = ARISPLib.spawnParticles(document.getElementById("s3-detail"), { seed: 44, count: 26, color: "#1d2d44", x: 420, width: 440, y: 265, r: 7, shape: "drop" });
+
+    sc.forEach((s, i) => {
+      ARISP.sceneIn(tl, `#r${i}`, s.start, s.transition, 0.45);
+      ARISP.cameraPush(tl, `#rc${i}`, s.start, s.end + 0.25, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISP.sceneOut(tl, `#r${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.30);
+    });
+
+    // Scene 1: sun pulse + ocean waves + rising vapor
+    tl.to("#s0-sun", { scale: 1.12, svgOrigin: "990 175", duration: 1.3, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0)
+      .to("#ocean1", { x: -90, duration: sc[0].end, ease: "none" }, 0)
+      .to("#ocean2", { x: 80, duration: sc[0].end, ease: "none" }, 0)
+      .to(vap0, { y: -220, opacity: 0.1, duration: 1.8, stagger: { each: 0.1, repeat: 2 }, ease: "sine.out" }, 0.2);
+
+    // Scene 2: pathDraw vapor ribbons + rising droplets
+    ARISPLib.pathDraw(tl, ".vap-path", sc[1].start + 0.2, 1.3);
+    tl.to(vap1, { y: -260, opacity: 0.2, duration: 1.5, stagger: { each: 0.08, repeat: 2 }, ease: "power1.out" }, sc[1].start + 0.15);
+
+    // Scene 3: morphing cloud swells & darkens
+    ARISPLib.morphShape(tl, "#morph-cloud", sc[2].start + 0.25, 1.18, 1.16, "#7e96a8", 1.8);
+    tl.to(wind2, { x: 140, opacity: 0.15, duration: 1.6, stagger: { each: 0.1, repeat: 1 }, ease: "sine.inOut" }, sc[2].start + 0.1);
+
+    // Scene 4: falling raindrops + cycle arrows
+    ARISPLib.pathDraw(tl, ".loop-arrow", sc[3].start + 0.2, 1.2);
+    tl.to("#heavy-cloud", { x: 24, duration: 1.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, sc[3].start)
+      .to(drops, { y: 290, duration: 0.72, stagger: { each: 0.06, repeat: 6 }, ease: "power1.in" }, sc[3].start + 0.1);
+
+    window.__timelines["proof01-rain"] = tl;
+  </script>
+</body>
+</html>

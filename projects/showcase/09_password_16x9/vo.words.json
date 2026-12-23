@@ -1,0 +1,179 @@
+{
+  "video_id": "09_password_16x9",
+  "engine": "edge-tts (free neural TTS WordBoundary)",
+  "voice": "en-US-AriaNeural",
+  "language": "en",
+  "script": "One weak password risks everything. First, use twelve or more characters. Second, mix uppercase, lowercase, numbers, and symbols. Third, skip names and birthdays. Fourth, enable two factor authentication. Stay safe online today.",
+  "raw_word_count": 32,
+  "aligned_word_count": 32,
+  "corrections_applied": 0,
+  "words": [
+    {
+      "word": "One",
+      "start": 0.094,
+      "end": 0.368
+    },
+    {
+      "word": "weak",
+      "start": 0.379,
+      "end": 0.609
+    },
+    {
+      "word": "password",
+      "start": 0.62,
+      "end": 1.026
+    },
+    {
+      "word": "risks",
+      "start": 1.037,
+      "end": 1.344
+    },
+    {
+      "word": "everything.",
+      "start": 1.355,
+      "end": 1.881
+    },
+    {
+      "word": "First,",
+      "start": 2.643,
+      "end": 3.071
+    },
+    {
+      "word": "use",
+      "start": 3.213,
+      "end": 3.421
+    },
+    {
+      "word": "twelve",
+      "start": 3.432,
+      "end": 3.761
+    },
+    {
+      "word": "or",
+      "start": 3.772,
+      "end": 3.852
+    },
+    {
+      "word": "more",
+      "start": 3.849,
+      "end": 4.046
+    },
+    {
+      "word": "characters.",
+      "start": 4.057,
+      "end": 4.704
+    },
+    {
+      "word": "Second,",
+      "start": 5.461,
+      "end": 5.954
+    },
+    {
+      "word": "mix",
+      "start": 6.086,
+      "end": 6.349
+    },
+    {
+      "word": "uppercase,",
+      "start": 6.36,
+      "end": 6.897
+    },
+    {
+      "word": "lowercase,",
+      "start": 7.05,
+      "end": 7.631
+    },
+    {
+      "word": "numbers,",
+      "start": 7.807,
+      "end": 8.268
+    },
+    {
+      "word": "and",
+      "start": 8.388,
+      "end": 8.552
+    },
+    {
+      "word": "symbols.",
+      "start": 8.564,
+      "end": 9.123
+    },
+    {
+      "word": "Third,",
+      "start": 9.879,
+      "end": 10.23
+    },
+    {
+      "word": "skip",
+      "start": 10.373,
+      "end": 10.636
+    },
+    {
+      "word": "names",
+      "start": 10.647,
+      "end": 10.965
+    },
+    {
+      "word": "and",
+      "start": 10.976,
+      "end": 11.075
+    },
+    {
+      "word": "birthdays.",
+      "start": 11.086,
+      "end": 11.733
+    },
+    {
+      "word": "Fourth,",
+      "start": 12.489,
+      "end": 12.884
+    },
+    {
+      "word": "enable",
+      "start": 13.048,
+      "end": 13.41
+    },
+    {
+      "word": "two",
+      "start": 13.421,
+      "end": 13.629
+    },
+    {
+      "word": "factor",
+      "start": 13.64,
+      "end": 14.046
+    },
+    {
+      "word": "authentication.",
+      "start": 14.057,
+      "end": 14.857
+    },
+    {
+      "word": "Stay",
+      "start": 15.614,
+      "end": 15.91
+    },
+    {
+      "word": "safe",
+      "start": 15.921,
+      "end": 16.184
+    },
+    {
+      "word": "online",
+      "start": 16.195,
+      "end": 16.524
+    },
+    {
+      "word": "today.",
+      "start": 16.535,
+      "end": 16.974
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.094,
+      "end": 16.974,
+      "text": "One weak password risks everything. First, use twelve or more characters. Second, mix uppercase, lowercase, numbers, and symbols. Third, skip names and birthdays. Fourth, enable two factor authentication. Stay safe online today."
+    }
+  ]
+}

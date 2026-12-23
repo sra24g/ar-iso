@@ -8,7 +8,8 @@ import time
 from pathlib import Path
 from typing import Any
 
-QUEUE_DIR = Path("C:/ar-isp/render_jobs")
+ROOT = Path(__file__).resolve().parent.parent
+QUEUE_DIR = ROOT / "render_jobs"
 
 
 def _now() -> str:

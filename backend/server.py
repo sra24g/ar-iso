@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlparse
 
 import psutil
 
-ROOT = Path("C:/ar-isp")
+ROOT = Path(__file__).resolve().parent.parent
 FRONTEND = ROOT / "frontend"
 EXPORTS = ROOT / "exports"
 TEMPLATES = ROOT / "templates"
@@ -27,19 +27,19 @@ def _read_tail(path: Path, max_chars: int = 2500) -> str:
 
 def build_status_payload() -> dict:
     vm = psutil.virtual_memory()
-    disk = shutil.disk_usage("C:/")
+    disk = shutil.disk_usage(str(ROOT))
     cpu_pct = psutil.cpu_percent(interval=0.1)
     ram_free = round(vm.available / (1024 ** 3), 2)
     disk_free = round(disk.free / (1024 ** 3), 2)
     hw_status = "OK" if (ram_free > 1.5 and disk_free > 5.0) else "CAUTION"
 
     skill_ok = (ROOT / ".agents" / "skills" / "ar-isp" / "SKILL.md").exists()
-    cs_ok = Path("C:/Users/antua/.gemini/config/plugins/cs/skills/cs/SKILL.md").exists()
+    cs_ok = (Path.home() / ".gemini" / "config" / "plugins" / "cs" / "skills" / "cs" / "SKILL.md").exists()
     colab_ok = (ROOT / "colab" / "ar_isp_motion_graphics.ipynb").exists()
     hf_runner_ok = (ROOT / "engines" / "hyperframes" / "render_html_video.py").exists()
     hind_ok = (ROOT / "assets" / "fonts" / "HindSiliguri-Bold.ttf").exists()
     noto_ok = (ROOT / "assets" / "fonts" / "NotoSansBengali.ttf").exists()
-    remotion_refs = Path("C:/Users/antua/.gemini/config/skills/remotion-video/references").is_dir()
+    remotion_refs = (Path.home() / ".gemini" / "config" / "skills" / "remotion-video" / "references").is_dir()
 
     exports = []
     if EXPORTS.exists():

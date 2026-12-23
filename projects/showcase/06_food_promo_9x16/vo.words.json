@@ -1,0 +1,199 @@
+{
+  "video_id": "06_food_promo_9x16",
+  "engine": "edge-tts (free neural TTS WordBoundary)",
+  "voice": "en-US-AriaNeural",
+  "language": "en",
+  "script": "Craving bold spices tonight? Welcome to Saffron Table, a sample kitchen concept. Savor smoky slow-cooked biryani, crisp artisan burgers, and hot spiced chai. Freshly illustrated dishes with sample pricing only. Order your sample combo this evening.",
+  "raw_word_count": 36,
+  "aligned_word_count": 36,
+  "corrections_applied": 0,
+  "words": [
+    {
+      "word": "Craving",
+      "start": 0.096,
+      "end": 0.501
+    },
+    {
+      "word": "bold",
+      "start": 0.513,
+      "end": 0.745
+    },
+    {
+      "word": "spices",
+      "start": 0.756,
+      "end": 1.196
+    },
+    {
+      "word": "tonight?",
+      "start": 1.207,
+      "end": 1.682
+    },
+    {
+      "word": "Welcome",
+      "start": 2.477,
+      "end": 2.905
+    },
+    {
+      "word": "to",
+      "start": 2.917,
+      "end": 2.998
+    },
+    {
+      "word": "Saffron",
+      "start": 3.009,
+      "end": 3.484
+    },
+    {
+      "word": "Table,",
+      "start": 3.495,
+      "end": 3.865
+    },
+    {
+      "word": "a",
+      "start": 4.051,
+      "end": 4.131
+    },
+    {
+      "word": "sample",
+      "start": 4.109,
+      "end": 4.491
+    },
+    {
+      "word": "kitchen",
+      "start": 4.502,
+      "end": 4.826
+    },
+    {
+      "word": "concept.",
+      "start": 4.838,
+      "end": 5.486
+    },
+    {
+      "word": "Savor",
+      "start": 6.285,
+      "end": 6.702
+    },
+    {
+      "word": "smoky",
+      "start": 6.713,
+      "end": 7.095
+    },
+    {
+      "word": "slow-cooked",
+      "start": 7.106,
+      "end": 7.638
+    },
+    {
+      "word": "biryani,",
+      "start": 7.65,
+      "end": 8.24
+    },
+    {
+      "word": "crisp",
+      "start": 8.449,
+      "end": 8.75
+    },
+    {
+      "word": "artisan",
+      "start": 8.762,
+      "end": 9.179
+    },
+    {
+      "word": "burgers,",
+      "start": 9.19,
+      "end": 9.63
+    },
+    {
+      "word": "and",
+      "start": 9.78,
+      "end": 9.907
+    },
+    {
+      "word": "hot",
+      "start": 9.919,
+      "end": 10.197
+    },
+    {
+      "word": "spiced",
+      "start": 10.208,
+      "end": 10.578
+    },
+    {
+      "word": "chai.",
+      "start": 10.59,
+      "end": 11.041
+    },
+    {
+      "word": "Freshly",
+      "start": 11.852,
+      "end": 12.373
+    },
+    {
+      "word": "illustrated",
+      "start": 12.384,
+      "end": 12.928
+    },
+    {
+      "word": "dishes",
+      "start": 12.94,
+      "end": 13.31
+    },
+    {
+      "word": "with",
+      "start": 13.322,
+      "end": 13.472
+    },
+    {
+      "word": "sample",
+      "start": 13.484,
+      "end": 13.878
+    },
+    {
+      "word": "pricing",
+      "start": 13.889,
+      "end": 14.34
+    },
+    {
+      "word": "only.",
+      "start": 14.352,
+      "end": 14.769
+    },
+    {
+      "word": "Order",
+      "start": 15.567,
+      "end": 15.868
+    },
+    {
+      "word": "your",
+      "start": 15.88,
+      "end": 16.007
+    },
+    {
+      "word": "sample",
+      "start": 16.018,
+      "end": 16.388
+    },
+    {
+      "word": "combo",
+      "start": 16.4,
+      "end": 16.747
+    },
+    {
+      "word": "this",
+      "start": 16.759,
+      "end": 16.956
+    },
+    {
+      "word": "evening.",
+      "start": 16.968,
+      "end": 17.396
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.096,
+      "end": 17.396,
+      "text": "Craving bold spices tonight? Welcome to Saffron Table, a sample kitchen concept. Savor smoky slow-cooked biryani, crisp artisan burgers, and hot spiced chai. Freshly illustrated dishes with sample pricing only. Order your sample combo this evening."
+    }
+  ]
+}

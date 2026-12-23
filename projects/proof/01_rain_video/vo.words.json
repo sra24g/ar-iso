@@ -1,0 +1,195 @@
+{
+  "voice": "en-US-AriaNeural",
+  "language": "en",
+  "script": "Sunlight warms the ocean and lifts water vapor into the sky. Cool air gathers that vapor into drifting clouds. Heavy droplets fall as rain to feed rivers and hills. The water cycle keeps running every day.",
+  "corrections": 0,
+  "words": [
+    {
+      "word": "Sunlight",
+      "start": 0.098,
+      "end": 0.681
+    },
+    {
+      "word": "warms",
+      "start": 0.693,
+      "end": 1.026
+    },
+    {
+      "word": "the",
+      "start": 1.038,
+      "end": 1.145
+    },
+    {
+      "word": "ocean",
+      "start": 1.157,
+      "end": 1.538
+    },
+    {
+      "word": "and",
+      "start": 1.55,
+      "end": 1.669
+    },
+    {
+      "word": "lifts",
+      "start": 1.681,
+      "end": 1.967
+    },
+    {
+      "word": "water",
+      "start": 1.979,
+      "end": 2.289
+    },
+    {
+      "word": "vapor",
+      "start": 2.3,
+      "end": 2.621
+    },
+    {
+      "word": "into",
+      "start": 2.633,
+      "end": 2.812
+    },
+    {
+      "word": "the",
+      "start": 2.824,
+      "end": 2.931
+    },
+    {
+      "word": "sky.",
+      "start": 2.943,
+      "end": 3.431
+    },
+    {
+      "word": "Cool",
+      "start": 4.262,
+      "end": 4.631
+    },
+    {
+      "word": "air",
+      "start": 4.643,
+      "end": 4.845
+    },
+    {
+      "word": "gathers",
+      "start": 4.857,
+      "end": 5.25
+    },
+    {
+      "word": "that",
+      "start": 5.262,
+      "end": 5.393
+    },
+    {
+      "word": "vapor",
+      "start": 5.405,
+      "end": 5.75
+    },
+    {
+      "word": "into",
+      "start": 5.762,
+      "end": 5.988
+    },
+    {
+      "word": "drifting",
+      "start": 6.0,
+      "end": 6.357
+    },
+    {
+      "word": "clouds.",
+      "start": 6.369,
+      "end": 6.988
+    },
+    {
+      "word": "Heavy",
+      "start": 7.821,
+      "end": 8.131
+    },
+    {
+      "word": "droplets",
+      "start": 8.143,
+      "end": 8.667
+    },
+    {
+      "word": "fall",
+      "start": 8.679,
+      "end": 8.893
+    },
+    {
+      "word": "as",
+      "start": 8.905,
+      "end": 9.036
+    },
+    {
+      "word": "rain",
+      "start": 9.048,
+      "end": 9.298
+    },
+    {
+      "word": "to",
+      "start": 9.31,
+      "end": 9.405
+    },
+    {
+      "word": "feed",
+      "start": 9.417,
+      "end": 9.655
+    },
+    {
+      "word": "rivers",
+      "start": 9.667,
+      "end": 10.012
+    },
+    {
+      "word": "and",
+      "start": 10.024,
+      "end": 10.107
+    },
+    {
+      "word": "hills.",
+      "start": 10.119,
+      "end": 10.595
+    },
+    {
+      "word": "The",
+      "start": 11.417,
+      "end": 11.584
+    },
+    {
+      "word": "water",
+      "start": 11.595,
+      "end": 11.928
+    },
+    {
+      "word": "cycle",
+      "start": 11.94,
+      "end": 12.309
+    },
+    {
+      "word": "keeps",
+      "start": 12.321,
+      "end": 12.631
+    },
+    {
+      "word": "running",
+      "start": 12.643,
+      "end": 12.988
+    },
+    {
+      "word": "every",
+      "start": 13.0,
+      "end": 13.238
+    },
+    {
+      "word": "day.",
+      "start": 13.25,
+      "end": 13.643
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.098,
+      "end": 13.643,
+      "text": "Sunlight warms the ocean and lifts water vapor into the sky. Cool air gathers that vapor into drifting clouds. Heavy droplets fall as rain to feed rivers and hills. The water cycle keeps running every day."
+    }
+  ]
+}

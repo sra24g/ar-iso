@@ -2,111 +2,171 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AR-ISP Mode B — Dark Tech Explainer</title>
+  <title>AR-ISP v2.2 Mode B — Dark Tech Explainer</title>
   <script src="../../assets/vendor/gsap.min.js"></script>
   <style>
-    :root { --bg: #050a14; --navy: #0c1729; --cyan: #00e5ff; --gold: #f0c040; --text: #e8f1fb; --muted: #8ea4c2; }
+    :root { --bg: #182232; --navy: #1d2d44; --cyan: #6e9bb5; --gold: #d4a23c; --text: #f5efe2; --muted: #b8c4d1; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); }
-    #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: radial-gradient(circle at 72% 28%, rgba(0,229,255,0.14) 0%, transparent 45%), radial-gradient(circle at 22% 78%, rgba(240,192,64,0.10) 0%, transparent 40%), var(--bg); }
-    .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,229,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.06) 1px, transparent 1px); background-size: 60px 60px; }
-    .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 50%, rgba(2,5,10,0.68) 100%); }
-    .clip { position: absolute; inset: 0; }
-    .safe { position: absolute; inset: 50px 72px; }
-    .tag { display: inline-block; font-family: Consolas, monospace; font-size: 13px; letter-spacing: 0.16em; color: var(--cyan); border: 1px solid rgba(0,229,255,0.45); background: rgba(0,229,255,0.08); padding: 7px 14px; border-radius: 6px; }
-    .title { font-size: 60px; font-weight: 800; line-height: 1.06; margin-top: 22px; }
-    .title .c { color: var(--cyan); text-shadow: 0 0 28px rgba(0,229,255,0.45); }
+    html, body { background: var(--bg); font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); overflow: hidden; }
+    #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: linear-gradient(155deg, #1d2d44 0%, #232528 100%); }
+    .grid { position: absolute; inset: -60px; background-image: linear-gradient(rgba(110,155,181,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(110,155,181,0.12) 1px, transparent 1px); background-size: 60px 60px; }
+    .orb { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0.16; }
+    .orb.o1 { width: 320px; height: 320px; background: #4a647d; top: -80px; left: -60px; }
+    .orb.o2 { width: 280px; height: 280px; background: #d4a23c; bottom: 100px; right: -50px; }
+    .float-ico { position: absolute; pointer-events: none; opacity: 0.28; }
+    .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 56%, rgba(18,22,28,0.42) 100%); z-index: 20; }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+
+    .safe { position: absolute; inset: 46px 78px 118px 78px; display: flex; flex-direction: column; justify-content: center; }
+    .is-vertical .safe { inset: 144px 46px 380px 46px; justify-content: space-between; }
+
+    .tag { display: inline-block; align-self: flex-start; font-family: Consolas, monospace; font-size: 16px; letter-spacing: 0.14em; color: var(--cyan); border: 1.5px solid rgba(110,155,181,0.55); background: rgba(110,155,181,0.12); padding: 8px 16px; border-radius: 8px; }
+    .is-vertical .tag { font-size: 20px; padding: 10px 18px; }
+
+    .hero-row { display: flex; align-items: center; gap: 38px; margin-top: 22px; }
+    .is-vertical .hero-row { flex-direction: column; gap: 28px; align-items: stretch; }
+    .title { font-size: 60px; font-weight: 800; line-height: 1.06; }
+    .is-vertical .title { font-size: 62px; }
+    .title .c { color: var(--cyan); }
     .title .g { color: var(--gold); }
-    .sub { font-size: 21px; color: var(--muted); margin-top: 16px; max-width: 640px; }
-    .glass-card { position: absolute; background: rgba(12,23,41,0.82); border: 1px solid rgba(0,229,255,0.3); border-radius: 18px; padding: 24px; box-shadow: 0 0 40px rgba(0,229,255,0.08); }
-    .node { fill: #0c1729; stroke: #00e5ff; stroke-width: 3; }
-    .node-gold { fill: #19150b; stroke: #f0c040; stroke-width: 3; }
-    .conn { fill: none; stroke: #00e5ff; stroke-width: 3; stroke-dasharray: 260; stroke-dashoffset: 260; }
-    .metric-big { font-size: 52px; font-weight: 800; color: var(--gold); font-family: Consolas, monospace; }
+    .sub { font-size: 22px; color: var(--muted); margin-top: 16px; line-height: 1.38; }
+    .is-vertical .sub { font-size: 31px; line-height: 1.34; }
+
+    .glass-card { flex: 0.72; background: #263447; border: 2px solid #6e9bb5; border-radius: 22px; padding: 26px; text-align: center; box-shadow: 0 18px 36px rgba(0,0,0,0.28); }
+    .is-vertical .glass-card { width: 100%; display: flex; align-items: center; justify-content: center; gap: 28px; padding: 26px; }
+
+    .node { fill: #263447; stroke: #6e9bb5; stroke-width: 3.5; }
+    .node-gold { fill: #2f2a22; stroke: #d4a23c; stroke-width: 3.5; }
+    .conn { fill: none; stroke: #6e9bb5; stroke-width: 4; stroke-dasharray: 320; stroke-dashoffset: 320; }
+    .v-flow { display: none; }
+    .is-vertical .h-flow { display: none; }
+    .is-vertical .v-flow { display: flex; flex-direction: column; gap: 20px; width: 100%; margin-top: 16px; }
+    .v-node { border: 2px solid var(--cyan); background: rgba(12,23,41,0.92); border-radius: 18px; padding: 24px 26px; }
+    .v-node.gold { border-color: var(--gold); }
+    .v-node strong { font-size: 32px; display: block; }
+    .v-node div { font-size: 30px; color: var(--muted); margin-top: 6px; }
+    .metric-big { font-size: 56px; font-weight: 800; color: var(--gold); font-family: Consolas, monospace; margin-top: 24px; }
+    .is-vertical .metric-big { font-size: 62px; }
+
+    .subtitle-strip {
+      position: absolute; left: 96px; right: 96px; bottom: 26px;
+      background: rgba(24,33,46,0.95); border: 1.5px solid rgba(110,155,181,0.45); color: #f5efe2;
+      border-radius: 16px; padding: 12px 26px; text-align: center; font-size: 24px; font-weight: 700;
+      line-height: 1.32; z-index: 25; overflow: hidden;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    }
+    .is-vertical .subtitle-strip { left: 36px; right: 36px; bottom: 242px; font-size: 36px; line-height: 1.24; padding: 14px 20px; }
+    .sub-w { display: inline-block; padding: 1px 5px; border-radius: 7px; color: #9fb4cf; }
+    .sub-w.past { color: #e8f1fb; }
+    .sub-w.active { background: var(--cyan); color: #050a14; font-weight: 800; }
   </style>
 </head>
 <body>
-  <div id="stage" data-composition-id="dark-tech-demo" data-duration="12">
-    <div class="grid"></div>
+  <div id="stage" data-composition-id="dark-tech-demo" data-duration="10.9">
+    <div class="grid" id="dt-grid"></div>
+    <div class="orb o1" id="dt-o1"></div>
+    <div class="orb o2" id="dt-o2"></div>
+    <svg class="float-ico" id="dt-hex" width="76" height="76" viewBox="0 0 76 76" style="top:90px;right:80px;"><polygon points="38,4 70,22 70,54 38,72 6,54 6,22" fill="none" stroke="#6e9bb5" stroke-width="4"/></svg>
 
-    <!-- Scene 1: Hero Tech Intro -->
-    <div class="clip" data-start="0" data-duration="4.2">
-      <div class="safe" id="dt-s1">
-        <div class="tag dt1">MODE B · DARK TECH EXPLAINER</div>
-        <h1 class="title dt1">How <span class="c">Autonomous</span><br />Video Pipelines <span class="g">Think</span></h1>
-        <p class="sub dt1">Event-driven scenes, SVG circuit choreography, and cloud-GPU audio preprocessing working as one system.</p>
-        <div class="glass-card dt1-ring" style="right: 0; top: 82px; width: 320px; text-align:center;">
-          <svg width="200" height="200" viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(0,229,255,0.16)" stroke-width="10"/>
-            <circle id="ring-prog" cx="100" cy="100" r="82" fill="none" stroke="#00e5ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="515" transform="rotate(-90 100 100)"/>
-            <text x="100" y="108" text-anchor="middle" fill="#f0c040" font-size="38" font-weight="800" font-family="Consolas">99.4%</text>
-          </svg>
-          <div style="font-size:13px;letter-spacing:0.12em;color:var(--muted);margin-top:8px;">FRAME DETERMINISM</div>
+    <!-- Scene 1 -->
+    <div class="clip" id="dt-c1" data-start="0" data-duration="4.0" data-transition="none">
+      <div class="cam" id="dt-cam1">
+        <div class="safe">
+          <div class="tag dt1">MODE B · DARK TECH EXPLAINER</div>
+          <div class="hero-row">
+            <div style="flex:1.25;">
+              <h1 class="title dt1-words">How <span class="c">Autonomous</span><br />Pipelines <span class="g">Think</span></h1>
+              <p class="sub dt1">Event-driven scenes, clean SVG circuits, and cloud-GPU Whisper sync in one workflow.</p>
+            </div>
+            <div class="glass-card dt1-ring">
+              <svg width="210" height="210" viewBox="0 0 200 200" style="flex-shrink:0;">
+                <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(0,229,255,0.16)" stroke-width="12"/>
+                <circle id="ring-prog" cx="100" cy="100" r="82" fill="none" stroke="#6e9bb5" stroke-width="12" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="515" transform="rotate(-90 100 100)"/>
+                <text x="100" y="110" text-anchor="middle" fill="#f0c040" font-size="38" font-weight="800" font-family="Consolas">99.4%</text>
+              </svg>
+              <div style="font-size:20px;letter-spacing:0.1em;color:var(--muted);margin-top:8px;font-weight:700;">DETERMINISM</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Scene 2: Circuit / Architecture Diagram -->
-    <div class="clip" data-start="3.8" data-duration="4.6">
-      <div class="safe" id="dt-s2">
-        <div class="tag dt2">SYSTEM ARCHITECTURE FLOW</div>
-        <svg width="1120" height="400" viewBox="0 0 1120 400" style="margin-top:40px;">
-          <path class="conn" d="M 210 200 L 420 115" />
-          <path class="conn" d="M 210 200 L 420 285" />
-          <path class="conn" d="M 620 115 L 860 200" />
-          <path class="conn" d="M 620 285 L 860 200" />
-
-          <g class="dnode">
-            <rect class="node" x="30" y="148" width="185" height="104" rx="14"/>
-            <text x="122" y="194" text-anchor="middle" fill="#00e5ff" font-size="18" font-weight="700">SCRIPT + VO</text>
-            <text x="122" y="220" text-anchor="middle" fill="#8ea4c2" font-size="13">Input Layer</text>
-          </g>
-          <g class="dnode">
-            <rect class="node-gold" x="420" y="62" width="210" height="104" rx="14"/>
-            <text x="525" y="108" text-anchor="middle" fill="#f0c040" font-size="18" font-weight="700">COLAB GPU</text>
-            <text x="525" y="134" text-anchor="middle" fill="#8ea4c2" font-size="13">Whisper Timestamps</text>
-          </g>
-          <g class="dnode">
-            <rect class="node" x="420" y="232" width="210" height="104" rx="14"/>
-            <text x="525" y="278" text-anchor="middle" fill="#00e5ff" font-size="18" font-weight="700">HYPERFRAMES</text>
-            <text x="525" y="304" text-anchor="middle" fill="#8ea4c2" font-size="13">SVG + GSAP Engine</text>
-          </g>
-          <g class="dnode">
-            <rect class="node-gold" x="855" y="148" width="215" height="104" rx="14"/>
-            <text x="962" y="194" text-anchor="middle" fill="#f0c040" font-size="18" font-weight="700">1080p MP4</text>
-            <text x="962" y="220" text-anchor="middle" fill="#8ea4c2" font-size="13">FFmpeg + Auto QA</text>
-          </g>
-        </svg>
+    <!-- Scene 2 (zoom transition) -->
+    <div class="clip" id="dt-c2" data-start="3.6" data-duration="4.0" data-transition="zoom">
+      <div class="cam" id="dt-cam2">
+        <div class="safe">
+          <div class="tag dt2">SYSTEM ARCHITECTURE FLOW</div>
+          <svg class="h-flow" width="1170" height="430" viewBox="0 0 1170 430" style="margin-top:18px;width:100%;height:auto;">
+            <path class="conn" d="M 240 215 L 445 110" />
+            <path class="conn" d="M 240 215 L 445 320" />
+            <path class="conn" d="M 705 110 L 905 215" />
+            <path class="conn" d="M 705 320 L 905 215" />
+            <g class="dnode"><rect class="node" x="14" y="150" width="228" height="130" rx="18"/><text x="128" y="206" text-anchor="middle" fill="#6e9bb5" font-size="24" font-weight="800">SCRIPT + VO</text><text x="128" y="242" text-anchor="middle" fill="#b8c4d1" font-size="20">Input Layer</text></g>
+            <g class="dnode"><rect class="node-gold" x="445" y="45" width="260" height="130" rx="18"/><text x="575" y="101" text-anchor="middle" fill="#d4a23c" font-size="24" font-weight="800">COLAB GPU</text><text x="575" y="137" text-anchor="middle" fill="#b8c4d1" font-size="20">Whisper Timestamps</text></g>
+            <g class="dnode"><rect class="node" x="445" y="255" width="260" height="130" rx="18"/><text x="575" y="311" text-anchor="middle" fill="#6e9bb5" font-size="24" font-weight="800">HYPERFRAMES</text><text x="575" y="347" text-anchor="middle" fill="#b8c4d1" font-size="20">SVG + GSAP Engine</text></g>
+            <g class="dnode"><rect class="node-gold" x="905" y="150" width="250" height="130" rx="18"/><text x="1030" y="206" text-anchor="middle" fill="#d4a23c" font-size="24" font-weight="800">1080p MP4</text><text x="1030" y="242" text-anchor="middle" fill="#b8c4d1" font-size="20">FFmpeg + Auto QA</text></g>
+          </svg>
+          <div class="v-flow">
+            <div class="v-node dnode"><strong style="color:var(--cyan);">1 · SCRIPT + VO</strong><div>Bangla or English audio</div></div>
+            <div class="v-node gold dnode"><strong style="color:var(--gold);">2 · COLAB GPU</strong><div>Whisper word timestamps</div></div>
+            <div class="v-node dnode"><strong style="color:var(--cyan);">3 · HYPERFRAMES</strong><div>16:9 &amp; 9:16 GSAP motion</div></div>
+            <div class="v-node gold dnode"><strong style="color:var(--gold);">4 · 1080p MP4</strong><div>FFmpeg + Auto QA</div></div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Scene 3: Telemetry Outro -->
-    <div class="clip" data-start="8.1" data-duration="3.9">
-      <div class="safe" id="dt-s3" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
-        <div class="tag dt3">ZERO LOCAL AI BLOAT · GPU SMART</div>
-        <h2 class="title dt3" style="font-size:62px;">Precision <span class="c">Explainers</span><br />Built for <span class="g">Real Velocity</span></h2>
-        <div class="metric-big dt3" style="margin-top:26px;">AR-ISP v2.0</div>
+    <!-- Scene 3 (wipe transition) -->
+    <div class="clip" id="dt-c3" data-start="7.2" data-duration="4.0" data-transition="wipe">
+      <div class="cam" id="dt-cam3">
+        <div class="safe" style="align-items:center;text-align:center;justify-content:center;">
+          <div class="tag dt3" style="align-self:center;">ZERO LOCAL AI BLOAT · GPU SMART</div>
+          <h2 class="title dt3-words" style="margin-top:24px;max-width:980px;">Precision <span class="c">Explainers</span><br />Built for <span class="g">Real Velocity</span></h2>
+          <div class="metric-big dt3" id="dt-badge">AR-ISP v2.2</div>
+        </div>
       </div>
     </div>
 
     <div class="vignette"></div>
   </div>
 
+  <script src="../../assets/vendor/arisp_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const [sc0, sc1, sc2] = ARISP.scenes;
     const tl = gsap.timeline({ paused: true });
 
-    tl.from(".dt1", { opacity: 0, y: 30, scale: 0.94, duration: 0.65, stagger: 0.14, ease: "power3.out" }, 0.1)
-      .from(".dt1-ring", { opacity: 0, scale: 0.88, y: 24, duration: 0.7, ease: "back.out(1.4)" }, 0.45)
-      .to("#ring-prog", { strokeDashoffset: 32, duration: 1.5, ease: "power3.out" }, 0.65)
-      .to("#dt-s1", { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 3.75);
+    tl.to("#dt-grid", { x: -60, y: -40, duration: ARISP.duration, ease: "none" }, 0)
+      .to("#dt-o1", { x: 80, y: 60, scale: 1.2, duration: ARISP.duration, ease: "sine.inOut" }, 0)
+      .to("#dt-o2", { x: -70, y: -50, scale: 1.25, duration: ARISP.duration, ease: "sine.inOut" }, 0)
+      .to("#dt-hex", { rotation: 240, y: 40, duration: ARISP.duration, ease: "none" }, 0);
 
-    tl.from(".dt2", { opacity: 0, x: -24, duration: 0.5, ease: "power3.out" }, 3.95)
-      .from(".dnode", { opacity: 0, scale: 0.85, y: 20, duration: 0.55, stagger: 0.18, ease: "back.out(1.5)" }, 4.2)
-      .to(".conn", { strokeDashoffset: 0, duration: 0.75, stagger: 0.22, ease: "power2.out" }, 4.75)
-      .to("#dt-s2", { opacity: 0, scale: 0.95, duration: 0.35, ease: "power2.in" }, 7.95);
+    const w1 = ARISP.splitWordsInNode(document.querySelector(".dt1-words"));
+    ARISP.sceneIn(tl, "#dt-c1", sc0.start, "none");
+    ARISP.cameraPush(tl, "#dt-cam1", sc0.start, sc0.end + 0.4, { z0: 1.0, z1: 1.08, x0: 0, x1: -8, y0: 0, y1: -6 });
+    tl.from(".dt1", { opacity: 0, y: 24, duration: 0.48, stagger: 0.12, ease: "power3.out" }, sc0.start + 0.08)
+      .from(w1, { opacity: 0, y: 26, scale: 0.9, duration: 0.42, stagger: 0.11, ease: "back.out(1.4)" }, sc0.start + 0.14)
+      .from(".dt1-ring", { opacity: 0, scale: 0.88, y: 22, duration: 0.58, ease: "back.out(1.4)" }, sc0.start + 0.35)
+      .to("#ring-prog", { strokeDashoffset: 32, duration: 1.5, ease: "power3.out" }, sc0.start + 0.55)
+      .to(".dt1-ring", { y: -10, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, sc0.start + 1.0);
+    ARISP.sceneOut(tl, "#dt-c1", sc1.start + 0.28, sc1.transition);
 
-    tl.from(".dt3", { opacity: 0, y: 30, scale: 0.92, duration: 0.65, stagger: 0.15, ease: "back.out(1.4)" }, 8.25);
+    ARISP.sceneIn(tl, "#dt-c2", sc1.start, sc1.transition, 0.50);
+    ARISP.cameraPush(tl, "#dt-cam2", sc1.start, sc1.end + 0.4, { z0: 1.0, z1: 1.08, x0: -6, x1: 6, y0: 0, y1: -5 });
+    tl.from(".dt2", { opacity: 0, x: -20, duration: 0.45, ease: "power3.out" }, sc1.start + 0.2)
+      .from(".dnode", { opacity: 0, scale: 0.86, y: 18, duration: 0.48, stagger: 0.14, ease: "back.out(1.5)" }, sc1.start + 0.3)
+      .to(".conn", { strokeDashoffset: 0, duration: 0.72, stagger: 0.18, ease: "power2.out" }, sc1.start + 0.65)
+      .to(".dnode", { y: -6, duration: 0.75, yoyo: true, repeat: 3, ease: "sine.inOut" }, sc1.start + 1.15);
+    ARISP.sceneOut(tl, "#dt-c2", sc2.start + 0.28, sc2.transition);
+
+    const w3 = ARISP.splitWordsInNode(document.querySelector(".dt3-words"));
+    ARISP.sceneIn(tl, "#dt-c3", sc2.start, sc2.transition, 0.50);
+    ARISP.cameraPush(tl, "#dt-cam3", sc2.start, ARISP.duration, { z0: 1.0, z1: 1.08, x0: 0, x1: 0, y0: 4, y1: -6 });
+    tl.from(".dt3", { opacity: 0, y: 24, scale: 0.92, duration: 0.52, stagger: 0.14, ease: "back.out(1.4)" }, sc2.start + 0.22)
+      .from(w3, { opacity: 0, y: 22, scale: 0.88, duration: 0.42, stagger: 0.1, ease: "back.out(1.5)" }, sc2.start + 0.32)
+      .to("#dt-badge", { scale: 1.07, duration: 0.65, yoyo: true, repeat: 3, ease: "sine.inOut" }, sc2.start + 0.9);
 
     window.__timelines["dark-tech-demo"] = tl;
   </script>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>02 — টাকা জমানোর ৩টি অভ্যাস</title>
+  <script src="../../../assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Hind Siliguri"; src: url("../../../assets/fonts/HindSiliguri-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Hind Siliguri"; src: url("../../../assets/fonts/HindSiliguri-Bold.ttf") format("truetype"); font-weight: 700; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #0f3d2e; font-family: "Hind Siliguri", "Nirmala UI", sans-serif; color: #f6f2e9; overflow: hidden; }
+    #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; background: radial-gradient(circle at 75% 15%, #1d6f52 0%, #0f3d2e 58%, #09261d 100%); }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+    .safe { position: absolute; inset: 148px 46px 390px 46px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .tag { background: #f4c430; color: #09261d; font-size: 24px; font-weight: 700; padding: 8px 24px; border-radius: 999px; }
+    h1 { font-size: 64px; font-weight: 700; line-height: 1.2; margin-top: 20px; }
+    .big-num { font-size: 160px; font-weight: 700; color: #f4c430; line-height: 0.95; text-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+    .habit-card { width: 100%; background: #f7f1e3; color: #0f3d2e; border-radius: 26px; padding: 34px 28px; margin-top: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .habit-card h2 { font-size: 46px; line-height: 1.22; font-weight: 700; }
+    .habit-card p { font-size: 31px; line-height: 1.32; color: #2b5446; margin-top: 12px; }
+    .coin { position: absolute; pointer-events: none; }
+    .subtitle-strip { position: absolute; left: 40px; right: 40px; bottom: 242px; background: rgba(6,24,18,0.95); border: 2px solid rgba(244,196,48,0.55); color: #fff; border-radius: 16px; padding: 14px 18px; text-align: center; font-size: 36px; font-weight: 700; line-height: 1.24; z-index: 30; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .sub-w { display: inline-block; padding: 1px 6px; border-radius: 6px; color: #b8d8cc; }
+    .sub-w.past { color: #fff; }
+    .sub-w.active { background: #f4c430; color: #09261d; }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="sc02-money" data-duration="17">
+    <!-- Floating gold coins -->
+    <svg class="coin" id="cn1" width="66" height="66" viewBox="0 0 66 66" style="top:160px;left:40px;"><circle cx="33" cy="33" r="30" fill="#f4c430" stroke="#fff3b0" stroke-width="4"/><text x="33" y="44" text-anchor="middle" fill="#09261d" font-size="34" font-weight="700">৳</text></svg>
+    <svg class="coin" id="cn2" width="58" height="58" viewBox="0 0 66 66" style="top:210px;right:48px;"><circle cx="33" cy="33" r="30" fill="#f4c430" stroke="#fff3b0" stroke-width="4"/><text x="33" y="44" text-anchor="middle" fill="#09261d" font-size="34" font-weight="700">৳</text></svg>
+    <svg class="coin" id="cn3" width="52" height="52" viewBox="0 0 66 66" style="bottom:390px;right:52px;"><circle cx="33" cy="33" r="30" fill="#f4c430" stroke="#fff3b0" stroke-width="4"/><text x="33" y="44" text-anchor="middle" fill="#09261d" font-size="34" font-weight="700">৳</text></svg>
+
+    <div class="clip" id="m0" data-start="0" data-duration="3.5"><div class="cam" id="mc0"><div class="safe">
+      <div class="tag">ব্যক্তিগত অর্থনীতি রিল</div>
+      <h1>টাকা জমানোর<br/><span style="color:#f4c430;">৩টি সহজ অভ্যাস</span></h1>
+      <p style="font-size:32px;color:#cde7dc;margin-top:24px;">প্রতি মাসে সঞ্চয় বাড়ান</p>
+    </div></div></div>
+
+    <div class="clip" id="m1" data-start="3.3" data-duration="3.5"><div class="cam" id="mc1"><div class="safe">
+      <div class="big-num">১</div>
+      <div class="habit-card"><h2>আয়ের আগেই সঞ্চয়</h2><p>বেতন পেলেই প্রথমেই নির্দিষ্ট অংশ আলাদা রাখুন।</p></div>
+    </div></div></div>
+
+    <div class="clip" id="m2" data-start="6.6" data-duration="3.5"><div class="cam" id="mc2"><div class="safe">
+      <div class="big-num">২</div>
+      <div class="habit-card"><h2>ছোট খরচ লিখে রাখুন</h2><p>প্রতিদিনের ছোট খরচই মাসে বড় সঞ্চয় তৈরি করে।</p></div>
+    </div></div></div>
+
+    <div class="clip" id="m3" data-start="9.9" data-duration="3.5"><div class="cam" id="mc3"><div class="safe">
+      <div class="big-num">৩</div>
+      <div class="habit-card"><h2>১ দিন অপেক্ষা করুন</h2><p>অপ্রয়োজনীয় কেনার আগে ২৪ ঘণ্টা ভেবে দেখুন।</p></div>
+    </div></div></div>
+
+    <div class="clip" id="m4" data-start="13.2" data-duration="4.0"><div class="cam" id="mc4"><div class="safe">
+      <div class="tag">আজই শুরু করুন</div>
+      <h1>ছোট অভ্যাসেই<br/><span style="color:#f4c430;">বড় সঞ্চয়</span></h1>
+      <div style="margin-top:34px;background:#f4c430;color:#09261d;font-size:34px;font-weight:700;padding:18px 42px;border-radius:999px;">ভিডিওটি সেভ করে রাখুন</div>
+    </div></div></div>
+  </div>
+  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const sc = ARISP.scenes;
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#cn1", { y: 120, rotation: 360, duration: ARISP.duration, ease: "none" }, 0)
+      .to("#cn2", { y: 180, rotation: -360, duration: ARISP.duration, ease: "none" }, 0)
+      .to("#cn3", { y: -140, rotation: 280, duration: ARISP.duration, ease: "none" }, 0);
+    sc.forEach((s, i) => {
+      ARISP.sceneIn(tl, `#m${i}`, s.start, s.transition, 0.48);
+      ARISP.cameraPush(tl, `#mc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISP.sceneOut(tl, `#m${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
+    });
+    tl.from(".big-num", { scale: 0.5, opacity: 0, duration: 0.5, stagger: 0.1, ease: "back.out(1.6)" }, 0.1);
+    window.__timelines["sc02-money"] = tl;
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proof 03 — app er ad (Muted Editorial SaaS Promo)</title>
+  <script src="../../../assets/vendor/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f5efe2; font-family: "Segoe UI", system-ui, sans-serif; color: #232528; overflow: hidden; }
+    #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: linear-gradient(155deg, #f5efe2 0%, #e5dfd2 100%); }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+    .label { position: absolute; left: 78px; top: 44px; font-size: 54px; font-weight: 800; color: #1d2d44; z-index: 12; }
+    .card { background: #fffdf8; border: 3px solid #232528; border-radius: 22px; box-shadow: 10px 10px 0 #1d2d44; padding: 26px 30px; }
+    .btn { display: inline-block; background: #b85d43; color: #fffaf0; font-size: 26px; font-weight: 800; padding: 14px 32px; border-radius: 14px; }
+    .subtitle-strip { position: absolute; left: 96px; right: 96px; bottom: 26px; background: rgba(29,45,68,0.95); color: #f5efe2; border-radius: 16px; padding: 12px 24px; text-align: center; font-size: 25px; font-weight: 700; line-height: 1.3; z-index: 30; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .sub-w { display: inline-block; padding: 1px 6px; border-radius: 6px; color: #c4d1de; }
+    .sub-w.past { color: #f5efe2; }
+    .sub-w.active { background: #d4a23c; color: #1d2d44; }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="proof03-app" data-duration="15">
+    <!-- Scene 1: 5 messy windows + stressed character -->
+    <div class="clip" id="p0" data-start="0" data-duration="4">
+      <div class="cam" id="pc0">
+        <svg data-layer="bg" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;opacity:0.4;">
+          <rect width="1280" height="720" fill="#ebe5d8"/>
+          <circle cx="1080" cy="140" r="160" fill="#d4a23c" opacity="0.28"/>
+        </svg>
+        <div class="label" data-onscreen="1">5 apps slow teams</div>
+        <svg id="p0-subj" data-layer="subject" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <rect class="mw" x="120" y="190" width="210" height="140" rx="14" fill="#4a647d" opacity="0.92"/>
+          <rect class="mw" x="280" y="250" width="220" height="140" rx="14" fill="#b85d43" opacity="0.92"/>
+          <rect class="mw" x="450" y="180" width="200" height="130" rx="14" fill="#5f7145" opacity="0.92"/>
+          <rect class="mw" x="580" y="290" width="210" height="130" rx="14" fill="#1d2d44" opacity="0.92"/>
+          <rect class="mw" x="200" y="380" width="200" height="120" rx="14" fill="#d4a23c" opacity="0.92"/>
+        </svg>
+        <svg id="p0-det" data-layer="detail" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;"></svg>
+      </div>
+    </div>
+
+    <!-- Scene 2: Clean TaskFlow UI + cursor click -->
+    <div class="clip" id="p1" data-start="3.5" data-duration="4">
+      <div class="cam" id="pc1">
+        <svg data-layer="bg" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <rect width="1280" height="720" fill="#e8e2d6"/>
+        </svg>
+        <div class="label" data-onscreen="1">1 workspace · TaskFlow</div>
+        <div class="card" data-layer="subject" style="position:absolute;left:120px;right:120px;top:155px;height:390px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:32px;color:#1d2d44;">TaskFlow (Sample)</strong>
+            <span class="btn" id="sort-btn">Sort Cards</span>
+          </div>
+          <div style="display:flex;gap:24px;margin-top:36px;">
+            <div class="card" style="flex:1;box-shadow:none;background:#f5efe2;font-size:24px;font-weight:700;">Plan · 4</div>
+            <div class="card" style="flex:1;box-shadow:none;background:#eef2f3;font-size:24px;font-weight:700;">Build · 7</div>
+            <div class="card" style="flex:1;box-shadow:none;background:#e8eee0;font-size:24px;font-weight:700;">Ship · 12</div>
+          </div>
+        </div>
+        <svg data-layer="detail" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;pointer-events:none;">
+          <g id="ui-cur" transform="translate(360,420)"><polygon points="0,0 0,38 11,28 20,42 26,38 17,24 30,24" fill="#1d2d44" stroke="#f5efe2" stroke-width="3"/></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Scene 3: Labeled sample bar chart + pointing character -->
+    <div class="clip" id="p2" data-start="7" data-duration="4">
+      <div class="cam" id="pc2">
+        <svg data-layer="bg" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <rect width="1280" height="720" fill="#ebe5d8"/>
+        </svg>
+        <div class="label" data-onscreen="1">Sample data · 38% faster</div>
+        <div class="card" data-layer="subject" id="tf-chart" style="position:absolute;left:100px;top:155px;width:700px;">
+          <div style="font-size:24px;font-weight:800;color:#4a647d;margin-bottom:8px;">Team Output Index (Sample Data)</div>
+        </div>
+        <svg id="p2-char" data-layer="detail" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;pointer-events:none;"></svg>
+      </div>
+    </div>
+
+    <!-- Scene 4: Device mockups CTA -->
+    <div class="clip" id="p3" data-start="10.5" data-duration="5">
+      <div class="cam" id="pc3">
+        <svg data-layer="bg" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <rect width="1280" height="720" fill="#1d2d44"/>
+          <circle cx="240" cy="180" r="140" fill="#4a647d" opacity="0.4"/>
+        </svg>
+        <div class="label" style="color:#f5efe2;" data-onscreen="1">Try TaskFlow sample</div>
+        <svg data-layer="subject" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;">
+          <rect id="laptop" x="260" y="190" width="540" height="310" rx="22" fill="#f5efe2" stroke="#d4a23c" stroke-width="8"/>
+          <rect x="300" y="230" width="460" height="44" rx="10" fill="#4a647d"/>
+          <rect x="300" y="294" width="220" height="165" rx="14" fill="#5f7145" opacity="0.85"/>
+          <rect x="540" y="294" width="220" height="165" rx="14" fill="#b85d43" opacity="0.85"/>
+          <rect id="phone" x="850" y="230" width="160" height="270" rx="24" fill="#f5efe2" stroke="#d4a23c" stroke-width="6"/>
+          <rect x="874" y="268" width="112" height="190" rx="12" fill="#4a647d"/>
+        </svg>
+        <svg id="p3-det" data-layer="detail" width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0;"></svg>
+      </div>
+    </div>
+  </div>
+  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../../assets/vendor/arisp_anim_lib.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const sc = ARISP.scenes;
+    const tl = gsap.timeline({ paused: true });
+
+    const ch0 = ARISPLib.createRiggedCharacter(document.getElementById("p0-det"), { id: "app0", x: 920, y: 200, scale: 1.25, shirt: "#4a647d", pants: "#1d2d44" });
+    ch0.blinkAndNod(tl, 4.5);
+    ch0.setEmotion(tl, 0.4, "curious");
+
+    const ch2 = ARISPLib.createRiggedCharacter(document.getElementById("p2-char"), { id: "app2", x: 880, y: 200, scale: 1.25, shirt: "#b85d43", pants: "#1d2d44", mouthOpenId: "m2-o", mouthSmileId: "m2-s" });
+    ch2.blinkAndNod(tl, ARISP.duration);
+    ch2.point(tl, sc[2].start + 0.3, -14, 0.5);
+
+    const p3d = ARISPLib.spawnParticles(document.getElementById("p3-det"), { seed: 77, count: 14, color: "#d4a23c", x: 160, width: 960, y: 160, r: 9 });
+
+    sc.forEach((s, i) => {
+      ARISP.sceneIn(tl, `#p${i}`, s.start, s.transition, 0.45);
+      ARISP.cameraPush(tl, `#pc${i}`, s.start, s.end + 0.25, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISP.sceneOut(tl, `#p${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.30);
+    });
+
+    tl.to(".mw", { rotation: 6, y: -14, duration: 0.7, stagger: { each: 0.1, yoyo: true, repeat: 3 }, ease: "sine.inOut" }, 0.1);
+    ARISPLib.uiClick(tl, "#ui-cur", "#sort-btn", sc[1].start + 0.3, 660, -205);
+    ARISPLib.barChart(tl, document.getElementById("tf-chart"), [
+      { label: "Q1", value: 42, display: "42" },
+      { label: "Q2", value: 64, display: "64" },
+      { label: "Q3", value: 88, display: "88" },
+    ], { start: sc[2].start + 0.25, fill: "#4a647d", accent: "#b85d43" });
+    tl.from("#laptop", { x: -120, opacity: 0, duration: 0.65, ease: "back.out(1.4)" }, sc[3].start + 0.2)
+      .from("#phone", { x: 120, opacity: 0, duration: 0.65, ease: "back.out(1.4)" }, sc[3].start + 0.35)
+      .to(p3d, { y: -25, duration: 0.9, stagger: { each: 0.08, yoyo: true, repeat: 3 }, ease: "sine.inOut" }, sc[3].start + 0.1);
+
+    window.__timelines["proof03-app"] = tl;
+  </script>
+</body>
+</html>

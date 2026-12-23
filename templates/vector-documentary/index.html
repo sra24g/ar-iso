@@ -2,104 +2,159 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AR-ISP Mode C — 2D Vector Cartoon Documentary</title>
+  <title>AR-ISP v2.2 Mode C — 2D Vector Cartoon Documentary</title>
   <script src="../../assets/vendor/gsap.min.js"></script>
   <style>
-    :root { --paper: #efe6d5; --ink: #1e2430; --crimson: #a8322d; --gold: #e5b84b; --slate: #354152; }
+    :root { --paper: #efe6d5; --ink: #1e2430; --crimson: #a8322d; --gold: #e5b84b; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { width: 1280px; height: 720px; overflow: hidden; background: #1d222b; font-family: Georgia, serif; color: var(--ink); }
+    html, body { background: #1d222b; font-family: Georgia, serif; color: var(--ink); overflow: hidden; }
     #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: linear-gradient(160deg, #273142 0%, #161b24 100%); }
-    .clip { position: absolute; inset: 0; }
-    .safe { position: absolute; inset: 48px 68px; }
-    .kicker { font-family: "Segoe UI", sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; }
-    .doc-card { position: absolute; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 34px 40px; box-shadow: 0 30px 65px rgba(0,0,0,0.45); border: 2px solid #d7c7aa; }
+    .bg-grain { position: absolute; inset: -40px; background-image: radial-gradient(rgba(229,184,75,0.08) 1.5px, transparent 1.5px); background-size: 38px 38px; }
+    .bg-circle { position: absolute; border: 2px solid rgba(229,184,75,0.16); border-radius: 50%; pointer-events: none; }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; }
+    .safe { position: absolute; inset: 46px 78px 118px 78px; display: flex; flex-direction: column; justify-content: center; }
+    .is-vertical .safe { inset: 144px 46px 380px 46px; justify-content: space-between; }
+
+    .kicker { font-family: "Segoe UI", sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; }
+    .is-vertical .kicker { font-size: 20px; }
+    .vd-row { display: flex; align-items: center; gap: 28px; }
+    .is-vertical .vd-row { flex-direction: column; gap: 18px; flex: 1; justify-content: space-between; }
+    .vd-title { font-size: 60px; color: #f4ede0; margin-top: 16px; line-height: 1.08; }
+    .is-vertical .vd-title { font-size: 62px; }
+    .vd-sub { font-family: "Segoe UI", sans-serif; font-size: 22px; color: #c4cddb; margin-top: 16px; line-height: 1.4; }
+    .is-vertical .vd-sub { font-size: 31px; line-height: 1.34; }
+
+    #narrator { width: 340px; height: 420px; flex-shrink: 0; overflow: visible; }
+    .is-vertical #narrator { width: 300px; height: 340px; align-self: center; }
+
+    .doc-card { background: var(--paper); color: var(--ink); border-radius: 10px; padding: 40px 46px; box-shadow: 0 30px 65px rgba(0,0,0,0.45); border: 2px solid #d7c7aa; width: 960px; max-width: 100%; }
+    .is-vertical .doc-card { width: 100%; padding: 34px 30px; }
     .hl-wrap { position: relative; display: inline-block; z-index: 1; }
-    .hl-bg { position: absolute; left: -6px; right: -6px; bottom: 2px; height: 62%; background: rgba(242, 205, 82, 0.72); z-index: -1; transform-origin: left center; }
-    .doc-h { font-size: 42px; font-weight: 700; line-height: 1.22; }
-    .doc-p { font-family: "Segoe UI", sans-serif; font-size: 19px; line-height: 1.5; color: #3d3933; margin-top: 16px; }
-    .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(0,0,0,0.52) 100%); }
+    .hl-bg { position: absolute; left: -6px; right: -6px; bottom: 2px; height: 62%; background: rgba(242,205,82,0.78); z-index: -1; transform-origin: left center; }
+    .doc-h { font-size: 46px; font-weight: 700; line-height: 1.22; }
+    .is-vertical .doc-h { font-size: 46px; }
+    .doc-p { font-family: "Segoe UI", sans-serif; font-size: 22px; line-height: 1.45; color: #3d3933; margin-top: 18px; }
+    .is-vertical .doc-p { font-size: 30px; line-height: 1.36; }
+
+    .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(0,0,0,0.52) 100%); z-index: 20; }
+    .subtitle-strip {
+      position: absolute; left: 96px; right: 96px; bottom: 26px;
+      background: rgba(16,19,25,0.94); border: 1.5px solid rgba(229,184,75,0.42); color: #f4ede0;
+      border-radius: 16px; padding: 12px 26px; text-align: center; font-family: "Segoe UI", sans-serif;
+      font-size: 24px; font-weight: 700; line-height: 1.32; z-index: 25; overflow: hidden;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    }
+    .is-vertical .subtitle-strip { left: 36px; right: 36px; bottom: 242px; font-size: 36px; line-height: 1.24; padding: 14px 20px; }
+    .sub-w { display: inline-block; padding: 1px 5px; border-radius: 7px; color: #b8c2d0; }
+    .sub-w.past { color: #f4ede0; }
+    .sub-w.active { background: var(--gold); color: #1e2430; font-weight: 800; }
   </style>
 </head>
 <body>
-  <div id="stage" data-composition-id="vector-doc-demo" data-duration="12">
-    <!-- Scene 1: Narrator SVG Character + Documentary Intro -->
-    <div class="clip" data-start="0" data-duration="4.5">
-      <div class="safe" id="vd-s1">
-        <div class="kicker vd1">MODE C · 2D VECTOR CARTOON DOCUMENTARY</div>
-        <h1 class="vd1" style="font-size:58px;color:#f4ede0;margin-top:20px;max-width:650px;line-height:1.12;">The Untold Story of <span style="color:#e5b84b;">Creative Code</span></h1>
-        <p class="vd1" style="font-family:'Segoe UI',sans-serif;font-size:21px;color:#b8c2d0;margin-top:18px;max-width:580px;">Flat-shaded vector characters, editorial archival documents, and animated highlights built for documentary storytelling.</p>
+  <div id="stage" data-composition-id="vector-doc-demo" data-duration="10.9">
+    <div class="bg-grain" id="vd-grain"></div>
+    <div class="bg-circle" id="vd-ring1" style="width:420px;height:420px;top:-120px;right:-90px;"></div>
+    <div class="bg-circle" id="vd-ring2" style="width:280px;height:280px;bottom:80px;left:-90px;"></div>
 
-        <!-- Articulated Flat-Shaded SVG Character Rig -->
-        <svg id="narrator" width="350" height="440" viewBox="0 0 350 440" style="position:absolute;right:20px;bottom:-20px;overflow:visible;">
-          <!-- Coat Body -->
-          <path d="M 85 245 Q 160 220 235 245 L 260 440 L 60 440 Z" fill="#a8322d"/>
-          <path d="M 135 240 L 160 320 L 185 240 Z" fill="#efe6d5"/>
-          <polygon points="154,252 166,252 169,310 160,322 151,310" fill="#1e2430"/>
-          <!-- Waving Right Arm -->
-          <g id="arm-r">
-            <path d="M 218 262 Q 262 238 278 188" fill="none" stroke="#a8322d" stroke-width="28" stroke-linecap="round"/>
-            <circle cx="280" cy="179" r="16" fill="#e8b896"/>
-          </g>
-          <!-- Neck & Head -->
-          <rect x="142" y="195" width="36" height="45" rx="8" fill="#dba682"/>
-          <circle cx="160" cy="145" r="64" fill="#e8b896"/>
-          <!-- Hair -->
-          <path d="M 96 140 Q 98 72 162 72 Q 224 72 224 138 Q 198 106 156 106 Q 118 106 96 140 Z" fill="#3b2c25" stroke="#574137" stroke-width="2"/>
-          <!-- Glasses -->
-          <rect x="118" y="128" width="34" height="24" rx="6" fill="none" stroke="#1e2430" stroke-width="4"/>
-          <rect x="168" y="128" width="34" height="24" rx="6" fill="none" stroke="#1e2430" stroke-width="4"/>
-          <line x1="152" y1="140" x2="168" y2="140" stroke="#1e2430" stroke-width="4"/>
-          <!-- Eyes -->
-          <circle class="eye" cx="135" cy="140" r="4.5" fill="#1e2430"/>
-          <circle class="eye" cx="185" cy="140" r="4.5" fill="#1e2430"/>
-          <!-- Smile -->
-          <path d="M 142 174 Q 160 189 178 174" fill="none" stroke="#1e2430" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Scene 2: Archival Document Highlight Animation -->
-    <div class="clip" data-start="4.1" data-duration="4.6">
-      <div class="safe" id="vd-s2" style="display:flex;justify-content:center;align-items:center;">
-        <div class="doc-card" id="doc" style="width:820px;">
-          <div style="font-family:'Segoe UI',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.16em;color:#a8322d;margin-bottom:14px;">ARCHIVAL BRIEF · CASE #042</div>
-          <div class="doc-h">In 2026, small studios replaced giant pipelines with <span class="hl-wrap"><span class="hl-bg" id="hl1"></span>code-driven animation</span>.</div>
-          <p class="doc-p">Every camera push, highlight sweep, and narrator beat is authored cleanly inside deterministic timelines — preserving editorial polish at a fraction of the compute cost.</p>
-          <div style="margin-top:26px;font-family:'Segoe UI',sans-serif;font-size:14px;color:#6c6256;">Verified Production Spec · Original Vector Artwork</div>
+    <!-- Scene 1 -->
+    <div class="clip" id="vd-c1" data-start="0" data-duration="4.0" data-transition="none">
+      <div class="cam" id="vd-cam1">
+        <div class="safe">
+          <div class="vd-row">
+            <div style="flex:1.25;">
+              <div class="kicker vd1">MODE C · VECTOR DOCUMENTARY</div>
+              <h1 class="vd-title vd1-words">The Untold Story of <span style="color:#e5b84b;">Creative Code</span></h1>
+              <p class="vd-sub vd1">Flat-shaded vector characters, archival documents, and animated highlights for documentary storytelling.</p>
+            </div>
+            <svg id="narrator" viewBox="0 0 350 440">
+              <path d="M 85 245 Q 160 220 235 245 L 260 440 L 60 440 Z" fill="#a8322d"/>
+              <path d="M 135 240 L 160 320 L 185 240 Z" fill="#efe6d5"/>
+              <polygon points="154,252 166,252 169,310 160,322 151,310" fill="#1e2430"/>
+              <g id="arm-r">
+                <path d="M 218 262 Q 262 238 278 188" fill="none" stroke="#a8322d" stroke-width="28" stroke-linecap="round"/>
+                <circle cx="280" cy="179" r="16" fill="#e8b896"/>
+              </g>
+              <rect x="142" y="195" width="36" height="45" rx="8" fill="#dba682"/>
+              <g id="char-head">
+                <circle cx="160" cy="145" r="64" fill="#e8b896"/>
+                <path d="M 96 140 Q 98 72 162 72 Q 224 72 224 138 Q 198 106 156 106 Q 118 106 96 140 Z" fill="#3b2c25" stroke="#574137" stroke-width="2"/>
+                <rect x="118" y="128" width="34" height="24" rx="6" fill="none" stroke="#1e2430" stroke-width="4"/>
+                <rect x="168" y="128" width="34" height="24" rx="6" fill="none" stroke="#1e2430" stroke-width="4"/>
+                <line x1="152" y1="140" x2="168" y2="140" stroke="#1e2430" stroke-width="4"/>
+                <circle class="eye" cx="135" cy="140" r="4.8" fill="#1e2430"/>
+                <circle class="eye" cx="185" cy="140" r="4.8" fill="#1e2430"/>
+                <path id="char-mouth-smile" d="M 142 174 Q 160 189 178 174" fill="none" stroke="#1e2430" stroke-width="4.2" stroke-linecap="round"/>
+                <ellipse id="char-mouth-open" cx="160" cy="178" rx="14" ry="0" fill="#4a1d1a" opacity="0"/>
+              </g>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Scene 3: Editorial Close -->
-    <div class="clip" data-start="8.4" data-duration="3.6">
-      <div class="safe" id="vd-s3" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
-        <div class="kicker vd3">DOCUMENTARY ENGINE READY</div>
-        <h2 class="vd3" style="font-size:64px;color:#f4ede0;margin-top:16px;">Every Frame Tells a <span style="color:#e5b84b;">Story</span></h2>
+    <!-- Scene 2 (wipe transition) -->
+    <div class="clip" id="vd-c2" data-start="3.6" data-duration="4.0" data-transition="wipe">
+      <div class="cam" id="vd-cam2">
+        <div class="safe" style="align-items:center;justify-content:center;">
+          <div class="doc-card" id="doc">
+            <div style="font-family:'Segoe UI',sans-serif;font-size:18px;font-weight:800;letter-spacing:0.14em;color:#a8322d;margin-bottom:14px;">ARCHIVAL BRIEF · CASE #042</div>
+            <div class="doc-h">In 2026, small studios replaced giant pipelines with <span class="hl-wrap"><span class="hl-bg" id="hl1"></span>code-driven animation</span>.</div>
+            <p class="doc-p">Every camera push, highlight sweep, and narrator beat runs deterministically inside clean timelines.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 3 (zoom transition) -->
+    <div class="clip" id="vd-c3" data-start="7.2" data-duration="4.0" data-transition="zoom">
+      <div class="cam" id="vd-cam3">
+        <div class="safe" style="align-items:center;text-align:center;justify-content:center;">
+          <div class="kicker vd3">DOCUMENTARY ENGINE READY</div>
+          <h2 class="vd-title vd3-words" style="max-width:920px;">Every Frame Tells a <span style="color:#e5b84b;">Story</span></h2>
+        </div>
       </div>
     </div>
 
     <div class="vignette"></div>
   </div>
 
+  <script src="../../assets/vendor/arisp_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
+    ARISP.setupAutoSubtitles();
+    const [sc0, sc1, sc2] = ARISP.scenes;
     const tl = gsap.timeline({ paused: true });
 
-    tl.from(".vd1", { opacity: 0, y: 28, scale: 0.95, duration: 0.65, stagger: 0.16, ease: "power3.out" }, 0.1)
-      .from("#narrator", { opacity: 0, y: 60, duration: 0.8, ease: "back.out(1.2)" }, 0.3)
-      .to("#arm-r", { rotation: 16, svgOrigin: "225 262", duration: 0.55, ease: "sine.inOut" }, 1.1)
-      .to("#arm-r", { rotation: -6, svgOrigin: "225 262", duration: 0.55, ease: "sine.inOut" }, 1.65)
-      .to("#arm-r", { rotation: 12, svgOrigin: "225 262", duration: 0.55, ease: "sine.inOut" }, 2.2)
-      .to(".eye", { scaleY: 0.12, transformOrigin: "center", duration: 0.09 }, 2.4)
-      .to(".eye", { scaleY: 1, duration: 0.09 }, 2.52)
-      .to("#vd-s1", { opacity: 0, x: -30, duration: 0.38, ease: "power2.in" }, 4.0);
+    tl.to("#vd-grain", { x: -38, y: -26, duration: ARISP.duration, ease: "none" }, 0)
+      .to("#vd-ring1", { scale: 1.18, x: -24, y: 24, duration: ARISP.duration, ease: "sine.inOut" }, 0)
+      .to("#vd-ring2", { scale: 1.22, x: 30, y: -20, duration: ARISP.duration, ease: "sine.inOut" }, 0);
 
-    tl.from("#doc", { opacity: 0, y: 48, rotation: -3.5, scale: 0.92, duration: 0.72, ease: "back.out(1.3)" }, 4.25)
-      .from("#hl1", { scaleX: 0, duration: 0.95, ease: "power3.out" }, 5.15)
-      .to("#doc", { scale: 1.03, rotation: -0.6, duration: 2.2, ease: "sine.inOut" }, 5.8)
-      .to("#vd-s2", { opacity: 0, scale: 0.95, duration: 0.38, ease: "power2.in" }, 8.25);
+    // Character blinking every ~3.3s + subtle head tilt/nod + hand gestures
+    ARISP.scheduleBlinks(tl, ".eye", "160 140");
+    tl.to("#char-head", { rotation: 3.5, svgOrigin: "160 198", duration: 1.2, yoyo: true, repeat: 8, ease: "sine.inOut" }, 0);
 
-    tl.from(".vd3", { opacity: 0, y: 26, scale: 0.94, duration: 0.65, stagger: 0.16, ease: "power3.out" }, 8.55);
+    const w1 = ARISP.splitWordsInNode(document.querySelector(".vd1-words"));
+    ARISP.sceneIn(tl, "#vd-c1", sc0.start, "none");
+    ARISP.cameraPush(tl, "#vd-cam1", sc0.start, sc0.end + 0.4, { z0: 1.0, z1: 1.08, x0: 0, x1: -8, y0: 0, y1: -6 });
+    tl.from(".vd1", { opacity: 0, y: 24, duration: 0.48, stagger: 0.12, ease: "power3.out" }, sc0.start + 0.08)
+      .from(w1, { opacity: 0, y: 26, scale: 0.9, duration: 0.42, stagger: 0.1, ease: "back.out(1.4)" }, sc0.start + 0.14)
+      .from("#narrator", { opacity: 0, y: 48, duration: 0.65, ease: "back.out(1.2)" }, sc0.start + 0.2)
+      .to("#arm-r", { rotation: 18, svgOrigin: "218 262", duration: 0.52, yoyo: true, repeat: 5, ease: "sine.inOut" }, sc0.start + 0.75);
+    ARISP.sceneOut(tl, "#vd-c1", sc1.start + 0.28, sc1.transition);
+
+    ARISP.sceneIn(tl, "#vd-c2", sc1.start, sc1.transition, 0.50);
+    ARISP.cameraPush(tl, "#vd-cam2", sc1.start, sc1.end + 0.4, { z0: 1.0, z1: 1.08, x0: -5, x1: 5, y0: 4, y1: -6 });
+    tl.from("#doc", { opacity: 0, y: 42, rotation: -3.2, scale: 0.92, duration: 0.62, ease: "back.out(1.3)" }, sc1.start + 0.25)
+      .from("#hl1", { scaleX: 0, duration: 0.9, ease: "power3.out" }, sc1.start + 0.95)
+      .to("#doc", { rotation: -0.4, duration: 1.6, ease: "sine.inOut" }, sc1.start + 1.3);
+    ARISP.sceneOut(tl, "#vd-c2", sc2.start + 0.28, sc2.transition);
+
+    const w3 = ARISP.splitWordsInNode(document.querySelector(".vd3-words"));
+    ARISP.sceneIn(tl, "#vd-c3", sc2.start, sc2.transition, 0.50);
+    ARISP.cameraPush(tl, "#vd-cam3", sc2.start, ARISP.duration, { z0: 1.0, z1: 1.08, x0: 0, x1: 0, y0: 4, y1: -6 });
+    tl.from(".vd3", { opacity: 0, y: 22, duration: 0.48, ease: "power3.out" }, sc2.start + 0.24)
+      .from(w3, { opacity: 0, y: 24, scale: 0.88, duration: 0.42, stagger: 0.1, ease: "back.out(1.4)" }, sc2.start + 0.34);
 
     window.__timelines["vector-doc-demo"] = tl;
   </script>

@@ -1,0 +1,73 @@
+{
+  "version": "3.0",
+  "rule": "NO neon colors or glow effects anywhere (even for tech, party, or futuristic topics). Soft, muted editorial palettes with strong contrast only.",
+  "forbidden_hex": [
+    "#00e5ff", "#00f0ff", "#00ffff", "#a3e635", "#39ff14",
+    "#ec4899", "#f472b6", "#ff00ff", "#a78bfa", "#7c3aed", "#8b5cf6"
+  ],
+  "palettes": {
+    "editorial_rain": {
+      "bg_top": "#d8e2e8",
+      "bg_bottom": "#edf2f4",
+      "primary": "#1d2d44",
+      "secondary": "#4a647d",
+      "accent": "#d4a23c",
+      "earth": "#5f7145",
+      "warm": "#b85d43",
+      "surface": "#f5efe2",
+      "text": "#1d2d44",
+      "subtitle_bg": "rgba(29,45,68,0.94)",
+      "subtitle_active": "#d4a23c"
+    },
+    "warm_savings": {
+      "bg_top": "#f5efe2",
+      "bg_bottom": "#e8dec8",
+      "primary": "#232528",
+      "secondary": "#5f7145",
+      "accent": "#d4a23c",
+      "warm": "#b85d43",
+      "surface": "#fffaf0",
+      "text": "#232528",
+      "subtitle_bg": "rgba(35,37,40,0.94)",
+      "subtitle_active": "#d4a23c"
+    },
+    "slate_app": {
+      "bg_top": "#f5efe2",
+      "bg_bottom": "#e6e0d4",
+      "primary": "#1d2d44",
+      "secondary": "#4a647d",
+      "accent": "#b85d43",
+      "olive": "#5f7145",
+      "mustard": "#d4a23c",
+      "surface": "#fffdf8",
+      "text": "#232528",
+      "subtitle_bg": "rgba(29,45,68,0.94)",
+      "subtitle_active": "#d4a23c"
+    },
+    "muted_tech": {
+      "bg_top": "#1d2d44",
+      "bg_bottom": "#232528",
+      "primary": "#f5efe2",
+      "secondary": "#6e9bb5",
+      "accent": "#d4a23c",
+      "warm": "#b85d43",
+      "olive": "#5f7145",
+      "surface": "#2a394d",
+      "text": "#f5efe2",
+      "subtitle_bg": "rgba(24,33,46,0.95)",
+      "subtitle_active": "#d4a23c"
+    },
+    "archival_doc": {
+      "bg_top": "#232528",
+      "bg_bottom": "#191b1e",
+      "primary": "#f5efe2",
+      "secondary": "#b85d43",
+      "accent": "#d4a23c",
+      "slate": "#4a647d",
+      "surface": "#efe6d5",
+      "text": "#f5efe2",
+      "subtitle_bg": "rgba(20,22,25,0.95)",
+      "subtitle_active": "#d4a23c"
+    }
+  }
+}

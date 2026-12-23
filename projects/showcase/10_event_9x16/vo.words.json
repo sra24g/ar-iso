@@ -1,0 +1,204 @@
+{
+  "video_id": "10_event_9x16",
+  "engine": "edge-tts (free neural TTS WordBoundary)",
+  "voice": "en-US-AndrewNeural",
+  "language": "en",
+  "script": "Ready for the brightest night of sound? PulseFest twenty twenty seven is a sample creative teaser. Lights flash, beats drop, creators unite across three stages. Save the date for this sample event and feel the energy live.",
+  "raw_word_count": 37,
+  "aligned_word_count": 37,
+  "corrections_applied": 0,
+  "words": [
+    {
+      "word": "Ready",
+      "start": 0.1,
+      "end": 0.334
+    },
+    {
+      "word": "for",
+      "start": 0.346,
+      "end": 0.426
+    },
+    {
+      "word": "the",
+      "start": 0.435,
+      "end": 0.515
+    },
+    {
+      "word": "brightest",
+      "start": 0.513,
+      "end": 0.837
+    },
+    {
+      "word": "night",
+      "start": 0.848,
+      "end": 0.993
+    },
+    {
+      "word": "of",
+      "start": 1.004,
+      "end": 1.084
+    },
+    {
+      "word": "sound?",
+      "start": 1.082,
+      "end": 1.45
+    },
+    {
+      "word": "PulseFest",
+      "start": 1.769,
+      "end": 2.238
+    },
+    {
+      "word": "twenty",
+      "start": 2.249,
+      "end": 2.461
+    },
+    {
+      "word": "twenty",
+      "start": 2.472,
+      "end": 2.695
+    },
+    {
+      "word": "seven",
+      "start": 2.706,
+      "end": 3.052
+    },
+    {
+      "word": "is",
+      "start": 3.063,
+      "end": 3.197
+    },
+    {
+      "word": "a",
+      "start": 3.208,
+      "end": 3.288
+    },
+    {
+      "word": "sample",
+      "start": 3.275,
+      "end": 3.666
+    },
+    {
+      "word": "creative",
+      "start": 3.677,
+      "end": 4.079
+    },
+    {
+      "word": "teaser.",
+      "start": 4.09,
+      "end": 4.536
+    },
+    {
+      "word": "Lights",
+      "start": 4.86,
+      "end": 5.128
+    },
+    {
+      "word": "flash,",
+      "start": 5.139,
+      "end": 5.597
+    },
+    {
+      "word": "beats",
+      "start": 5.775,
+      "end": 5.965
+    },
+    {
+      "word": "drop,",
+      "start": 5.976,
+      "end": 6.3
+    },
+    {
+      "word": "creators",
+      "start": 6.523,
+      "end": 6.925
+    },
+    {
+      "word": "unite",
+      "start": 6.936,
+      "end": 7.271
+    },
+    {
+      "word": "across",
+      "start": 7.282,
+      "end": 7.639
+    },
+    {
+      "word": "three",
+      "start": 7.65,
+      "end": 7.851
+    },
+    {
+      "word": "stages.",
+      "start": 7.862,
+      "end": 8.375
+    },
+    {
+      "word": "Save",
+      "start": 8.7,
+      "end": 8.968
+    },
+    {
+      "word": "the",
+      "start": 8.979,
+      "end": 9.059
+    },
+    {
+      "word": "date",
+      "start": 9.057,
+      "end": 9.224
+    },
+    {
+      "word": "for",
+      "start": 9.235,
+      "end": 9.335
+    },
+    {
+      "word": "this",
+      "start": 9.347,
+      "end": 9.481
+    },
+    {
+      "word": "sample",
+      "start": 9.492,
+      "end": 9.827
+    },
+    {
+      "word": "event",
+      "start": 9.838,
+      "end": 10.128
+    },
+    {
+      "word": "and",
+      "start": 10.273,
+      "end": 10.353
+    },
+    {
+      "word": "feel",
+      "start": 10.363,
+      "end": 10.642
+    },
+    {
+      "word": "the",
+      "start": 10.653,
+      "end": 10.733
+    },
+    {
+      "word": "energy",
+      "start": 10.742,
+      "end": 11.054
+    },
+    {
+      "word": "live.",
+      "start": 11.066,
+      "end": 11.412
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.1,
+      "end": 11.412,
+      "text": "Ready for the brightest night of sound? PulseFest twenty twenty seven is a sample creative teaser. Lights flash, beats drop, creators unite across three stages. Save the date for this sample event and feel the energy live."
+    }
+  ]
+}

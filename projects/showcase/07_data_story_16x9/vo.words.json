@@ -1,0 +1,244 @@
+{
+  "video_id": "07_data_story_16x9",
+  "engine": "edge-tts (free neural TTS WordBoundary)",
+  "voice": "en-US-AndrewNeural",
+  "language": "en",
+  "script": "Numbers tell a clearer story when they move. Using sample data only, digital adoption rose across three key quarters. Bar metrics climb to ninety two, line trends curve upward, and mobile leads the donut share at fifty eight percent. Turn raw tables into clear visuals.",
+  "raw_word_count": 45,
+  "aligned_word_count": 45,
+  "corrections_applied": 0,
+  "words": [
+    {
+      "word": "Numbers",
+      "start": 0.1,
+      "end": 0.505
+    },
+    {
+      "word": "tell",
+      "start": 0.517,
+      "end": 0.684
+    },
+    {
+      "word": "a",
+      "start": 0.695,
+      "end": 0.775
+    },
+    {
+      "word": "clearer",
+      "start": 0.755,
+      "end": 1.065
+    },
+    {
+      "word": "story",
+      "start": 1.076,
+      "end": 1.386
+    },
+    {
+      "word": "when",
+      "start": 1.398,
+      "end": 1.517
+    },
+    {
+      "word": "they",
+      "start": 1.529,
+      "end": 1.609
+    },
+    {
+      "word": "move.",
+      "start": 1.612,
+      "end": 1.969
+    },
+    {
+      "word": "Using",
+      "start": 2.312,
+      "end": 2.681
+    },
+    {
+      "word": "sample",
+      "start": 2.693,
+      "end": 3.05
+    },
+    {
+      "word": "data",
+      "start": 3.062,
+      "end": 3.372
+    },
+    {
+      "word": "only,",
+      "start": 3.383,
+      "end": 3.716
+    },
+    {
+      "word": "digital",
+      "start": 3.943,
+      "end": 4.288
+    },
+    {
+      "word": "adoption",
+      "start": 4.3,
+      "end": 4.8
+    },
+    {
+      "word": "rose",
+      "start": 4.812,
+      "end": 5.062
+    },
+    {
+      "word": "across",
+      "start": 5.074,
+      "end": 5.514
+    },
+    {
+      "word": "three",
+      "start": 5.526,
+      "end": 5.824
+    },
+    {
+      "word": "key",
+      "start": 5.836,
+      "end": 5.991
+    },
+    {
+      "word": "quarters.",
+      "start": 6.002,
+      "end": 6.538
+    },
+    {
+      "word": "Bar",
+      "start": 6.883,
+      "end": 7.121
+    },
+    {
+      "word": "metrics",
+      "start": 7.133,
+      "end": 7.502
+    },
+    {
+      "word": "climb",
+      "start": 7.514,
+      "end": 7.788
+    },
+    {
+      "word": "to",
+      "start": 7.8,
+      "end": 7.895
+    },
+    {
+      "word": "ninety",
+      "start": 7.907,
+      "end": 8.228
+    },
+    {
+      "word": "two,",
+      "start": 8.24,
+      "end": 8.561
+    },
+    {
+      "word": "line",
+      "start": 8.836,
+      "end": 9.086
+    },
+    {
+      "word": "trends",
+      "start": 9.098,
+      "end": 9.396
+    },
+    {
+      "word": "curve",
+      "start": 9.407,
+      "end": 9.705
+    },
+    {
+      "word": "upward,",
+      "start": 9.717,
+      "end": 10.05
+    },
+    {
+      "word": "and",
+      "start": 10.3,
+      "end": 10.407
+    },
+    {
+      "word": "mobile",
+      "start": 10.419,
+      "end": 10.764
+    },
+    {
+      "word": "leads",
+      "start": 10.776,
+      "end": 10.99
+    },
+    {
+      "word": "the",
+      "start": 11.002,
+      "end": 11.097
+    },
+    {
+      "word": "donut",
+      "start": 11.11,
+      "end": 11.431
+    },
+    {
+      "word": "share",
+      "start": 11.443,
+      "end": 11.741
+    },
+    {
+      "word": "at",
+      "start": 11.752,
+      "end": 11.835
+    },
+    {
+      "word": "fifty",
+      "start": 11.848,
+      "end": 12.217
+    },
+    {
+      "word": "eight",
+      "start": 12.229,
+      "end": 12.336
+    },
+    {
+      "word": "percent.",
+      "start": 12.348,
+      "end": 12.8
+    },
+    {
+      "word": "Turn",
+      "start": 13.145,
+      "end": 13.455
+    },
+    {
+      "word": "raw",
+      "start": 13.467,
+      "end": 13.657
+    },
+    {
+      "word": "tables",
+      "start": 13.669,
+      "end": 14.098
+    },
+    {
+      "word": "into",
+      "start": 14.11,
+      "end": 14.289
+    },
+    {
+      "word": "clear",
+      "start": 14.3,
+      "end": 14.562
+    },
+    {
+      "word": "visuals.",
+      "start": 14.574,
+      "end": 15.098
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.1,
+      "end": 15.098,
+      "text": "Numbers tell a clearer story when they move. Using sample data only, digital adoption rose across three key quarters. Bar metrics climb to ninety two, line trends curve upward, and mobile leads the donut share at fifty eight percent. Turn raw tables into clear visuals."
+    }
+  ]
+}
