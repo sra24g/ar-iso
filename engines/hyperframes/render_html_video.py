@@ -59,7 +59,7 @@ def validate_contract(html_path: Path) -> dict[str, Any]:
     dur_match = re.search(r'data-duration=["\']([\d\.]+)["\']', html)
     has_timelines = "__timelines" in html
     clips = len(re.findall(r'class=["\'][^"\']*\bclip\b', html))
-    transitions = re.findall(r'data-transition=["\'](slide|wipe|zoom|none)["\']', html)
+    transitions = re.findall(r'data-transition=["\'](slide|wipe|zoom|blur_fade|focus_pop|none)["\']', html)
     has_bengali_font = ("Hind Siliguri" in html) or ("Noto Sans Bengali" in html)
     return {
         "valid": bool(comp_match and dur_match and has_timelines),
@@ -80,21 +80,21 @@ def _add_transition_sfx(
     rng: np.random.Generator,
     sample_rate: int,
 ) -> None:
-    """Synthesize distinct matching SFX for slide (whoosh), wipe (swish), and zoom (sub-impact)."""
+    """Synthesize distinct matching SFX for transitions & v3.0.1 micro-SFX UI beats."""
     dt_t = t - at_s
-    if kind == "slide":
+    if kind in ("slide", "whoosh_soft"):
         # Smooth bandpass-like air whoosh sweep
         m = (dt_t >= -0.10) & (dt_t < 0.34)
         if not np.any(m):
             return
         u = (dt_t[m] + 0.10) / 0.44
         env = np.sin(np.pi * u) ** 1.6
+        gain = 0.72 if kind == "whoosh_soft" else 1.0
         freq = 280.0 + 920.0 * (u ** 1.3)
         tone = np.sin(2.0 * np.pi * freq * np.maximum(dt_t[m] + 0.10, 0.0))
         noise = rng.normal(0.0, 0.45, size=int(np.sum(m))).astype(np.float32)
-        # Lightweight 5-tap smoothing for warm air texture
         noise = np.convolve(noise, np.ones(5, dtype=np.float32) / 5.0, mode="same")
-        sig[m] += env * (0.14 * tone + 0.20 * noise)
+        sig[m] += gain * env * (0.14 * tone + 0.20 * noise)
     elif kind == "wipe":
         # Crisp rising shimmer swish
         m = (dt_t >= -0.05) & (dt_t < 0.30)
@@ -106,7 +106,7 @@ def _add_transition_sfx(
         sig[m] += env * 0.16 * np.sin(2.0 * np.pi * freq * np.maximum(dt_t[m] + 0.05, 0.0))
         noise = rng.normal(0.0, 0.22, size=int(np.sum(m))).astype(np.float32)
         sig[m] += env * noise
-    elif kind == "zoom":
+    elif kind in ("zoom", "focus_pop"):
         # Punchy low sub-impact + harmonic chime
         m = (dt_t >= 0.0) & (dt_t < 0.48)
         if not np.any(m):
@@ -115,8 +115,54 @@ def _add_transition_sfx(
         sub_env = np.exp(-p * 9.0) * np.minimum(p * 120.0, 1.0)
         sub_freq = 125.0 * np.exp(-p * 5.0) + 42.0
         chime_env = np.exp(-p * 11.0) * np.minimum(p * 90.0, 1.0)
-        sig[m] += 0.34 * sub_env * np.sin(2.0 * np.pi * sub_freq * p)
-        sig[m] += 0.12 * chime_env * np.sin(2.0 * np.pi * 880.0 * p)
+        gain = 0.78 if kind == "focus_pop" else 1.0
+        sig[m] += gain * (0.34 * sub_env * np.sin(2.0 * np.pi * sub_freq * p))
+        sig[m] += gain * (0.12 * chime_env * np.sin(2.0 * np.pi * 880.0 * p))
+    elif kind == "blur_fade":
+        # Gentle airy focus-dissolve swell
+        m = (dt_t >= -0.08) & (dt_t < 0.38)
+        if not np.any(m):
+            return
+        u = (dt_t[m] + 0.08) / 0.46
+        env = np.sin(np.pi * u) ** 2.0
+        sig[m] += env * 0.10 * np.sin(2.0 * np.pi * (310.0 + 190.0 * u) * np.maximum(dt_t[m] + 0.08, 0.0))
+        noise = rng.normal(0.0, 0.16, size=int(np.sum(m))).astype(np.float32)
+        noise = np.convolve(noise, np.ones(9, dtype=np.float32) / 9.0, mode="same")
+        sig[m] += env * noise
+    elif kind == "pop":
+        # Short soft card/bubble pop
+        m = (dt_t >= 0.0) & (dt_t < 0.09)
+        if not np.any(m):
+            return
+        p = np.maximum(dt_t[m], 0.0)
+        env = np.exp(-p * 42.0) * np.minimum(p * 260.0, 1.0)
+        sig[m] += 0.24 * env * np.sin(2.0 * np.pi * (260.0 + 480.0 * np.exp(-p * 28.0)) * p)
+    elif kind == "tick":
+        # Subtle mechanical keystroke tick
+        m = (dt_t >= 0.0) & (dt_t < 0.03)
+        if not np.any(m):
+            return
+        p = np.maximum(dt_t[m], 0.0)
+        env = np.exp(-p * 140.0)
+        noise = rng.normal(0.0, 0.18, size=int(np.sum(m))).astype(np.float32)
+        sig[m] += env * (0.09 * np.sin(2.0 * np.pi * 1950.0 * p) + noise)
+    elif kind == "slash":
+        # Crisp percussive stamp for red-X replacement slashes
+        m = (dt_t >= 0.0) & (dt_t < 0.16)
+        if not np.any(m):
+            return
+        p = np.maximum(dt_t[m], 0.0)
+        env = np.exp(-p * 24.0) * np.minimum(p * 180.0, 1.0)
+        noise = rng.normal(0.0, 0.34, size=int(np.sum(m))).astype(np.float32)
+        sig[m] += env * (0.20 * np.sin(2.0 * np.pi * (420.0 * np.exp(-p * 12.0) + 120.0) * p) + noise)
+    elif kind == "chime":
+        # Clean muted confirmation chime (check / LISTED / quiz right)
+        m = (dt_t >= 0.0) & (dt_t < 0.24)
+        if not np.any(m):
+            return
+        p = np.maximum(dt_t[m], 0.0)
+        env = np.exp(-p * 14.0) * np.minimum(p * 160.0, 1.0)
+        sig[m] += 0.16 * env * (np.sin(2.0 * np.pi * 660.0 * p) + 0.6 * np.sin(2.0 * np.pi * 990.0 * p))
 
 
 def generate_style_audio(

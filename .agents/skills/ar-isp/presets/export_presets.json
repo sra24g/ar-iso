@@ -1,4 +1,5 @@
 {
+  "version": "3.0.1",
   "presets": {
     "landscape_1080p": {
       "label": "Landscape 16:9 (1920x1080)",
@@ -14,10 +15,11 @@
       "audio_codec": "aac",
       "audio_bitrate": "192k",
       "sample_rate": 48000,
+      "target_lufs": -14,
       "pixel_format": "yuv420p"
     },
     "vertical_1080x1920": {
-      "label": "Vertical 9:16 (1080x1920)",
+      "label": "Vertical 9:16 (1080x1920 @ 30fps)",
       "width": 1080,
       "height": 1920,
       "aspect_ratio": "9:16",
@@ -30,6 +32,24 @@
       "audio_codec": "aac",
       "audio_bitrate": "192k",
       "sample_rate": 48000,
+      "target_lufs": -14,
+      "pixel_format": "yuv420p"
+    },
+    "vertical_1080x1920_60fps": {
+      "label": "Vertical 9:16 Keynote (1080x1920 @ 60fps)",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "default_fps": 60,
+      "video_codec": "libx264",
+      "crf": 19,
+      "preset": "veryfast",
+      "maxrate": "20M",
+      "bufsize": "40M",
+      "audio_codec": "aac",
+      "audio_bitrate": "192k",
+      "sample_rate": 48000,
+      "target_lufs": -14,
       "pixel_format": "yuv420p"
     },
     "landscape_720p": {
@@ -46,6 +66,7 @@
       "audio_codec": "aac",
       "audio_bitrate": "128k",
       "sample_rate": 48000,
+      "target_lufs": -14,
       "pixel_format": "yuv420p"
     }
   },

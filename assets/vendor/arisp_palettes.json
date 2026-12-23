@@ -1,5 +1,5 @@
 {
-  "version": "3.0",
+  "version": "3.0.1",
   "rule": "NO neon colors or glow effects anywhere (even for tech, party, or futuristic topics). Soft, muted editorial palettes with strong contrast only.",
   "forbidden_hex": [
     "#00e5ff", "#00f0ff", "#00ffff", "#a3e635", "#39ff14",
@@ -68,6 +68,59 @@
       "text": "#f5efe2",
       "subtitle_bg": "rgba(20,22,25,0.95)",
       "subtitle_active": "#d4a23c"
+    },
+    "dark_editorial_listicle": {
+      "bg_top": "#111210",
+      "bg_bottom": "#0a0a09",
+      "primary": "#f4f1ec",
+      "secondary": "#d9532f",
+      "accent": "#e0b338",
+      "olive": "#3b7d54",
+      "warm": "#c44536",
+      "surface": "#f4f1ec",
+      "text": "#f4f1ec",
+      "subtitle_bg": "rgba(20,20,18,0.95)",
+      "subtitle_active": "#e0b338"
+    },
+    "cream_neobrutalist": {
+      "bg_top": "#fdf6e7",
+      "bg_bottom": "#efe4cc",
+      "primary": "#1f1a16",
+      "secondary": "#2f6b70",
+      "accent": "#c95d32",
+      "mustard": "#d8a33a",
+      "warm": "#b85d43",
+      "surface": "#fffdf8",
+      "text": "#1f1a16",
+      "border_ink": "#1f1a16",
+      "subtitle_bg": "rgba(31,26,22,0.96)",
+      "subtitle_active": "#d8a33a"
+    },
+    "soft_glass_explainer": {
+      "bg_top": "#f3eefb",
+      "bg_bottom": "#e8e0f6",
+      "primary": "#1b1a26",
+      "secondary": "#4f5d95",
+      "accent": "#c97e38",
+      "warm": "#a8647c",
+      "olive": "#4d7c66",
+      "surface": "rgba(255,255,255,0.88)",
+      "text": "#1b1a26",
+      "subtitle_bg": "rgba(27,26,38,0.92)",
+      "subtitle_active": "#c97e38"
+    },
+    "keynote_ice_white": {
+      "bg_top": "#f9fafb",
+      "bg_bottom": "#e5ebf8",
+      "primary": "#1c212b",
+      "secondary": "#2f539b",
+      "accent": "#d4a23c",
+      "warm": "#b85d43",
+      "olive": "#3f7a5c",
+      "surface": "#ffffff",
+      "text": "#1c212b",
+      "subtitle_bg": "rgba(28,33,43,0.94)",
+      "subtitle_active": "#2f539b"
     }
   }
 }

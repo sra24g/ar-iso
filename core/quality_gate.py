@@ -30,6 +30,19 @@ NEON_PATTERNS = [
 ]
 
 
+def check_palettes_json(palette_path: Path | None = None) -> dict[str, Any]:
+    """Ensure every palette definition stays free of forbidden neon hex colors."""
+    p = palette_path or (ROOT / "assets" / "vendor" / "arisp_palettes.json")
+    data = json.loads(p.read_text(encoding="utf-8"))
+    forbidden = {h.lower() for h in data.get("forbidden_hex", [])}
+    hits = []
+    for name, colors in data.get("palettes", {}).items():
+        for k, v in colors.items():
+            if isinstance(v, str) and v.lower() in forbidden:
+                hits.append(f"{name}.{k}={v}")
+    return {"palettes_ok": len(hits) == 0, "palette_count": len(data.get("palettes", {})), "neon_hits": hits}
+
+
 def check_html_rules(html_path: Path) -> dict[str, Any]:
     txt = html_path.read_text(encoding="utf-8")
     low = txt.lower()

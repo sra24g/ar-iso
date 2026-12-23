@@ -1,8 +1,14 @@
-/* AR-ISP v2.2 Shared Deterministic Runtime
+/* AR-ISP v3.0.1 Shared Deterministic Runtime
  * - Canonical scaling: 16:9 (1280x720 -> 1920x1080 @ 1.5x), 9:16 (720x1280 -> 1080x1920 @ 1.5x)
  * - Visible camera push-in (100% -> 108%) on every scene
- * - Slide / wipe / zoom transitions (0.4-0.6s, default 0.50s)
- * - Voice-synced active-word subtitles (max 2 lines) + SVG character mouth lip-sync driver
+ * - Transitions: slide / wipe / zoom / blur_fade / focus_pop (0.4-0.6s, default 0.50s)
+ * - 4 Voice-synced subtitle modes:
+ *     - "dock_pill" (Short #2: dark pill + border + active amber highlight pill in angled footer dock)
+ *     - "seam_pill" (Short #3: compact single-line pill anchored on 50/50 split seam)
+ *     - "clean_inline" (Short #5: bare crisp text + single steel-blue active word)
+ *     - "kinetic_replace" (Short #4/#6: hides bottom strip when kinetic blur headline drives VO)
+ * - Optional 50/50 split-screen stage helper (setupSplitStage)
+ * - SVG character mouth lip-sync driver
  */
 (function () {
   const qs = new URLSearchParams(window.location.search);
@@ -13,6 +19,7 @@
   const baseW = isVertical ? 720 : 1280;
   const baseH = isVertical ? 1280 : 720;
   const duration = Number(cfg.duration || qs.get("duration") || document.getElementById("stage")?.getAttribute("data-duration") || 11);
+  const captionStyle = cfg.captionStyle || qs.get("captionStyle") || "default";
 
   const defaultScenes = [
     { index: 0, start: 0, end: duration * 0.34, duration: duration * 0.34, transition: "none" },
@@ -76,26 +83,33 @@
     return created;
   }
 
-  // Transitions: 0.4-0.6s (default 0.50s)
+  // Transitions: 0.4-0.6s (default 0.50s), incl. v3.0.1 blur_fade & focus_pop
   function sceneIn(tl, sel, startT, kind, dur = 0.50) {
     if (kind === "slide") {
-      tl.fromTo(sel, { x: baseW, opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1 }, { x: 0, duration: dur, ease: "power3.out" }, startT);
+      tl.fromTo(sel, { x: baseW, opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1, filter: "blur(0px)" }, { x: 0, duration: dur, ease: "power3.out" }, startT);
     } else if (kind === "wipe") {
-      tl.fromTo(sel, { clipPath: "inset(0% 100% 0% 0%)", opacity: 1, x: 0, scale: 1 }, { clipPath: "inset(0% 0% 0% 0%)", duration: dur, ease: "power3.inOut" }, startT);
+      tl.fromTo(sel, { clipPath: "inset(0% 100% 0% 0%)", opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: dur, ease: "power3.inOut" }, startT);
     } else if (kind === "zoom") {
-      tl.fromTo(sel, { scale: 1.24, opacity: 0, x: 0, clipPath: "inset(0% 0% 0% 0%)" }, { scale: 1, opacity: 1, duration: dur, ease: "power3.out" }, startT);
+      tl.fromTo(sel, { scale: 1.24, opacity: 0, x: 0, clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)" }, { scale: 1, opacity: 1, duration: dur, ease: "power3.out" }, startT);
+    } else if (kind === "blur_fade") {
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)", y: 14, scale: 0.98, x: 0, clipPath: "inset(0% 0% 0% 0%)" }, { opacity: 1, filter: "blur(0px)", y: 0, scale: 1, duration: dur, ease: "power3.out" }, startT);
+    } else if (kind === "focus_pop") {
+      tl.fromTo(sel, { opacity: 0, filter: "blur(6px)", scale: 0.92, y: 10, x: 0, clipPath: "inset(0% 0% 0% 0%)" }, { opacity: 1, filter: "blur(0px)", scale: 1, y: 0, duration: dur, ease: "back.out(1.5)" }, startT);
     } else {
-      tl.set(sel, { opacity: 1, x: 0, scale: 1, clipPath: "inset(0% 0% 0% 0%)" }, startT);
+      tl.set(sel, { opacity: 1, x: 0, scale: 1, filter: "blur(0px)", clipPath: "inset(0% 0% 0% 0%)" }, startT);
     }
   }
 
   function sceneOut(tl, sel, endT, kind, dur = 0.42) {
+    const t0 = Math.max(0, endT - dur);
     if (kind === "slide") {
-      tl.to(sel, { x: -baseW * 0.28, opacity: 0, duration: dur, ease: "power2.in" }, Math.max(0, endT - dur));
+      tl.to(sel, { x: -baseW * 0.28, opacity: 0, duration: dur, ease: "power2.in" }, t0);
     } else if (kind === "zoom") {
-      tl.to(sel, { scale: 0.88, opacity: 0, duration: dur, ease: "power2.in" }, Math.max(0, endT - dur));
+      tl.to(sel, { scale: 0.88, opacity: 0, duration: dur, ease: "power2.in" }, t0);
+    } else if (kind === "blur_fade" || kind === "focus_pop") {
+      tl.to(sel, { opacity: 0, filter: "blur(8px)", y: -12, duration: dur, ease: "power2.in" }, t0);
     } else {
-      tl.to(sel, { opacity: 0, y: -22, duration: dur, ease: "power2.in" }, Math.max(0, endT - dur));
+      tl.to(sel, { opacity: 0, y: -22, duration: dur, ease: "power2.in" }, t0);
     }
   }
 
@@ -111,7 +125,7 @@
     tl.fromTo(sel, { scale: z0, x: x0, y: y0, transformOrigin: "50% 48%" }, { scale: z1, x: x1, y: y1, duration: dur, ease: "sine.inOut" }, startT);
   }
 
-  // Schedule deterministic eye blinks every 3.2-3.6 seconds across the entire video
+  // Schedule deterministic eye blinks every 3.2-3.6 seconds
   function scheduleBlinks(tl, eyeSelector, origin) {
     for (let bt = 1.9; bt < duration - 0.5; bt += 3.3) {
       tl.to(eyeSelector, { scaleY: 0.08, svgOrigin: origin, duration: 0.08, ease: "power2.in" }, bt)
@@ -119,20 +133,76 @@
     }
   }
 
-  // Voice-driven captions (max 2 lines, single active word highlight) + character mouth sync
+  // Optional 50/50 split-screen vertical stage helper (Short #3 layout, Zero-Neon palette!)
+  function setupSplitStage(stageEl, opts = {}) {
+    const topBg = opts.topBg ?? "#111210";
+    const bottomBg = opts.bottomBg ?? "#232528";
+    const dividerPct = opts.dividerPct ?? 49;
+    const top = document.createElement("div");
+    top.className = "arisp-split-top";
+    top.dataset.layer = "subject";
+    top.style.cssText = `position:absolute;left:0;right:0;top:0;height:${dividerPct}%;background:${topBg};overflow:hidden;`;
+
+    const bottom = document.createElement("div");
+    bottom.className = "arisp-split-bottom";
+    bottom.dataset.layer = "detail";
+    bottom.style.cssText = `position:absolute;left:20px;right:20px;top:${dividerPct + 3}%;bottom:24px;border-radius:28px;border:2px solid rgba(245,239,226,0.22);background:${bottomBg};overflow:hidden;`;
+
+    stageEl.append(top, bottom);
+    return { top, bottom, seamTopPct: dividerPct };
+  }
+
+  function injectCaptionModeCSS() {
+    if (document.getElementById("arisp-cap-modes")) return;
+    const st = document.createElement("style");
+    st.id = "arisp-cap-modes";
+    st.textContent = `
+      .arisp-sub-dock_pill {
+        position:absolute; left:50%; bottom:110px; transform:translateX(-50%);
+        max-width:86%; padding:10px 20px; border-radius:18px;
+        background:rgba(31,26,22,0.96); border:2.5px solid #c95d32;
+        color:#fdf6e7; font-weight:800; text-align:center; z-index:50;
+      }
+      .arisp-sub-dock_pill .sub-w.active {
+        background:#d8a33a; color:#1f1a16; border-radius:8px; padding:1px 7px;
+      }
+      .arisp-sub-seam_pill {
+        position:absolute; left:50%; top:49%; transform:translate(-50%, -50%);
+        max-width:90%; padding:8px 18px; border-radius:16px;
+        background:rgba(20,22,25,0.95); border:1.5px solid rgba(245,239,226,0.25);
+        color:#f5efe2; font-weight:800; text-align:center; z-index:55; white-space:nowrap;
+      }
+      .arisp-sub-seam_pill .sub-w.active {
+        background:#6e9bb5; color:#111210; border-radius:6px; padding:1px 6px;
+      }
+      .arisp-sub-clean_inline {
+        position:absolute; left:8%; right:8%; bottom:128px;
+        color:#f3f5f8; font-weight:800; text-align:center; z-index:50;
+        background:transparent; border:none;
+      }
+      .arisp-sub-clean_inline .sub-w.active { color:#6e9bb5; }
+    `;
+    document.head.appendChild(st);
+  }
+
   let subBar = null;
   function setupAutoSubtitles() {
+    if (captionStyle === "kinetic_replace") {
+      document.querySelectorAll(".subtitle-strip[data-static='1']").forEach((el) => { el.style.display = "none"; });
+      return;
+    }
     if (!cfg.captions || !cfg.captions.length) return;
+    injectCaptionModeCSS();
     document.querySelectorAll(".subtitle-strip[data-static='1']").forEach((el) => { el.style.display = "none"; });
     subBar = document.createElement("div");
     subBar.id = "arisp-live-sub";
-    subBar.className = "subtitle-strip arisp-auto-sub";
+    const modeCls = ["dock_pill", "seam_pill", "clean_inline"].includes(captionStyle) ? `arisp-sub-${captionStyle}` : "";
+    subBar.className = `subtitle-strip arisp-auto-sub ${modeCls}`.trim();
     subBar.style.opacity = "0";
     document.getElementById("stage").appendChild(subBar);
   }
 
   window.__arispRenderCaption = function (t) {
-    // 1. Update live subtitle bar (max 2 lines, single current word)
     let speaking = false;
     let wordPhase = 0;
     if (cfg.words && cfg.words.length) {
@@ -158,7 +228,6 @@
       }
     }
 
-    // 2. Drive SVG character mouth opening smoothly with the active spoken word!
     const mouth = document.getElementById("char-mouth-open");
     const smile = document.getElementById("char-mouth-smile");
     if (mouth) {
@@ -176,6 +245,7 @@
   };
 
   window.ARISP = {
+    version: "3.0.1",
     isVertical,
     baseW,
     baseH,
@@ -183,6 +253,7 @@
     targetH,
     duration,
     scenes,
+    captionStyle,
     hasTranscript: Boolean(cfg.captions && cfg.captions.length),
     applyStageScale,
     splitWordsInNode,
@@ -191,6 +262,7 @@
     cameraPush,
     cameraDrift: cameraPush,
     scheduleBlinks,
+    setupSplitStage,
     setupAutoSubtitles,
   };
 
