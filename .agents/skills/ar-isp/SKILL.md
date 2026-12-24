@@ -77,6 +77,13 @@ Full measured breakdown in [references/reference_style_library.md](./references/
 Runs before delivery and rejects scenes that are text-only, exceed 8 headline words, have `<3` moving layers, use neon/glow colors, stay static `>1s` (OpenCV frame-diff check), clip, or fail FFprobe/decode checks. **Max 3 retries**, then report remaining failures honestly.
 
 ## Workflows & References
+- [ar-v1.0 styles.md](../../../ar-v1.0%20styles.md) — **default editing style template (repo root)**
+- [ar-a styles.md](../../../ar-a%20styles.md) — alternate style ar-a (only when Antuar names it)
+- [ar-b styles.md](../../../ar-b%20styles.md) — alternate style ar-b (only when Antuar names it)
+- [ar-c styles.md](../../../ar-c%20styles.md) — alternate style ar-c (only when Antuar names it)
+- [ar-d styles.md](../../../ar-d%20styles.md) — alternate style ar-d proof-card (only when Antuar names it)
+- [ar-d proof-board styles.md](../../../ar-d%20proof-board%20styles.md) — alternate style ar-d proof-board (only when Antuar names it)
+- Style picker: ar-v1.0 is the default; ar-a/ar-b/ar-c/ar-d are alternates Antuar can name. When he names one, read that file before the edit and follow it instead of ar-v1.0.
 - [references/reference_style_library.md](./references/reference_style_library.md) *(new in v3.0.1)*
 - [workflows/prompt_expansion.md](./workflows/prompt_expansion.md)
 - [workflows/produce_2d_video.md](./workflows/produce_2d_video.md)
