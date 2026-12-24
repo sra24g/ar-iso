@@ -83,6 +83,7 @@ Runs before delivery and rejects scenes that are text-only, exceed 8 headline wo
 - [ar-c styles.md](../../../ar-c%20styles.md) — alternate style ar-c (only when Antuar names it)
 - [ar-d styles.md](../../../ar-d%20styles.md) — alternate style ar-d proof-card (only when Antuar names it)
 - [ar-d proof-board styles.md](../../../ar-d%20proof-board%20styles.md) — alternate style ar-d proof-board (only when Antuar names it)
+- [ar-d proof-canvas styles.md](../../../ar-d%20proof-canvas%20styles.md) — alternate style ar-d proof-canvas (only when Antuar names it)
 - Style picker: ar-v1.0 is the default; ar-a/ar-b/ar-c/ar-d are alternates Antuar can name. When he names one, read that file before the edit and follow it instead of ar-v1.0.
 - [references/reference_style_library.md](./references/reference_style_library.md) *(new in v3.0.1)*
 - [workflows/prompt_expansion.md](./workflows/prompt_expansion.md)
