@@ -1,10 +1,11 @@
-"""AR-ISP Atomic JSON Render Job Queue with file locking and max-3 retry policy."""
+"""AR-ISO Atomic JSON Render Job Queue with file locking and max-3 retry policy."""
 from __future__ import annotations
 
 import datetime as dt
 import json
 import os
 import time
+import psutil
 from pathlib import Path
 from typing import Any
 
@@ -30,12 +31,14 @@ def create_job(
     output_directory: str,
     resolution: list[int],
     fps: int = 24,
-    duration_seconds: int = 15,
+    duration_seconds: float = 15,
     engine: str = "python_webgl_ffmpeg",
     quality_preset: str = "preview",
     chunk_size_frames: int = 48,
 ) -> dict[str, Any]:
     QUEUE_DIR.mkdir(parents=True, exist_ok=True)
+    if _active_lock(QUEUE_DIR / f"{job_id}.lock"):
+        raise RuntimeError(f"Job already claimed: {job_id}")
     job = {
         "job_id": job_id,
         "project_id": project_id,
@@ -44,7 +47,7 @@ def create_job(
         "engine": engine,
         "output_directory": output_directory,
         "frame_start": 1,
-        "frame_end": int(duration_seconds * fps),
+        "frame_end": round(duration_seconds * fps),
         "duration_seconds": duration_seconds,
         "resolution": resolution,
         "fps": fps,
@@ -62,14 +65,25 @@ def create_job(
     return job
 
 
-def _acquire_lock(job_id: str, stale_seconds: int = 7200) -> Path | None:
+def _active_lock(path: Path) -> bool:
+    if not path.exists():
+        return False
+    try:
+        pid = int(path.read_text(encoding="ascii").split(":", 1)[0])
+        if psutil.pid_exists(pid):
+            return True
+    except (OSError, ValueError):
+        # The worker may still be writing its PID.
+        if path.exists() and time.time() - path.stat().st_mtime < 7200:
+            return True
+    path.unlink(missing_ok=True)
+    return False
+
+
+def _acquire_lock(job_id: str) -> Path | None:
     lock_path = QUEUE_DIR / f"{job_id}.lock"
-    if lock_path.exists():
-        age = time.time() - lock_path.stat().st_mtime
-        if age > stale_seconds:
-            lock_path.unlink(missing_ok=True)
-        else:
-            return None
+    if _active_lock(lock_path):
+        return None
     try:
         fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
         os.write(fd, f"{os.getpid()}:{_now()}".encode("utf-8"))

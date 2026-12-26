@@ -1,4 +1,4 @@
-"""AR-ISP v3.0.1 Integration & Rule Enforcement Tests."""
+"""AR-ISO v3.0.1 Integration & Rule Enforcement Tests."""
 from __future__ import annotations
 
 import json
@@ -29,7 +29,7 @@ def test_all_9_palettes_are_neon_free() -> None:
     res = check_palettes_json()
     assert res["palettes_ok"] is True, f"Neon hex found: {res['neon_hits']}"
     assert res["palette_count"] == 9
-    data = json.loads((ROOT / "assets" / "vendor" / "arisp_palettes.json").read_text(encoding="utf-8"))
+    data = json.loads((ROOT / "assets" / "vendor" / "ariso_palettes.json").read_text(encoding="utf-8"))
     for p_name in ("dark_editorial_listicle", "cream_neobrutalist", "soft_glass_explainer", "keynote_ice_white"):
         assert p_name in data["palettes"]
 
@@ -69,12 +69,12 @@ def test_quality_gate_rejects_neon_and_text_only(tmp_path: Path) -> None:
 
 
 def test_v301_assets_docs_and_js_syntax() -> None:
-    anim_js = ROOT / "assets" / "vendor" / "arisp_anim_lib.js"
-    runtime_js = ROOT / "assets" / "vendor" / "arisp_runtime.js"
+    anim_js = ROOT / "assets" / "vendor" / "ariso_anim_lib.js"
+    runtime_js = ROOT / "assets" / "vendor" / "ariso_runtime.js"
     assert anim_js.exists()
     assert runtime_js.exists()
-    assert (ROOT / ".agents" / "skills" / "ar-isp" / "references" / "reference_style_library.md").exists()
-    assert (ROOT / ".agents" / "skills" / "ar-isp" / "workflows" / "prompt_expansion.md").exists()
+    assert (ROOT / ".agents" / "skills" / "ar-iso" / "references" / "reference_style_library.md").exists()
+    assert (ROOT / ".agents" / "skills" / "ar-iso" / "workflows" / "prompt_expansion.md").exists()
 
     # Check JavaScript syntax cleanly via Node
     for js_file in (anim_js, runtime_js):
@@ -90,13 +90,13 @@ def test_v301_assets_docs_and_js_syntax() -> None:
         "waveformBars", "verticalTimeline", "hubSpokeNetwork",
         "createProgressHUD", "injectNeoBrutalistCSS",
     ):
-        assert fn in anim_txt, f"Missing primitive {fn} in arisp_anim_lib.js"
+        assert fn in anim_txt, f"Missing primitive {fn} in ariso_anim_lib.js"
 
     rt_txt = runtime_js.read_text(encoding="utf-8")
     for marker in ("blur_fade", "focus_pop", "dock_pill", "seam_pill", "clean_inline", "kinetic_replace", "setupSplitStage"):
         assert marker in rt_txt, f"Missing runtime feature {marker}"
 
-    presets = json.loads((ROOT / ".agents" / "skills" / "ar-isp" / "presets" / "export_presets.json").read_text(encoding="utf-8"))
+    presets = json.loads((ROOT / ".agents" / "skills" / "ar-iso" / "presets" / "export_presets.json").read_text(encoding="utf-8"))
     assert "vertical_1080x1920_60fps" in presets["presets"]
     assert presets["presets"]["vertical_1080x1920_60fps"]["default_fps"] == 60
 
@@ -110,3 +110,20 @@ def test_v301_micro_sfx_and_existing_contracts() -> None:
     # Ensure README no longer falsely says neon cyan
     readme_txt = (ROOT / "README.md").read_text(encoding="utf-8").lower()
     assert "neon cyan" not in readme_txt
+
+def test_script_writing_pro_is_linked():
+    skill = ROOT / ".agents/skills/ar-iso"
+    assert "name: ar-iso" in (skill / "SKILL.md").read_text(encoding="utf8")
+    assert (skill / "script_writing_pro.md").read_bytes() == (ROOT / "script_writing_pro.md").read_bytes()
+    assert "script_writing_pro.md" in (skill / "workflows/prompt_expansion.md").read_text(encoding="utf8")
+
+
+def test_script_writing_pro_defaults_and_overrides():
+    plan = expand_prompt("write a script about rain")
+    assert plan["detected"]["format"] == "9:16"
+    brief = plan["script_brief"]
+    assert (brief["language"], brief["duration_seconds"], brief["target_words"]) == ("bn", 30, [55,65])
+    assert (ROOT / brief["guide"]).is_file()
+    assert expand_prompt("বৃষ্টি নিয়ে ১৫ সেকেন্ডের স্ক্রিপ্ট")["script_brief"]["target_words"] == [28,32]
+    assert expand_prompt("45-second English script")["script_brief"]["target_words"] == [100,110]
+    assert expand_prompt("ইংরেজিতে ১ মিনিটের স্ক্রিপ্ট")["script_brief"]["target_words"] == [135,150]

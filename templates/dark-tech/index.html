@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AR-ISP v2.2 Mode B — Dark Tech Explainer</title>
+  <title>AR-ISO v3.0.1 Mode B — Dark Tech Explainer</title>
   <script src="../../assets/vendor/gsap.min.js"></script>
   <style>
     :root { --bg: #182232; --navy: #1d2d44; --cyan: #6e9bb5; --gold: #d4a23c; --text: #f5efe2; --muted: #b8c4d1; }
@@ -64,7 +64,7 @@
 </head>
 <body>
   <div id="stage" data-composition-id="dark-tech-demo" data-duration="10.9">
-    <div class="grid" id="dt-grid"></div>
+    <div class="grid" id="dt-grid" data-layer="bg"></div>
     <div class="orb o1" id="dt-o1"></div>
     <div class="orb o2" id="dt-o2"></div>
     <svg class="float-ico" id="dt-hex" width="76" height="76" viewBox="0 0 76 76" style="top:90px;right:80px;"><polygon points="38,4 70,22 70,54 38,72 6,54 6,22" fill="none" stroke="#6e9bb5" stroke-width="4"/></svg>
@@ -73,13 +73,13 @@
     <div class="clip" id="dt-c1" data-start="0" data-duration="4.0" data-transition="none">
       <div class="cam" id="dt-cam1">
         <div class="safe">
-          <div class="tag dt1">MODE B · DARK TECH EXPLAINER</div>
+          <div class="tag dt1" data-layer="detail">AUTOMATION</div>
           <div class="hero-row">
             <div style="flex:1.25;">
               <h1 class="title dt1-words">How <span class="c">Autonomous</span><br />Pipelines <span class="g">Think</span></h1>
               <p class="sub dt1">Event-driven scenes, clean SVG circuits, and cloud-GPU Whisper sync in one workflow.</p>
             </div>
-            <div class="glass-card dt1-ring">
+            <div class="glass-card dt1-ring" data-layer="subject">
               <svg width="210" height="210" viewBox="0 0 200 200" style="flex-shrink:0;">
                 <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(0,229,255,0.16)" stroke-width="12"/>
                 <circle id="ring-prog" cx="100" cy="100" r="82" fill="none" stroke="#6e9bb5" stroke-width="12" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="515" transform="rotate(-90 100 100)"/>
@@ -96,8 +96,8 @@
     <div class="clip" id="dt-c2" data-start="3.6" data-duration="4.0" data-transition="zoom">
       <div class="cam" id="dt-cam2">
         <div class="safe">
-          <div class="tag dt2">SYSTEM ARCHITECTURE FLOW</div>
-          <svg class="h-flow" width="1170" height="430" viewBox="0 0 1170 430" style="margin-top:18px;width:100%;height:auto;">
+          <div class="tag dt2" data-layer="detail">SYSTEM ARCHITECTURE FLOW</div>
+          <svg class="h-flow" data-layer="subject" width="1170" height="430" viewBox="0 0 1170 430" style="margin-top:18px;width:100%;height:auto;">
             <path class="conn" d="M 240 215 L 445 110" />
             <path class="conn" d="M 240 215 L 445 320" />
             <path class="conn" d="M 705 110 L 905 215" />
@@ -107,7 +107,7 @@
             <g class="dnode"><rect class="node" x="445" y="255" width="260" height="130" rx="18"/><text x="575" y="311" text-anchor="middle" fill="#6e9bb5" font-size="24" font-weight="800">HYPERFRAMES</text><text x="575" y="347" text-anchor="middle" fill="#b8c4d1" font-size="20">SVG + GSAP Engine</text></g>
             <g class="dnode"><rect class="node-gold" x="905" y="150" width="250" height="130" rx="18"/><text x="1030" y="206" text-anchor="middle" fill="#d4a23c" font-size="24" font-weight="800">1080p MP4</text><text x="1030" y="242" text-anchor="middle" fill="#b8c4d1" font-size="20">FFmpeg + Auto QA</text></g>
           </svg>
-          <div class="v-flow">
+          <div class="v-flow" data-layer="subject">
             <div class="v-node dnode"><strong style="color:var(--cyan);">1 · SCRIPT + VO</strong><div>Bangla or English audio</div></div>
             <div class="v-node gold dnode"><strong style="color:var(--gold);">2 · COLAB GPU</strong><div>Whisper word timestamps</div></div>
             <div class="v-node dnode"><strong style="color:var(--cyan);">3 · HYPERFRAMES</strong><div>16:9 &amp; 9:16 GSAP motion</div></div>
@@ -121,9 +121,10 @@
     <div class="clip" id="dt-c3" data-start="7.2" data-duration="4.0" data-transition="wipe">
       <div class="cam" id="dt-cam3">
         <div class="safe" style="align-items:center;text-align:center;justify-content:center;">
-          <div class="tag dt3" style="align-self:center;">ZERO LOCAL AI BLOAT · GPU SMART</div>
+          <div class="tag dt3" data-layer="detail" style="align-self:center;">ZERO LOCAL AI BLOAT · GPU SMART</div>
           <h2 class="title dt3-words" style="margin-top:24px;max-width:980px;">Precision <span class="c">Explainers</span><br />Built for <span class="g">Real Velocity</span></h2>
-          <div class="metric-big dt3" id="dt-badge">AR-ISP v2.2</div>
+          <svg class="result-mark" data-layer="subject" aria-hidden="true" viewBox="0 0 200 80" style="width:210px;max-width:80%;flex:none;display:block;margin:12px auto" fill="none" stroke="#d4a23c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M32 40H73M127 40H168M100 10V2M100 70V78"/><rect x="73" y="12" width="54" height="56" rx="9"/><circle cx="20" cy="40" r="12"/><circle cx="180" cy="40" r="12"/><path d="M86 40l10 10 19-21"/></svg>
+          <div class="metric-big dt3" id="dt-badge">AR-ISO v3.0.1</div>
         </div>
       </div>
     </div>
@@ -131,43 +132,50 @@
     <div class="vignette"></div>
   </div>
 
-  <script src="../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../assets/vendor/ariso_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const [sc0, sc1, sc2] = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const [sc0, sc1, sc2] = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
 
-    tl.to("#dt-grid", { x: -60, y: -40, duration: ARISP.duration, ease: "none" }, 0)
-      .to("#dt-o1", { x: 80, y: 60, scale: 1.2, duration: ARISP.duration, ease: "sine.inOut" }, 0)
-      .to("#dt-o2", { x: -70, y: -50, scale: 1.25, duration: ARISP.duration, ease: "sine.inOut" }, 0)
-      .to("#dt-hex", { rotation: 240, y: 40, duration: ARISP.duration, ease: "none" }, 0);
+    tl.to("#dt-grid", { x: -60, y: -40, duration: ARISO.duration, ease: "none" }, 0)
+      .to("#dt-o1", { x: 80, y: 60, scale: 1.2, duration: ARISO.duration, ease: "sine.inOut" }, 0)
+      .to("#dt-o2", { x: -70, y: -50, scale: 1.25, duration: ARISO.duration, ease: "sine.inOut" }, 0)
+      .to("#dt-hex", { rotation: 240, y: 40, duration: ARISO.duration, ease: "none" }, 0);
 
-    const w1 = ARISP.splitWordsInNode(document.querySelector(".dt1-words"));
-    ARISP.sceneIn(tl, "#dt-c1", sc0.start, "none");
-    ARISP.cameraPush(tl, "#dt-cam1", sc0.start, sc0.end + 0.4, { z0: 1.0, z1: 1.08, x0: 0, x1: -8, y0: 0, y1: -6 });
+    const w1 = ARISO.splitWordsInNode(document.querySelector(".dt1-words"));
+    ARISO.sceneIn(tl, "#dt-c1", sc0.start, "none");
+    ARISO.cameraPush(tl, "#dt-cam1", sc0.start, sc0.end + 0.4, { z0: 1.0, z1: 1.08, x0: 0, x1: -8, y0: 0, y1: -6 });
     tl.from(".dt1", { opacity: 0, y: 24, duration: 0.48, stagger: 0.12, ease: "power3.out" }, sc0.start + 0.08)
       .from(w1, { opacity: 0, y: 26, scale: 0.9, duration: 0.42, stagger: 0.11, ease: "back.out(1.4)" }, sc0.start + 0.14)
       .from(".dt1-ring", { opacity: 0, scale: 0.88, y: 22, duration: 0.58, ease: "back.out(1.4)" }, sc0.start + 0.35)
       .to("#ring-prog", { strokeDashoffset: 32, duration: 1.5, ease: "power3.out" }, sc0.start + 0.55)
       .to(".dt1-ring", { y: -10, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, sc0.start + 1.0);
-    ARISP.sceneOut(tl, "#dt-c1", sc1.start + 0.28, sc1.transition);
+    ARISO.sceneOut(tl, "#dt-c1", sc1.start + 0.28, sc1.transition);
 
-    ARISP.sceneIn(tl, "#dt-c2", sc1.start, sc1.transition, 0.50);
-    ARISP.cameraPush(tl, "#dt-cam2", sc1.start, sc1.end + 0.4, { z0: 1.0, z1: 1.08, x0: -6, x1: 6, y0: 0, y1: -5 });
+    ARISO.sceneIn(tl, "#dt-c2", sc1.start, sc1.transition, 0.50);
+    ARISO.cameraPush(tl, "#dt-cam2", sc1.start, sc1.end + 0.4, { z0: 1.0, z1: 1.08, x0: -6, x1: 6, y0: 0, y1: -5 });
     tl.from(".dt2", { opacity: 0, x: -20, duration: 0.45, ease: "power3.out" }, sc1.start + 0.2)
       .from(".dnode", { opacity: 0, scale: 0.86, y: 18, duration: 0.48, stagger: 0.14, ease: "back.out(1.5)" }, sc1.start + 0.3)
       .to(".conn", { strokeDashoffset: 0, duration: 0.72, stagger: 0.18, ease: "power2.out" }, sc1.start + 0.65)
       .to(".dnode", { y: -6, duration: 0.75, yoyo: true, repeat: 3, ease: "sine.inOut" }, sc1.start + 1.15);
-    ARISP.sceneOut(tl, "#dt-c2", sc2.start + 0.28, sc2.transition);
+    ARISO.sceneOut(tl, "#dt-c2", sc2.start + 0.28, sc2.transition);
 
-    const w3 = ARISP.splitWordsInNode(document.querySelector(".dt3-words"));
-    ARISP.sceneIn(tl, "#dt-c3", sc2.start, sc2.transition, 0.50);
-    ARISP.cameraPush(tl, "#dt-cam3", sc2.start, ARISP.duration, { z0: 1.0, z1: 1.08, x0: 0, x1: 0, y0: 4, y1: -6 });
+    const w3 = ARISO.splitWordsInNode(document.querySelector(".dt3-words"));
+    ARISO.sceneIn(tl, "#dt-c3", sc2.start, sc2.transition, 0.50);
+    ARISO.cameraPush(tl, "#dt-cam3", sc2.start, ARISO.duration, { z0: 1.0, z1: 1.08, x0: 0, x1: 0, y0: 4, y1: -6 });
     tl.from(".dt3", { opacity: 0, y: 24, scale: 0.92, duration: 0.52, stagger: 0.14, ease: "back.out(1.4)" }, sc2.start + 0.22)
       .from(w3, { opacity: 0, y: 22, scale: 0.88, duration: 0.42, stagger: 0.1, ease: "back.out(1.5)" }, sc2.start + 0.32)
       .to("#dt-badge", { scale: 1.07, duration: 0.65, yoyo: true, repeat: 3, ease: "sine.inOut" }, sc2.start + 0.9);
 
+    const marks = document.querySelectorAll(".process-mark");
+    if (marks.length) tl.from(marks, {scale:0.65, opacity:0, transformOrigin:"center", stagger:0.12, duration:0.42, ease:"back.out(1.4)"}, sc1.start+0.46);
+    tl.from(".result-mark", {opacity:0, y:16, duration:0.4, ease:"power2.out"}, sc2.start+0.32);
+    document.querySelectorAll(".result-mark path").forEach(path => {
+      const len = path.getTotalLength();
+      tl.fromTo(path, {strokeDasharray:len, strokeDashoffset:len}, {strokeDashoffset:0, duration:Math.min(1.2, sc2.duration*0.5), ease:"power2.inOut"}, sc2.start+0.44);
+    });
     window.__timelines["dark-tech-demo"] = tl;
   </script>
 </body>

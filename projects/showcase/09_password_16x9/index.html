@@ -58,16 +58,16 @@
       <h1>Stay <span style="color:#10b981;">Safe Online</span><br/>Today</h1>
     </div></div></div>
   </div>
-  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../../assets/vendor/ariso_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const sc = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const sc = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
     sc.forEach((s, i) => {
-      ARISP.sceneIn(tl, `#p${i}`, s.start, s.transition, 0.48);
-      ARISP.cameraPush(tl, `#pc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
-      if (i < sc.length - 1) ARISP.sceneOut(tl, `#p${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
+      ARISO.sceneIn(tl, `#p${i}`, s.start, s.transition, 0.48);
+      ARISO.cameraPush(tl, `#pc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISO.sceneOut(tl, `#p${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
     });
     tl.from(".c1", { x: -30, opacity: 0, duration: 0.45, stagger: 0.25, ease: "back.out(1.4)" }, sc[1].start + 0.25)
       .from("#pw-weak", { scaleX: 0, duration: 0.8, ease: "power3.out" }, sc[1].start + 0.5)

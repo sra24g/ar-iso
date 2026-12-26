@@ -1,4 +1,4 @@
-/* AR-ISP v3.0.1 Shared Deterministic Runtime
+/* AR-ISO v3.0.1 Shared Deterministic Runtime
  * - Canonical scaling: 16:9 (1280x720 -> 1920x1080 @ 1.5x), 9:16 (720x1280 -> 1080x1920 @ 1.5x)
  * - Visible camera push-in (100% -> 108%) on every scene
  * - Transitions: slide / wipe / zoom / blur_fade / focus_pop (0.4-0.6s, default 0.50s)
@@ -12,7 +12,7 @@
  */
 (function () {
   const qs = new URLSearchParams(window.location.search);
-  const cfg = window.__AR_ISP_CONFIG__ || {};
+  const cfg = window.__AR_ISO_CONFIG__ || {};
   const targetW = Number(cfg.width || qs.get("w") || 1920);
   const targetH = Number(cfg.height || qs.get("h") || 1080);
   const isVertical = (cfg.aspect || qs.get("aspect")) === "9:16" || targetH > targetW;
@@ -53,7 +53,7 @@
 
   // Safe Unicode word-by-word splitter (never breaks Bengali conjuncts!)
   function splitWordsInNode(el) {
-    if (!el || el.dataset.arispSplit === "1") return [];
+    if (!el || el.dataset.arisoSplit === "1") return [];
     const created = [];
     function walk(node) {
       if (node.nodeType === Node.TEXT_NODE) {
@@ -79,7 +79,7 @@
       }
     }
     walk(el);
-    el.dataset.arispSplit = "1";
+    el.dataset.arisoSplit = "1";
     return created;
   }
 
@@ -139,12 +139,12 @@
     const bottomBg = opts.bottomBg ?? "#232528";
     const dividerPct = opts.dividerPct ?? 49;
     const top = document.createElement("div");
-    top.className = "arisp-split-top";
+    top.className = "ariso-split-top";
     top.dataset.layer = "subject";
     top.style.cssText = `position:absolute;left:0;right:0;top:0;height:${dividerPct}%;background:${topBg};overflow:hidden;`;
 
     const bottom = document.createElement("div");
-    bottom.className = "arisp-split-bottom";
+    bottom.className = "ariso-split-bottom";
     bottom.dataset.layer = "detail";
     bottom.style.cssText = `position:absolute;left:20px;right:20px;top:${dividerPct + 3}%;bottom:24px;border-radius:28px;border:2px solid rgba(245,239,226,0.22);background:${bottomBg};overflow:hidden;`;
 
@@ -153,56 +153,61 @@
   }
 
   function injectCaptionModeCSS() {
-    if (document.getElementById("arisp-cap-modes")) return;
+    if (document.getElementById("ariso-cap-modes")) return;
     const st = document.createElement("style");
-    st.id = "arisp-cap-modes";
+    st.id = "ariso-cap-modes";
     st.textContent = `
-      .arisp-sub-dock_pill {
+      .ariso-sub-dock_pill {
         position:absolute; left:50%; bottom:110px; transform:translateX(-50%);
         max-width:86%; padding:10px 20px; border-radius:18px;
         background:rgba(31,26,22,0.96); border:2.5px solid #c95d32;
         color:#fdf6e7; font-weight:800; text-align:center; z-index:50;
       }
-      .arisp-sub-dock_pill .sub-w.active {
+      .ariso-sub-dock_pill .sub-w.active {
         background:#d8a33a; color:#1f1a16; border-radius:8px; padding:1px 7px;
       }
-      .arisp-sub-seam_pill {
+      .ariso-sub-seam_pill {
         position:absolute; left:50%; top:49%; transform:translate(-50%, -50%);
         max-width:90%; padding:8px 18px; border-radius:16px;
         background:rgba(20,22,25,0.95); border:1.5px solid rgba(245,239,226,0.25);
         color:#f5efe2; font-weight:800; text-align:center; z-index:55; white-space:nowrap;
       }
-      .arisp-sub-seam_pill .sub-w.active {
+      .ariso-sub-seam_pill .sub-w.active {
         background:#6e9bb5; color:#111210; border-radius:6px; padding:1px 6px;
       }
-      .arisp-sub-clean_inline {
+      .ariso-sub-clean_inline {
         position:absolute; left:8%; right:8%; bottom:128px;
         color:#f3f5f8; font-weight:800; text-align:center; z-index:50;
         background:transparent; border:none;
       }
-      .arisp-sub-clean_inline .sub-w.active { color:#6e9bb5; }
+      .ariso-sub-clean_inline .sub-w.active { color:#6e9bb5; }
+    `;
+    st.textContent += `
+      #ariso-live-sub { line-height:1.4; text-wrap:balance; box-sizing:border-box; overflow-wrap:anywhere; }
+      #ariso-live-sub.ariso-sub-dock_pill, #ariso-live-sub.ariso-sub-seam_pill {
+        left:50%; right:auto; width:max-content; max-width:86%; white-space:normal;
+      }
+      #ariso-live-sub.ariso-sub-seam_pill { bottom:auto; top:49%; }
+      #ariso-live-sub.ariso-sub-dock_pill .sub-w { padding:1px 7px; }
+      #ariso-live-sub.ariso-sub-clean_inline { background:#1b2029; color:white; }
     `;
     document.head.appendChild(st);
   }
 
   let subBar = null;
   function setupAutoSubtitles() {
-    if (captionStyle === "kinetic_replace") {
-      document.querySelectorAll(".subtitle-strip[data-static='1']").forEach((el) => { el.style.display = "none"; });
-      return;
-    }
     if (!cfg.captions || !cfg.captions.length) return;
     injectCaptionModeCSS();
     document.querySelectorAll(".subtitle-strip[data-static='1']").forEach((el) => { el.style.display = "none"; });
     subBar = document.createElement("div");
-    subBar.id = "arisp-live-sub";
-    const modeCls = ["dock_pill", "seam_pill", "clean_inline"].includes(captionStyle) ? `arisp-sub-${captionStyle}` : "";
-    subBar.className = `subtitle-strip arisp-auto-sub ${modeCls}`.trim();
+    subBar.id = "ariso-live-sub";
+    const modeCls = ["dock_pill", "seam_pill", "clean_inline"].includes(captionStyle) ? `ariso-sub-${captionStyle}` : "";
+    subBar.className = `subtitle-strip ariso-auto-sub ${modeCls}`.trim();
     subBar.style.opacity = "0";
     document.getElementById("stage").appendChild(subBar);
   }
 
-  window.__arispRenderCaption = function (t) {
+  window.__arisoRenderCaption = function (t) {
     let speaking = false;
     let wordPhase = 0;
     if (cfg.words && cfg.words.length) {
@@ -215,16 +220,22 @@
       }
     }
     if (subBar && cfg.captions && cfg.captions.length) {
-      const active = cfg.captions.find((g) => t >= g.start - 0.06 && t <= g.end + 0.16);
+      const active = cfg.captions.find((g) => t >= g.start && t < g.end) || cfg.captions.find((g) => t >= g.start - 0.06 && t <= g.end + 0.12);
       if (!active) {
         subBar.style.opacity = "0";
       } else {
         subBar.style.opacity = "1";
-        subBar.innerHTML = active.words.map((w) => {
-          const isActive = t >= w.start - 0.01 && t < w.end + 0.02;
-          const cls = isActive ? "sub-w active" : (t > w.end ? "sub-w past" : "sub-w");
-          return `<span class="${cls}">${w.word}</span>`;
-        }).join(" ");
+        const words = captionStyle === "kinetic_replace"
+          ? [active.words.find(w => t >= w.start && t < w.end) || active.words.filter(w => w.start <= t).pop() || active.words[0]]
+          : active.words;
+        subBar.replaceChildren();
+        words.forEach((w, i) => {
+          const span = document.createElement("span");
+          span.textContent = w.word;
+          span.className = "sub-w" + (t >= w.start && t < w.end ? " active" : t >= w.end ? " past" : "");
+          if (i) subBar.append(" ");
+          subBar.append(span);
+        });
       }
     }
 
@@ -244,7 +255,7 @@
     }
   };
 
-  window.ARISP = {
+  window.ARISO = {
     version: "3.0.1",
     isVertical,
     baseW,

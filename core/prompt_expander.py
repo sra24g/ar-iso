@@ -1,4 +1,4 @@
-"""AR-ISP v3.0.1 Mandatory Prompt Expansion Engine.
+"""AR-ISO v3.0.1 Mandatory Prompt Expansion Engine.
 
 Turns a short or vague prompt (e.g., "rain video", "টাকা জমানো নিয়ে reel", "app er ad")
 into a structured visual-first production brief:
@@ -19,38 +19,50 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _detect_language(prompt: str) -> str:
-    if re.search(r"[\u0980-\u09FF]", prompt):
-        return "bn"
-    banglish_hints = ("taka", "jomano", "kivabe", "bhasha", "brishti", "bangla", "shuru", "korbo", "niye", "er ")
-    low = prompt.lower()
-    if any(h in low for h in banglish_hints):
-        # Keep English VO for pure Banglish unless Bangla script is used — document default clearly
+    if re.search(r"\b(?:english|ingreji|inglish)\b|ইংরেজি|ইংরেজী|ইংলিশ", prompt, re.I):
         return "en"
-    return "en"
+    return "bn"
+
+
+def _script_brief(prompt: str, lang: str) -> dict[str, Any]:
+    numbers = prompt.translate(str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789"))
+    length = re.search(r"(?<![\d.])(\d+)\s*[- ]?(?:seconds?\b|secs?\b|s\b|সেকেন্ড|minutes?\b|mins?\b|মিনিট)", numbers, re.I)
+    seconds = 30
+    if length:
+        seconds = int(length[1]) * (60 if re.search("min|মিনিট", length[0], re.I) else 1)
+    targets = {"bn": {15:[28,32],30:[55,65],45:[85,95],60:[115,130]},
+               "en": {15:[35,40],30:[65,75],45:[100,110],60:[135,150]}}
+    return {"guide":"script_writing_pro.md", "language":lang, "duration_seconds":seconds,
+            "target_words":targets[lang].get(seconds), "review_before_tts":True,
+            "beats":["hook", "stakes", "turn", "action", "question"]}
 
 
 def _detect_format(prompt: str) -> str:
     low = prompt.lower()
-    if any(k in low for k in ("reel", "short", "shorts", "vertical", "tiktok", "9:16", "story")):
+    if "16:9" in low or "landscape" in low or "horizontal" in low:
+        return "16:9"
+    if re.search(r"\b(script|hooks?|voice[- ]?over)\b|স্ক্রিপ্ট|হুক|ভয়েসওভার", low):
+        return "9:16"
+    if re.search(r"\b(reels?|shorts?|vertical|tiktok|9:16|story)\b|রিল|শর্টস", low):
         return "9:16"
     return "16:9"
 
 
 def _detect_topic(prompt: str) -> str:
     low = prompt.lower()
-    if any(k in low for k in ("rain", "water", "cloud", "বৃষ্টি", "জলচক্র", "brishti")):
+    if re.search(r"\b(rain|water cycle|rainfall|brishti)\b|বৃষ্টি|জলচক্র", low):
         return "rain_water_cycle"
     if any(k in low for k in ("টাকা", "জমানো", "সঞ্চয়", "money", "save", "saving", "budget", "taka")):
         return "money_saving_habits"
-    if any(k in low for k in ("app", "saas", "software", "launch", "workspace", "product")):
+    if re.search(r"\b(apps?|saas|software|launch|workspace|product)\b|অ্যাপ", low):
         return "saas_app_promo"
-    if any(k in low for k in ("ai", "tech", "neural", "data", "code")):
+    if re.search(r"\b(ai|tech|neural|data|code)\b|এআই", low):
         return "tech_explainer"
     return "general_explainer"
 
 
 def expand_prompt(prompt: str, out_json: Path | None = None) -> dict[str, Any]:
-    """Expand a vague user request into a visual-first AR-ISP v3.0 production plan."""
+    """Expand a vague user request into a visual-first AR-ISO v3.0 production plan."""
     lang = _detect_language(prompt)
     fmt = _detect_format(prompt)
     topic = _detect_topic(prompt)
@@ -63,7 +75,7 @@ def expand_prompt(prompt: str, out_json: Path | None = None) -> dict[str, Any]:
             "palette": "soft_glass_explainer" if fmt == "9:16" else "editorial_rain",
             "caption_style": "kinetic_replace" if fmt == "9:16" else "clean_inline",
             "fps": 30,
-            "voice": "bn-IN-TanishaaNeural" if lang == "bn" else "en-US-AriaNeural",
+            "voice": "auto",
             "cta_pattern": "recap_loop_card",
             "sfx_plan": ["blur_fade", "pop", "chime"],
             "script": (
@@ -84,11 +96,11 @@ def expand_prompt(prompt: str, out_json: Path | None = None) -> dict[str, Any]:
             "palette": "cream_neobrutalist",
             "caption_style": "dock_pill",
             "fps": 30,
-            "voice": "bn-BD-PradeepNeural" if lang == "bn" else "en-US-AndrewNeural",
+            "voice": "auto",
             "cta_pattern": "recap_thumbnail_frame",
             "sfx_plan": ["pop", "tick", "chime", "whoosh_soft"],
             "script": (
-                "প্রতি মাসে টাকা জমানোর ৩টি সহজ নিয়ম। ১, আয়ের আগেই ২০% আলাদা রাখুন। ২, প্রতিদিনের ছোট খরচ লিখে রাখুন। ৩, অপ্রয়োজনীয় কেনার আগে ১ দিন ভাবুন। আজই শুরু করুন সঞ্চয়।"
+                "প্রতি মাসে টাকা জমানোর ৩টি সহজ নিয়ম। ১, আয় থেকে কিছু টাকা আলাদা রাখুন। ২, প্রতিদিনের ছোট খরচ লিখে রাখুন। ৩, অপ্রয়োজনীয় কেনার আগে ১ দিন ভাবুন। আজই শুরু করুন সঞ্চয়।"
                 if lang == "bn"
                 else "3 simple rules to save money every month. 1, pay yourself first and set aside 20%. 2, track small daily expenses. 3, wait 24 hours before impulse buys. Start saving today."
             ),
@@ -105,7 +117,7 @@ def expand_prompt(prompt: str, out_json: Path | None = None) -> dict[str, Any]:
             "palette": "dark_editorial_listicle" if fmt == "9:16" else "slate_app",
             "caption_style": "clean_inline",
             "fps": 60 if fmt == "9:16" else 30,
-            "voice": "en-US-AndrewNeural",
+            "voice": "auto",
             "cta_pattern": "comment_keyword_post",
             "sfx_plan": ["tick", "pop", "slash", "chime", "whoosh_soft"],
             "script": "Too many apps slow your team down. Meet TaskFlow, a sample workspace app. Click once to sort every project card. Watch progress bars jump with live sample stats. Try the sample demo today.",
@@ -122,7 +134,7 @@ def expand_prompt(prompt: str, out_json: Path | None = None) -> dict[str, Any]:
             "palette": "muted_tech",
             "caption_style": "clean_inline" if fmt == "9:16" else "seam_pill",
             "fps": 30,
-            "voice": "bn-BD-PradeepNeural" if lang == "bn" else "en-US-AndrewNeural",
+            "voice": "auto",
             "cta_pattern": "comment_keyword_post",
             "sfx_plan": ["tick", "pop", "focus_pop", "chime"],
             "script": (
@@ -139,7 +151,26 @@ def expand_prompt(prompt: str, out_json: Path | None = None) -> dict[str, Any]:
     }
 
     chosen = presets.get(topic, presets["saas_app_promo"])
+    if topic == "general_explainer":
+        chosen = dict(chosen, audience="General viewers", script="", scenes=[],
+                      archetype="soft_glass_explainer", palette="soft_glass_explainer",
+                      cta_pattern="show_result", caption_style="dock_pill")
+    elif lang == "bn":
+        labels = {
+            "rain_water_cycle": ["সূর্যের তাপে জল গরম হয়","জলীয় বাষ্প ওপরে ওঠে","ঠান্ডা হয়ে মেঘ জমে","বৃষ্টি নামে"],
+            "money_saving_habits": ["সঞ্চয়ের ৩টি অভ্যাস","১. কিছু টাকা আলাদা রাখুন","২. খরচ লিখে রাখুন","৩. কেনার আগে ১ দিন ভাবুন"],
+            "saas_app_promo": ["অনেক অ্যাপে কাজ ছড়িয়ে আছে","এক জায়গায় সব কাজ","উদাহরণ • ৩৮% দ্রুত","ডেমো দেখুন"],
+            "tech_explainer": ["AI ব্যবহারের ৩টি ধাপ","অস্পষ্ট ও স্পষ্ট নির্দেশনা","ফলাফল যাচাই করুন"],
+        }
+        for shot, label in zip(chosen["scenes"], labels[topic], strict=True):
+            shot["on_screen_words"] = label
+        if topic == "saas_app_promo":
+            chosen["script"] = "কাজ কি অনেক অ্যাপে ছড়িয়ে আছে? এই ডেমোতে দেখুন কীভাবে এক ক্লিকে সব কাজ সাজানো যায়। চার্টের সংখ্যাগুলো উদাহরণ।"
     plan = {
+        "script_brief": _script_brief(prompt, lang),
+        "requires_custom_script": topic == "general_explainer",
+        "editing_guide": ".agents/skills/ar-iso/references/editing_review.md",
+        "review_steps": ["Check opening and payoff", "Inspect cuts and caption timing", "Review phone-size frames", "Pass full quality gate"],
         "version": "3.0.1",
         "prompt": prompt,
         "detected": {
@@ -155,6 +186,7 @@ def expand_prompt(prompt: str, out_json: Path | None = None) -> dict[str, Any]:
             "cta_pattern": chosen["cta_pattern"],
             "sfx_plan": chosen["sfx_plan"],
             "voice": chosen["voice"],
+            "voice_priority": ["ElevenLabs", "Gemini", "Local"],
             "sample_data_labeled": True,
             "neon_colors_allowed": False,
         },
@@ -184,7 +216,7 @@ def expand_prompt(prompt: str, out_json: Path | None = None) -> dict[str, Any]:
 
 if __name__ == "__main__":
     import argparse
-    p = argparse.ArgumentParser(description="AR-ISP v3.0 Prompt Expander")
+    p = argparse.ArgumentParser(description="AR-ISO v3.0 Prompt Expander")
     p.add_argument("prompt")
     p.add_argument("--out", default=None)
     args = p.parse_args()

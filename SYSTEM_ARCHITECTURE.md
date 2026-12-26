@@ -1,4 +1,4 @@
-# AR-ISP System Architecture
+# AR-ISO System Architecture
 
 ```text
 PRODUCT INPUT (Image + Brand + Product + Style + Duration + Aspect Ratio)
@@ -14,11 +14,11 @@ PRODUCT INPUT (Image + Brand + Product + Style + Duration + Aspect Ratio)
            ▼
 ┌────────────────────────────────────┬─────────────────────────────────────┐
 │   LOCAL LIGHTWEIGHT TIER           │    CLOUD TIER (Google Colab GPU)    │
-│ • frontend/ (Three.js + GSAP)      │ • colab/ar_isp_free_gpu.ipynb       │
+│ • frontend/ (Three.js + GSAP)      │ • colab/ar_iso_free_gpu.ipynb       │
 │ • Eco WebGL preview (HD 5500 safe) │ • Dynamic GPU/VRAM/CUDA probe       │
 │ • core/perfume_ad_renderer.py      │ • Real-ESRGAN / SDXL / TripoSR GLB  │
 │ • FFmpeg 9.0.2 assembly + audio    │ • Chunked jobs + checkpoints        │
-│ • Optional Remotion (<=3 team)     │ • Manual Drive auth (MyDrive/ar-isp)│
+│ • Optional Remotion (<=3 team)     │ • Manual Drive auth (MyDrive/ar-iso)│
 └──────────┬─────────────────────────┴─────────────────────────────────────┘
            ▼
 ┌──────────────────────┐

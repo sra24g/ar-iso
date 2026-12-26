@@ -60,19 +60,19 @@
       <div style="margin-top:34px;background:#f4c430;color:#09261d;font-size:34px;font-weight:700;padding:18px 42px;border-radius:999px;">ভিডিওটি সেভ করে রাখুন</div>
     </div></div></div>
   </div>
-  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../../assets/vendor/ariso_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const sc = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const sc = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
-    tl.to("#cn1", { y: 120, rotation: 360, duration: ARISP.duration, ease: "none" }, 0)
-      .to("#cn2", { y: 180, rotation: -360, duration: ARISP.duration, ease: "none" }, 0)
-      .to("#cn3", { y: -140, rotation: 280, duration: ARISP.duration, ease: "none" }, 0);
+    tl.to("#cn1", { y: 120, rotation: 360, duration: ARISO.duration, ease: "none" }, 0)
+      .to("#cn2", { y: 180, rotation: -360, duration: ARISO.duration, ease: "none" }, 0)
+      .to("#cn3", { y: -140, rotation: 280, duration: ARISO.duration, ease: "none" }, 0);
     sc.forEach((s, i) => {
-      ARISP.sceneIn(tl, `#m${i}`, s.start, s.transition, 0.48);
-      ARISP.cameraPush(tl, `#mc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
-      if (i < sc.length - 1) ARISP.sceneOut(tl, `#m${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
+      ARISO.sceneIn(tl, `#m${i}`, s.start, s.transition, 0.48);
+      ARISO.cameraPush(tl, `#mc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISO.sceneOut(tl, `#m${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
     });
     tl.from(".big-num", { scale: 0.5, opacity: 0, duration: 0.5, stagger: 0.1, ease: "back.out(1.6)" }, 0.1);
     window.__timelines["sc02-money"] = tl;

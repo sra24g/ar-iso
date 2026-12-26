@@ -1,6 +1,6 @@
-# AR-ISP Automated Quality Assurance Report
+# AR-ISO Automated Quality Assurance Report
 
-- **File:** `C:\ar-isp\exports\demo_bangla_explainer.mp4`
+- **File:** `C:\ar-iso\exports\demo_bangla_explainer.mp4`
 - **Overall Result:** **PASS**
 - **Size:** 0.853 MB
 - **Resolution:** 1280x720 @ 20.0 FPS

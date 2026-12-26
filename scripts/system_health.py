@@ -1,4 +1,4 @@
-"""AR-ISP v2.0 2D Motion Graphics System Health Check."""
+"""AR-ISO v3.0.1 2D Motion Graphics System Health Check."""
 from __future__ import annotations
 
 import json
@@ -57,7 +57,14 @@ def check_health() -> dict:
         "ffmpeg_ok": shutil.which("ffmpeg") is not None,
         "ffprobe_ok": shutil.which("ffprobe") is not None,
         "chrome_ok": _chrome_exists(),
-        "master_skill_ok": (ROOT / ".agents" / "skills" / "ar-isp" / "SKILL.md").exists(),
+        "youtube_seo_writer_ok": all(
+            (ROOT / ".agents/skills/youtube-seo-writer" / f).is_file()
+            for f in ("SKILL.md", "references/human-voice.md", "references/hooks-and-script.md",
+                      "references/algorithm.md", "references/diagnose.md",
+                      "references/title-and-metadata.md", "scripts/validate.py")
+        ),
+        "script_writing_pro_ok": (ROOT / ".agents" / "skills" / "ar-iso" / "script_writing_pro.md").is_file(),
+        "master_skill_ok": (ROOT / ".agents" / "skills" / "ar-iso" / "SKILL.md").exists(),
         "cs_skill_ok": _cs_skill_exists(),
         "hyperframes_runner_ok": (ROOT / "engines" / "hyperframes" / "render_html_video.py").exists(),
         "remotion_refs_ok": _remotion_refs_exist(),
@@ -68,8 +75,8 @@ def check_health() -> dict:
             and (ROOT / "assets" / "fonts" / "NotoSansBengali.ttf").exists()
         ),
         "gsap_local_ok": (ROOT / "assets" / "vendor" / "gsap.min.js").exists(),
-        "colab_notebook_ok": (ROOT / "colab" / "ar_isp_motion_graphics.ipynb").exists(),
-        "reference_workflow_ok": (ROOT / ".agents" / "skills" / "ar-isp" / "workflows" / "reference_analysis.md").exists(),
+        "colab_notebook_ok": (ROOT / "colab" / "ar_iso_motion_graphics.ipynb").exists(),
+        "reference_workflow_ok": (ROOT / ".agents" / "skills" / "ar-iso" / "workflows" / "reference_analysis.md").exists(),
         "all_4_templates_ok": all(
             (ROOT / "templates" / m / "index.html").exists()
             for m in ("saas-ui", "dark-tech", "vector-documentary", "bangla-explainer")
@@ -78,7 +85,7 @@ def check_health() -> dict:
     }
 
     return {
-        "architecture": "AR-ISP v2.0 (2D Motion Graphics)",
+        "architecture": "AR-ISO v3.0.1 (2D Motion Graphics)",
         "status": "HEALTHY" if all(checks.values()) and not warnings else "WARNING",
         "platform": platform.platform(),
         "cpu_percent": cpu_pct,

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AR-ISP v2.2 Mode A — SaaS UI-Card Motion Graphics</title>
+  <title>AR-ISO v3.0.1 Mode A — SaaS UI-Card Motion Graphics</title>
   <script src="../../assets/vendor/gsap.min.js"></script>
   <style>
     :root { --terracotta: #c95c3f; --cream: #f6f0e6; --charcoal: #1e1c1f; --sand: #e7ddd0; --sage: #3c6e63; --yellow: #f6c945; }
@@ -85,7 +85,7 @@
 </head>
 <body>
   <div id="stage" data-composition-id="saas-ui-demo" data-duration="10.85">
-    <div class="bg-grid" id="bg-grid"></div>
+    <div class="bg-grid" data-layer="bg" id="bg-grid"></div>
     <div class="bg-blob b1" id="blob1"></div>
     <div class="bg-blob b2" id="blob2"></div>
     <svg class="float-icon" id="fi1" width="64" height="64" viewBox="0 0 64 64" style="top:90px;left:560px;"><rect x="10" y="10" width="44" height="44" rx="12" fill="none" stroke="#c95c3f" stroke-width="5"/></svg>
@@ -95,16 +95,16 @@
     <div class="clip" id="c1" data-start="0" data-duration="4.0" data-transition="none">
       <div class="cam" id="cam1">
         <div class="safe">
-          <div class="pill s1-item"><span class="dot" id="live-dot"></span>AR-ISP v2.2 · SAAS UI</div>
+          <div class="pill s1-item" data-layer="detail"><span class="dot" id="live-dot"></span>AR-ISO v3.0.1 · SAAS UI</div>
           <div class="hero-row">
             <div class="hero-left">
-              <h1 class="hero-title s1-words">Launch Smarter.<br />Ship <span class="ac">10× Faster.</span></h1>
+              <h1 class="hero-title s1-words">Launch Smarter.<br />Track <span class="ac">Every Step.</span></h1>
               <p class="hero-sub s1-item">Automated UI-card storytelling crafted for product launches and modern explainer videos.</p>
             </div>
-            <div class="card s1-card">
-              <div class="kpi-label">Active Workspaces</div>
+            <div class="card s1-card" data-layer="subject">
+              <div class="kpi-label">Active Workspaces · Demo</div>
               <div class="kpi-val" id="kpi-num">0</div>
-              <div class="kpi-delta">▲ +318% Quarter Growth</div>
+              <svg class="trend" aria-hidden="true" viewBox="0 0 200 80" style="width:134px;max-width:80%;flex:none;display:block;margin:12px auto" fill="none" stroke="#bc482a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 68L35 53 63 57 91 31 118 38 153 19 191 9"/></svg><div class="kpi-delta">▲ +318% Quarter Growth</div>
               <div style="margin-top:20px;height:14px;border-radius:999px;background:#ece4d8;overflow:hidden;">
                 <div id="kpi-bar" style="width:88%;height:100%;background:var(--terracotta);transform-origin:left;"></div>
               </div>
@@ -125,7 +125,7 @@
                 <div class="kpi-label">Pipeline Throughput</div>
                 <div class="card-h">Automated Render Growth</div>
               </div>
-              <div class="bar-wrap">
+              <svg class="process-mark" aria-hidden="true" viewBox="0 0 200 80" style="width:92px;max-width:80%;flex:none;display:block;margin:12px auto" fill="none" stroke="#bc482a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 68V48H29V68ZM47 68V29H70V68ZM88 68V38H111V68ZM129 68V16H152V68ZM170 68V6H193V68Z"/></svg><div class="bar-wrap" data-layer="subject">
                 <div class="bar" style="height:36%;"></div>
                 <div class="bar" style="height:54%;"></div>
                 <div class="bar" style="height:46%;"></div>
@@ -134,9 +134,9 @@
                 <div class="bar accent" style="height:100%;"></div>
               </div>
             </div>
-            <div class="terminal s2-term">
+            <div class="terminal s2-term" data-layer="detail">
               <div class="term-dots"><i style="background:#e06c5b"></i><i style="background:#e5b557"></i><i style="background:#65a87a"></i></div>
-              <div class="tline" style="color:#f6c945;">$ ar-isp render --mode saas-ui</div>
+              <div class="tline" style="color:#f6c945;">$ ar-iso render --mode saas-ui</div>
               <div class="tline" style="margin-top:12px;">✓ HyperFrames contract valid</div>
               <div class="tline" style="margin-top:12px;">✓ Transitions + SFX synced</div>
               <div class="tline" style="margin-top:12px;color:#7ed6a7;">✓ 30fps MP4 Exported · PASS</div>
@@ -150,9 +150,10 @@
     <div class="clip" id="c3" data-start="7.1" data-duration="4.0" data-transition="wipe">
       <div class="cam" id="cam3">
         <div class="safe" style="align-items:center;text-align:center;justify-content:center;">
-          <div class="pill s3-item" style="align-self:center;"><span class="dot"></span>HYPERFRAMES + FFMPEG</div>
+          <div class="pill s3-item" data-layer="detail" style="align-self:center;"><span class="dot"></span>HYPERFRAMES + FFMPEG</div>
           <h2 class="hero-title s3-words" style="margin-top:26px;max-width:980px;">Turn Any Idea Into<br /><span class="ac">Motion Graphics</span></h2>
-          <div class="end-badge s3-item">AR-ISP v2.2 · Ready</div>
+          <svg class="result-mark" data-layer="subject" aria-hidden="true" viewBox="0 0 200 80" style="width:210px;max-width:80%;flex:none;display:block;margin:12px auto" fill="none" stroke="#bc482a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="6" width="176" height="68" rx="10"/><path d="M12 23H188M32 59l28-20 32 13 29-19 24 10 24-12"/></svg>
+          <div class="end-badge s3-item">AR-ISO v3.0.1 · Ready</div>
         </div>
       </div>
     </div>
@@ -160,25 +161,25 @@
     <div class="vignette"></div>
   </div>
 
-  <script src="../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../assets/vendor/ariso_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const [sc0, sc1, sc2] = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const [sc0, sc1, sc2] = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
 
     // Background shapes, grid & floating icons always alive
-    tl.to("#bg-grid", { x: -48, y: -48, duration: ARISP.duration, ease: "none" }, 0)
-      .to("#blob1", { x: -55, y: 45, scale: 1.15, duration: ARISP.duration, ease: "sine.inOut" }, 0)
-      .to("#blob2", { x: 60, y: -40, scale: 1.2, duration: ARISP.duration, ease: "sine.inOut" }, 0)
-      .to("#fi1", { rotation: 180, y: 30, duration: ARISP.duration, ease: "none" }, 0)
-      .to("#fi2", { rotation: -140, y: -35, duration: ARISP.duration, ease: "none" }, 0)
-      .to("#live-dot", { scale: 1.5, duration: 0.5, yoyo: true, repeat: Math.ceil(ARISP.duration / 0.5), ease: "sine.inOut" }, 0);
+    tl.to("#bg-grid", { x: -48, y: -48, duration: ARISO.duration, ease: "none" }, 0)
+      .to("#blob1", { x: -55, y: 45, scale: 1.15, duration: ARISO.duration, ease: "sine.inOut" }, 0)
+      .to("#blob2", { x: 60, y: -40, scale: 1.2, duration: ARISO.duration, ease: "sine.inOut" }, 0)
+      .to("#fi1", { rotation: 180, y: 30, duration: ARISO.duration, ease: "none" }, 0)
+      .to("#fi2", { rotation: -140, y: -35, duration: ARISO.duration, ease: "none" }, 0)
+      .to("#live-dot", { scale: 1.5, duration: 0.5, yoyo: true, repeat: Math.ceil(ARISO.duration / 0.5), ease: "sine.inOut" }, 0);
 
     // Scene 1: visible 100% -> 108% camera push-in
-    const s1Words = ARISP.splitWordsInNode(document.querySelector(".s1-words"));
-    ARISP.sceneIn(tl, "#c1", sc0.start, "none");
-    ARISP.cameraPush(tl, "#cam1", sc0.start, sc0.end + 0.4, { z0: 1.0, z1: 1.08, x0: 0, x1: -8, y0: 0, y1: -6 });
+    const s1Words = ARISO.splitWordsInNode(document.querySelector(".s1-words"));
+    ARISO.sceneIn(tl, "#c1", sc0.start, "none");
+    ARISO.cameraPush(tl, "#cam1", sc0.start, sc0.end + 0.4, { z0: 1.0, z1: 1.08, x0: 0, x1: -8, y0: 0, y1: -6 });
     tl.from(".s1-item", { opacity: 0, y: 26, scale: 0.94, duration: 0.5, stagger: 0.12, ease: "back.out(1.4)" }, sc0.start + 0.08)
       .from(s1Words, { opacity: 0, y: 28, scale: 0.9, duration: 0.42, stagger: 0.1, ease: "back.out(1.5)" }, sc0.start + 0.14)
       .from(".s1-card", { opacity: 0, y: 36, scale: 0.92, duration: 0.6, ease: "power3.out" }, sc0.start + 0.35)
@@ -187,27 +188,34 @@
         document.getElementById("kpi-num").textContent = Math.round(this.targets()[0].v).toLocaleString();
       }}, sc0.start + 0.45)
       .to(".s1-card", { y: -10, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, sc0.start + 1.05);
-    ARISP.sceneOut(tl, "#c1", sc1.start + 0.28, sc1.transition);
+    ARISO.sceneOut(tl, "#c1", sc1.start + 0.28, sc1.transition);
 
     // Scene 2: slide (0.5s) + 100% -> 108% camera push + pulsing bars
-    ARISP.sceneIn(tl, "#c2", sc1.start, sc1.transition, 0.50);
-    ARISP.cameraPush(tl, "#cam2", sc1.start, sc1.end + 0.4, { z0: 1.0, z1: 1.08, x0: 6, x1: -6, y0: 0, y1: -5 });
+    ARISO.sceneIn(tl, "#c2", sc1.start, sc1.transition, 0.50);
+    ARISO.cameraPush(tl, "#cam2", sc1.start, sc1.end + 0.4, { z0: 1.0, z1: 1.08, x0: 6, x1: -6, y0: 0, y1: -5 });
     tl.from(".s2-item", { opacity: 0, y: 20, scale: 0.94, duration: 0.45, ease: "back.out(1.4)" }, sc1.start + 0.2)
       .from(".s2-card", { opacity: 0, y: 34, scale: 0.94, duration: 0.55, ease: "power3.out" }, sc1.start + 0.3)
       .from(".bar", { scaleY: 0, duration: 0.55, stagger: 0.08, ease: "back.out(1.3)" }, sc1.start + 0.55)
       .to(".bar", { scaleY: 0.90, duration: 0.55, stagger: { each: 0.09, yoyo: true, repeat: 3 }, ease: "sine.inOut" }, sc1.start + 1.15)
       .from(".s2-term", { opacity: 0, x: 34, scale: 0.94, duration: 0.55, ease: "power3.out" }, sc1.start + 0.42)
       .from(".tline", { opacity: 0, x: -14, duration: 0.38, stagger: 0.26, ease: "power2.out" }, sc1.start + 0.72);
-    ARISP.sceneOut(tl, "#c2", sc2.start + 0.28, sc2.transition);
+    ARISO.sceneOut(tl, "#c2", sc2.start + 0.28, sc2.transition);
 
     // Scene 3: wipe (0.5s) + 100% -> 108% camera push
-    const s3Words = ARISP.splitWordsInNode(document.querySelector(".s3-words"));
-    ARISP.sceneIn(tl, "#c3", sc2.start, sc2.transition, 0.50);
-    ARISP.cameraPush(tl, "#cam3", sc2.start, ARISP.duration, { z0: 1.0, z1: 1.08, x0: 0, x1: 0, y0: 4, y1: -6 });
+    const s3Words = ARISO.splitWordsInNode(document.querySelector(".s3-words"));
+    ARISO.sceneIn(tl, "#c3", sc2.start, sc2.transition, 0.50);
+    ARISO.cameraPush(tl, "#cam3", sc2.start, ARISO.duration, { z0: 1.0, z1: 1.08, x0: 0, x1: 0, y0: 4, y1: -6 });
     tl.from(".s3-item", { opacity: 0, y: 26, scale: 0.92, duration: 0.52, stagger: 0.14, ease: "back.out(1.4)" }, sc2.start + 0.25)
       .from(s3Words, { opacity: 0, y: 24, scale: 0.88, duration: 0.42, stagger: 0.1, ease: "back.out(1.5)" }, sc2.start + 0.36)
       .to(".end-badge", { scale: 1.07, duration: 0.65, yoyo: true, repeat: 3, ease: "sine.inOut" }, sc2.start + 1.0);
 
+    const marks = document.querySelectorAll(".process-mark");
+    if (marks.length) tl.from(marks, {scale:0.65, opacity:0, transformOrigin:"center", stagger:0.12, duration:0.42, ease:"back.out(1.4)"}, sc1.start+0.46);
+    tl.from(".result-mark", {opacity:0, y:16, duration:0.4, ease:"power2.out"}, sc2.start+0.32);
+    document.querySelectorAll(".result-mark path").forEach(path => {
+      const len = path.getTotalLength();
+      tl.fromTo(path, {strokeDasharray:len, strokeDashoffset:len}, {strokeDashoffset:0, duration:Math.min(1.2, sc2.duration*0.5), ease:"power2.inOut"}, sc2.start+0.44);
+    });
     window.__timelines["saas-ui-demo"] = tl;
   </script>
 </body>

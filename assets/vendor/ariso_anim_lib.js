@@ -1,4 +1,4 @@
-/* AR-ISP v3.0.1 Reusable GSAP + SVG + DOM Visual-First Animation Library
+/* AR-ISO v3.0.1 Reusable GSAP + SVG + DOM Visual-First Animation Library
  * Zero neon / zero glow. Soft muted editorial palettes only.
  * Provides v3.0 core + v3.0.1 reference-backed short-form primitives:
  *   v3.0:
@@ -216,7 +216,7 @@
   // Focus-blur kinetic typography word-by-word (safe for Bengali conjuncts!)
   function kineticBlurWords(tl, el, start, opts = {}) {
     if (!el) return [];
-    const spans = window.ARISP?.splitWordsInNode ? window.ARISP.splitWordsInNode(el) : [el];
+    const spans = window.ARISO?.splitWordsInNode ? window.ARISO.splitWordsInNode(el) : [el];
     const stagger = opts.stagger ?? 0.11;
     const dur = opts.dur ?? 0.42;
     const blurPx = opts.blurPx ?? 8;
@@ -466,7 +466,7 @@
     const padX = opts.padX ?? 34;
 
     const hud = document.createElement("div");
-    hud.className = "arisp-hud";
+    hud.className = "ariso-hud";
     hud.style.cssText = `position:absolute;left:0;right:0;top:${topY}px;padding:0 ${padX}px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:40;`;
 
     const left = document.createElement("div");
@@ -509,21 +509,21 @@
 
   // Inject crisp hard-shadow Neo-Brutalist CSS (ZERO neon, ZERO fuzzy glow!)
   function injectNeoBrutalistCSS() {
-    if (document.getElementById("arisp-nb-css")) return;
+    if (document.getElementById("ariso-nb-css")) return;
     const style = document.createElement("style");
-    style.id = "arisp-nb-css";
+    style.id = "ariso-nb-css";
     style.textContent = `
       .nb-card { background:#fffdf8; border:3px solid #1f1a16; border-radius:20px; box-shadow:6px 6px 0 #1f1a16; }
       .nb-pill { border:2.5px solid #1f1a16; border-radius:999px; box-shadow:4px 4px 0 #1f1a16; font-weight:800; }
       .nb-ticket { position:relative; background:#fffdf8; border:3px solid #1f1a16; border-radius:18px; box-shadow:6px 6px 0 #1f1a16; }
       .nb-ticket::before { content:""; position:absolute; top:16px; left:16px; width:14px; height:14px; border-radius:50%; border:2.5px solid #1f1a16; background:#fdf6e7; }
       .nb-burst { background:#d8a33a; color:#1f1a16; border:3px solid #1f1a16; box-shadow:4px 4px 0 #1f1a16; font-weight:900; transform:rotate(-6deg); }
-      .arisp-dots-bg { background-image: radial-gradient(rgba(31,26,22,0.14) 2px, transparent 2px); background-size: 26px 26px; }
+      .ariso-dots-bg { background-image: radial-gradient(rgba(31,26,22,0.14) 2px, transparent 2px); background-size: 26px 26px; }
     `;
     document.head.appendChild(style);
   }
 
-  window.ARISPLib = {
+  window.ARISOLib = {
     // v3.0 core
     mulberry32,
     svgEl,

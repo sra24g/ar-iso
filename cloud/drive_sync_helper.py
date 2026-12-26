@@ -1,4 +1,4 @@
-"""AR-ISP Google Drive Mirror & Deduplication Manifest Helper."""
+"""AR-ISO Google Drive Mirror & Deduplication Manifest Helper."""
 from __future__ import annotations
 
 import hashlib

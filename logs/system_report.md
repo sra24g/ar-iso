@@ -1,8 +1,8 @@
-# AR-ISP System Inspection Report (Cloud-First Architecture)
+# AR-ISO System Inspection Report (Cloud-First Architecture)
 
 Generated: 2026-12-22
-Workspace: `C:/ar-isp/`
-Master Skill: `C:/ar-isp/.agents/skills/ar-isp/SKILL.md`
+Workspace: `C:/ar-iso/`
+Master Skill: `C:/ar-iso/.agents/skills/ar-iso/SKILL.md`
 Architecture: **Cloud-First Lightweight WebGL + Programmatic Video (NO Blender, NO local heavy AI)**
 
 ## Hardware Summary & Safety Constraints

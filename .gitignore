@@ -1,4 +1,4 @@
-# AR-ISP .gitignore — Keep secrets, renders, backups, and caches out of GitHub
+# AR-ISO .gitignore — Keep secrets, renders, backups, and caches out of GitHub
 
 # Python & test caches
 __pycache__/
@@ -49,3 +49,9 @@ render_jobs/*.json
 projects/*/*/quality_gate.json
 projects/*/*/quality_report.*
 projects/showcase/qa_summary_partial.json
+
+projects/*/quality_gate.json
+previews/
+*.mp4.part
+
+projects/*/narration/

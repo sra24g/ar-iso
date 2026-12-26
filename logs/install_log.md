@@ -1,4 +1,4 @@
-# AR-ISP Installation Log
+# AR-ISO Installation Log
 
 Date: 2026-12-22
 Architecture: Cloud-First Lightweight WebGL (NO Blender, NO local AI weights)

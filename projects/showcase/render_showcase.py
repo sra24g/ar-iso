@@ -1,4 +1,4 @@
-"""AR-ISP Showcase Renderer: Chrome CDP + Ducking Music + Transition SFX + 1fps Contact Sheet QC."""
+"""AR-ISO Showcase Renderer: Chrome CDP + Ducking Music + Transition SFX + 1fps Contact Sheet QC."""
 from __future__ import annotations
 
 import asyncio
@@ -108,7 +108,7 @@ async def render_showcase_video(
 
     browser = find_browser()
     port = _free_port()
-    tmp_profile = Path(tempfile.mkdtemp(prefix="ar_isp_sc_"))
+    tmp_profile = Path(tempfile.mkdtemp(prefix="ar_iso_sc_"))
     url = f"{html_path.resolve().as_uri()}?w={width}&h={height}&aspect={aspect}&duration={duration_s:.3f}"
 
     chrome_proc = subprocess.Popen(
@@ -168,7 +168,7 @@ async def render_showcase_video(
                 "width": width, "height": height, "deviceScaleFactor": 1, "mobile": False,
             })
             await send(ws, "Page.addScriptToEvaluateOnNewDocument", {
-                "source": f"window.__AR_ISP_CONFIG__ = {json.dumps(sync_cfg, ensure_ascii=False)};"
+                "source": f"window.__AR_ISO_CONFIG__ = {json.dumps(sync_cfg, ensure_ascii=False)};"
             })
             await send(ws, "Page.navigate", {"url": url})
             await asyncio.sleep(0.55)
@@ -186,7 +186,7 @@ async def render_showcase_video(
             for fi in range(total_frames):
                 t_sec = fi / fps
                 await send(ws, "Runtime.evaluate", {
-                    "expression": f"(function(){{const tl=window.__timelines['{comp_id}'];if(tl)tl.seek({t_sec:.5f},false);if(window.__arispRenderCaption)window.__arispRenderCaption({t_sec:.5f});return true;}})()",
+                    "expression": f"(function(){{const tl=window.__timelines['{comp_id}'];if(tl)tl.seek({t_sec:.5f},false);if(window.__arisoRenderCaption)window.__arisoRenderCaption({t_sec:.5f});return true;}})()",
                     "returnByValue": True,
                 })
                 shot = await send(ws, "Page.captureScreenshot", {"format": "jpeg", "quality": 86})

@@ -80,16 +80,16 @@
       <p class="body">Sources: Banglapedia · UNESCO · Wikipedia · 1956 Constitution (Art. 214)</p>
     </div></div></div>
   </div>
-  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../../assets/vendor/ariso_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const sc = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const sc = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
     sc.forEach((s, i) => {
-      ARISP.sceneIn(tl, `#d${i}`, s.start, s.transition, 0.48);
-      ARISP.cameraPush(tl, `#dc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
-      if (i < sc.length - 1) ARISP.sceneOut(tl, `#d${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
+      ARISO.sceneIn(tl, `#d${i}`, s.start, s.transition, 0.48);
+      ARISO.cameraPush(tl, `#dc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISO.sceneOut(tl, `#d${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
     });
     tl.to("#dhk-ring", { scale: 1.8, opacity: 0.15, svgOrigin: "185 185", duration: 1.1, repeat: 4, ease: "power1.out" }, sc[1].start);
     window.__timelines["sc05-1952"] = tl;

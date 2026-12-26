@@ -1,4 +1,4 @@
-"""AR-ISP Automated Video & Audio QA Verifier using FFprobe & FFmpeg."""
+"""AR-ISO Automated Video & Audio QA Verifier using FFprobe & FFmpeg."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,7 @@ from typing import Any
 
 
 def _run(cmd: list[str]) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(cmd, capture_output=True, text=True, check=False)
+    return subprocess.run(cmd, capture_output=True, text=True, errors="replace", check=False)
 
 
 def verify_video(
@@ -86,6 +86,7 @@ def verify_video(
     # 3. Audio peak check
     vol = _run(["ffmpeg", "-i", str(video_path), "-af", "volumedetect", "-vn", "-f", "null", "-"])
     m = re.search(r"max_volume:\s*([-\d\.]+)\s*dB", vol.stderr)
+    report["checks"]["audio_measured"] = bool(m) and vol.returncode == 0
     if m:
         max_db = float(m.group(1))
         report["max_volume_db"] = max_db
@@ -103,7 +104,7 @@ def verify_video(
         report_dir.mkdir(parents=True, exist_ok=True)
         (report_dir / "quality_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         lines = [
-            "# AR-ISP Automated Quality Assurance Report",
+            "# AR-ISO Automated Quality Assurance Report",
             "",
             f"- **File:** `{video_path}`",
             f"- **Overall Result:** **{'PASS' if report['passed'] else 'FAIL'}**",

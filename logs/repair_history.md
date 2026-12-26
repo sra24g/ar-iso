@@ -1,4 +1,4 @@
-# AR-ISP Repair History
+# AR-ISO Repair History
 
 ## Repair #1 — 2026-12-22 (`core/perfume_ad_renderer.py`)
 - **Issue:** Windows FFmpeg `stdin`/`stderr` pipe deadlock + excessive per-frame GaussianBlur CPU load.

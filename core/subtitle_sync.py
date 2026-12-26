@@ -1,6 +1,6 @@
-"""AR-ISP Subtitle Sync & Audio-Driven Scene Timing Engine.
+"""AR-ISO Subtitle Sync & Audio-Driven Scene Timing Engine.
 
-Supports faster-whisper word-timestamp JSON output from colab/ar_isp_motion_graphics.ipynb:
+Supports faster-whisper word-timestamp JSON output from colab/ar_iso_motion_graphics.ipynb:
   {
     "language": "bn",
     "words": [{"word": "বাংলাদেশের", "start": 0.2, "end": 0.8}, ...],
@@ -15,6 +15,7 @@ Computes:
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -65,6 +66,10 @@ def group_captions(words: list[dict[str, Any]], max_words: int = 6) -> list[dict
     groups: list[dict[str, Any]] = []
     buf: list[dict[str, Any]] = []
     for w in words:
+        if buf and (w["start"] - buf[-1]["end"] > 0.42 or
+                    sum(len(v["word"]) + 1 for v in buf) + len(w["word"]) > (30 if max_words <= 4 else 48)):
+            groups.append({"start": buf[0]["start"], "end": buf[-1]["end"], "words": buf})
+            buf = []
         buf.append(w)
         ends_sentence = w["word"].endswith((".", "!", "?", "।", "—"))
         if len(buf) >= max_words or ends_sentence:
@@ -87,24 +92,14 @@ def compute_scene_timings(
     segs = (transcript or {}).get("segments") or []
     words = (transcript or {}).get("words") or []
 
-    if len(segs) >= num_scenes:
-        # Pick segment start boundaries closest to evenly spaced targets
-        for i in range(1, num_scenes):
-            target = (duration_s * i) / num_scenes
-            best = min((float(s["start"]) for s in segs[1:]), key=lambda x: abs(x - target))
-            if best > cuts[-1] + 1.2 and best < duration_s - 1.2:
-                cuts.append(round(best, 3))
-    elif len(words) >= num_scenes * 2:
-        # Pick natural word gaps closest to target fractions
-        for i in range(1, num_scenes):
-            target = (duration_s * i) / num_scenes
-            best = min((float(w["start"]) for w in words), key=lambda x: abs(x - target))
-            if best > cuts[-1] + 1.2 and best < duration_s - 1.2:
-                cuts.append(round(best, 3))
-
-    while len(cuts) < num_scenes:
-        idx = len(cuts)
-        cuts.append(round((duration_s * idx) / num_scenes, 3))
+    boundaries = [float(s["start"]) for s in segs[1:]]
+    boundaries.extend(w["start"] for prev, w in zip(words, words[1:])
+                      if w["start"] - prev["end"] >= 0.12 or prev["word"].endswith(("।", ".", "!", "?")))
+    span = duration_s / num_scenes
+    for i in range(1, num_scenes):
+        target = span * i
+        candidates = [t for t in boundaries if abs(t-target) <= span * 0.24]
+        cuts.append(round(min(candidates, key=lambda t: abs(t-target), default=target), 3))
     cuts.append(round(duration_s, 3))
 
     # Default varied transitions across cuts: slide -> wipe -> zoom
@@ -132,7 +127,16 @@ def build_sync_payload(
     audio_dur = get_audio_duration(Path(audio_path)) if audio_path else None
     transcript = load_transcript(transcript_path) if transcript_path else None
 
+    if audio_path and not audio_dur:
+        raise ValueError("Audio file missing or unreadable")
+    if transcript and not transcript["words"]:
+        raise ValueError("Transcript has no usable words")
     if transcript and transcript["words"]:
+        last_start = -1
+        for w in transcript["words"]:
+            if not (last_start <= w["start"] and 0 <= w["start"] < w["end"] and math.isfinite(w["end"])):
+                raise ValueError(f"Invalid or unordered word timestamps: {w}")
+            last_start = w["start"]
         last_word_end = max(w["end"] for w in transcript["words"])
         effective_dur = max(audio_dur or 0.0, last_word_end + 0.6, 4.0)
     elif audio_dur:

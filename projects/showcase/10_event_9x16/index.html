@@ -54,17 +54,17 @@
       <p style="font-size:28px;color:#d8b4fe;margin-top:20px;">Fictional Sample Event</p>
     </div></div></div>
   </div>
-  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../../assets/vendor/ariso_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const sc = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const sc = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
-    tl.to("#star", { rotation: 360, scale: 1.35, duration: ARISP.duration, ease: "none" }, 0);
+    tl.to("#star", { rotation: 360, scale: 1.35, duration: ARISO.duration, ease: "none" }, 0);
     sc.forEach((s, i) => {
-      ARISP.sceneIn(tl, `#e${i}`, s.start, s.transition, 0.42);
-      ARISP.cameraPush(tl, `#ec${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
-      if (i < sc.length - 1) ARISP.sceneOut(tl, `#e${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.32);
+      ARISO.sceneIn(tl, `#e${i}`, s.start, s.transition, 0.42);
+      ARISO.cameraPush(tl, `#ec${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISO.sceneOut(tl, `#e${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.32);
     });
     tl.to(".eq i", { scaleY: 0.25, duration: 0.26, stagger: { each: 0.08, yoyo: true, repeat: 18 }, ease: "power1.inOut" }, 0);
     window.__timelines["sc10-event"] = tl;

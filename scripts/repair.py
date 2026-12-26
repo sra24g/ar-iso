@@ -1,4 +1,4 @@
-"""AR-ISP Safe Self-Repair Engine (max 3 attempts, never deletes user files)."""
+"""AR-ISO Safe Self-Repair Engine (max 3 attempts, never deletes user files)."""
 from __future__ import annotations
 
 import argparse

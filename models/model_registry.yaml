@@ -1,4 +1,4 @@
-# AR-ISP Cloud-First AI & 3D Tool Registry
+# AR-ISO Cloud-First AI & 3D Tool Registry
 # Local machine: Intel i3-5005U, 12 GB RAM (~3.8 GB free), Intel HD 5500, ~15.5 GB free disk.
 # POLICY: NO local Blender, NO local heavy AI model downloads, NO unapproved paid APIs.
 
@@ -54,7 +54,7 @@ engines:
     runtime: node_local_or_cloud
     local_compatible: true
     status: supported_optional
-    notes: "Use existing AR-ISP Python/Three.js/FFmpeg renderer directly when minimizing disk usage; scaffold Remotion project on demand for React template commercials."
+    notes: "Use existing AR-ISO Python/Three.js/FFmpeg renderer directly when minimizing disk usage; scaffold Remotion project on demand for React template commercials."
 
 cloud_ai_models:
   - id: real_esrgan

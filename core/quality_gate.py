@@ -1,12 +1,12 @@
-"""AR-ISP v3.0 Pre-Export Visual-First Quality Gate.
+"""AR-ISO v3.0 Pre-Export Visual-First Quality Gate.
 
 Rejects scenes/videos that violate mandatory rules:
   1. Neon colors or glow effects (hex blacklist + box/text-shadow 0 0 glow)
   2. Text-only scenes (must contain SVG/visual elements)
-  3. Over 8 on-screen words per scene (subtitles excluded)
-  4. Fewer than 3 moving layers (`data-layer="bg|subject|detail"`)
+  3. Over 8 on-screen words per headline (subtitles excluded)
+  4. Missing layer declarations (`data-layer="bg|subject|detail"`)
   5. Static interval > 1 second (via OpenCV mean frame difference at 1 fps)
-  6. Missing subtitles during speech, clipping, black frames, bad decode
+  6. Reported DOM overflow, audio clipping, black frames, bad decode
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from bs4 import BeautifulSoup
 import cv2
 import numpy as np
 
@@ -32,7 +33,7 @@ NEON_PATTERNS = [
 
 def check_palettes_json(palette_path: Path | None = None) -> dict[str, Any]:
     """Ensure every palette definition stays free of forbidden neon hex colors."""
-    p = palette_path or (ROOT / "assets" / "vendor" / "arisp_palettes.json")
+    p = palette_path or (ROOT / "assets" / "vendor" / "ariso_palettes.json")
     data = json.loads(p.read_text(encoding="utf-8"))
     forbidden = {h.lower() for h in data.get("forbidden_hex", [])}
     hits = []
@@ -56,33 +57,30 @@ def check_html_rules(html_path: Path) -> dict[str, Any]:
     if neon_hits:
         issues.append(f"NEON_OR_GLOW_FORBIDDEN: {neon_hits}")
 
-    # 2. Scene checks (visual presence, layers, on-screen words)
-    scene_blocks = re.findall(r'<div[^>]*class=["\'][^"\']*\bclip\b[^"\']*["\'][^>]*>(.*?)</div>\s*</div>\s*</div>', txt, flags=re.S)
-    if not scene_blocks:
-        # fallback: split on class="clip"
-        parts = re.split(r'(?=<div[^>]*class=["\'][^"\']*\bclip\b)', txt)[1:]
-        scene_blocks = parts
-
+    doc = BeautifulSoup(txt, "html.parser")
+    scenes = doc.select(".clip")
+    if not scenes:
+        issues.append("NO_SCENES")
+    shared_bg = doc.select_one('#stage > [data-layer="bg"]')
     scene_reports = []
-    for idx, blk in enumerate(scene_blocks):
-        has_visual = bool(re.search(r"<svg\b|<canvas\b|<img\b", blk, flags=re.I))
-        if not has_visual:
-            issues.append(f"TEXT_ONLY_SCENE: scene #{idx + 1} has no <svg>/<canvas>/<img>")
-
-        layers = set(re.findall(r'data-layer=["\'](bg|subject|detail)["\']', blk))
-        if len(layers) < 3:
-            issues.append(f"INSUFFICIENT_LAYERS: scene #{idx + 1} has {len(layers)}/3 data-layer markers ({sorted(layers)})")
-
-        # Count explicit on-screen words inside data-onscreen="1" or visible headline tags
-        os_texts = re.findall(r'data-onscreen=["\']1["\'][^>]*>(.*?)</', blk, flags=re.S)
-        clean_words = []
-        for t in os_texts:
-            stripped = re.sub(r"<[^>]+>", " ", t).strip()
-            clean_words.extend(w for w in stripped.split() if w)
-        if len(clean_words) > 8:
-            issues.append(f"TOO_MANY_WORDS: scene #{idx + 1} has {len(clean_words)} on-screen words (>8): {' '.join(clean_words)}")
-
-        scene_reports.append({"scene": idx + 1, "has_visual": has_visual, "layers": sorted(layers), "on_screen_words": len(clean_words)})
+    for idx, scene in enumerate(scenes, 1):
+        visual = scene.select_one("svg, canvas, img, video")
+        if visual is None:
+            issues.append(f"TEXT_ONLY_SCENE: scene #{idx}")
+        layers = {el["data-layer"] for el in scene.select("[data-layer]")}
+        if shared_bg is not None and not shared_bg.has_attr("hidden"):
+            layers.add("bg")
+        missing = {"bg", "subject", "detail"} - layers
+        if missing:
+            issues.append(f"INSUFFICIENT_LAYERS: scene #{idx} missing {sorted(missing)}")
+        counts = []
+        for node in scene.select('h1,h2,[data-onscreen="1"]'):
+            count = len(node.get_text(" ", strip=True).split())
+            counts.append(count)
+            if count > 8:
+                issues.append(f"TOO_MANY_WORDS: scene #{idx} headline has {count} words")
+        scene_reports.append(dict(scene=idx, has_visual=visual is not None,
+                                  layers=sorted(layers), on_screen_words=max(counts, default=0)))
 
     return {"html_ok": len(issues) == 0, "neon_hits": neon_hits, "scenes": scene_reports, "issues": issues}
 
@@ -120,17 +118,20 @@ def check_video_motion(mp4_path: Path, static_threshold: float = 0.25) -> dict[s
 def run_quality_gate(
     html_path: Path,
     mp4_path: Path,
-    width: int,
-    height: int,
-    duration_s: float,
-    fps: int = 30,
+    width: int | None = None,
+    height: int | None = None,
+    duration_s: float | None = None,
+    fps: int | None = None,
     report_dir: Path | None = None,
+    overflow_warnings: list | None = None,
 ) -> dict[str, Any]:
     html_check = check_html_rules(html_path)
     motion_check = check_video_motion(mp4_path)
     qa = verify_video(mp4_path, width, height, duration_s, fps, report_dir=report_dir)
 
     all_issues = list(html_check["issues"])
+    if overflow_warnings:
+        all_issues.append(f"DOM_OVERFLOW: {len(overflow_warnings)} samples")
     if not motion_check["motion_ok"]:
         all_issues.append(f"STATIC_INTERVALS: seconds={motion_check['static_seconds']}")
     for k, v in qa.get("checks", {}).items():
@@ -142,6 +143,8 @@ def run_quality_gate(
         "html_check": html_check,
         "motion_check": {"motion_ok": motion_check["motion_ok"], "static_seconds": motion_check["static_seconds"]},
         "qa_passed": qa["passed"],
+        "checks": qa["checks"],
+        "overflow_warnings": overflow_warnings or [],
         "max_volume_db": qa.get("max_volume_db"),
         "size_mb": qa.get("size_mb"),
         "issues": all_issues,
@@ -154,11 +157,18 @@ def run_quality_gate(
 
 if __name__ == "__main__":
     import argparse
-    p = argparse.ArgumentParser(description="AR-ISP v3.0 Quality Gate")
+    p = argparse.ArgumentParser(description="AR-ISO v3.0 Quality Gate")
     p.add_argument("html")
     p.add_argument("--mp4", default=None)
+    for key in ("width", "height", "fps", "duration"):
+        p.add_argument("--" + key, type=float if key == "duration" else int)
     args = p.parse_args()
+    if bool(args.width) != bool(args.height):
+        p.error("Supply both --width and --height")
     if args.mp4:
-        print(json.dumps(run_quality_gate(Path(args.html), Path(args.mp4), 1920, 1080, 15.0, 30), indent=2))
+        report = run_quality_gate(Path(args.html), Path(args.mp4), args.width,
+                                  args.height, args.duration, args.fps)
     else:
-        print(json.dumps(check_html_rules(Path(args.html)), indent=2))
+        report = check_html_rules(Path(args.html))
+    print(json.dumps(report, indent=2))
+    sys.exit(0 if report.get("passed", report.get("html_ok")) else 1)

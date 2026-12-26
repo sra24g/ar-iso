@@ -1,4 +1,4 @@
-"""AR-ISP v3.0 Proof Runner: Synthesize VOs, render 3 vague-prompt videos, run Quality Gate."""
+"""AR-ISO v3.0 Proof Runner: Synthesize VOs, render 3 vague-prompt videos, run Quality Gate."""
 from __future__ import annotations
 
 import asyncio
@@ -13,7 +13,6 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-import edge_tts
 import websockets
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,7 +20,7 @@ sys.path.insert(0, str(ROOT / "engines" / "hyperframes"))
 sys.path.insert(0, str(ROOT / "core"))
 sys.path.insert(0, str(ROOT / "projects" / "showcase"))
 
-from generate_vo import align_words_to_script  # noqa: E402
+from voiceover import synthesize  # noqa: E402
 from quality_gate import run_quality_gate  # noqa: E402
 from render_html_video import find_browser, generate_style_audio, validate_contract  # noqa: E402
 from subtitle_sync import get_audio_duration, group_captions, load_transcript  # noqa: E402
@@ -35,37 +34,7 @@ def _free_port() -> int:
 
 async def synth_vo(proj_dir: Path) -> dict[str, Any]:
     plan = json.loads((proj_dir / "plan.json").read_text(encoding="utf-8"))
-    text = plan["script"]
-    voice = plan["detected"]["voice"]
-    mp3 = proj_dir / "vo.mp3"
-    raw = []
-    for att in range(3):
-        try:
-            raw = []
-            c = edge_tts.Communicate(text, voice=voice, rate="+5%", boundary="WordBoundary")
-            with mp3.open("wb") as f:
-                async for ch in c.stream():
-                    if ch["type"] == "audio":
-                        f.write(ch["data"])
-                    elif ch["type"] == "WordBoundary":
-                        st = round(ch["offset"] / 1e7, 3)
-                        du = max(0.08, round(ch["duration"] / 1e7, 3))
-                        raw.append({"word": ch["text"], "start": st, "end": round(st + du, 3)})
-            if raw and mp3.stat().st_size > 2000:
-                break
-        except Exception:
-            if att == 2:
-                raise
-            await asyncio.sleep(1.5)
-    aligned, fixes = align_words_to_script(raw, text)
-    payload = {
-        "voice": voice, "language": plan["detected"]["language"],
-        "script": text, "corrections": fixes, "words": aligned,
-        "segments": [{"start": aligned[0]["start"], "end": aligned[-1]["end"], "text": text}],
-    }
-    (proj_dir / "vo.words.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"VO_OK {proj_dir.name} | voice={voice} | words={len(aligned)} | fixes={fixes} | last_s={aligned[-1]['end']:.2f}", flush=True)
-    return payload
+    return await asyncio.to_thread(synthesize, plan["script"], proj_dir, plan["detected"]["language"])
 
 
 async def render_proof(name: str, style: str, transitions: list[str], fps: int = 30) -> dict[str, Any]:
@@ -117,7 +86,7 @@ async def render_proof(name: str, style: str, transitions: list[str], fps: int =
 
     browser = find_browser()
     port = _free_port()
-    tmp_profile = Path(tempfile.mkdtemp(prefix="ar_isp_pr_"))
+    tmp_profile = Path(tempfile.mkdtemp(prefix="ar_iso_pr_"))
     url = f"{html_path.resolve().as_uri()}?w={width}&h={height}&aspect={aspect}&duration={duration_s:.3f}"
     chrome = subprocess.Popen(
         [
@@ -166,7 +135,7 @@ async def render_proof(name: str, style: str, transitions: list[str], fps: int =
         async with websockets.connect(ws_url, max_size=30_000_000) as ws:
             await send(ws, "Page.enable")
             await send(ws, "Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": False})
-            await send(ws, "Page.addScriptToEvaluateOnNewDocument", {"source": f"window.__AR_ISP_CONFIG__ = {json.dumps(sync_cfg, ensure_ascii=False)};"})
+            await send(ws, "Page.addScriptToEvaluateOnNewDocument", {"source": f"window.__AR_ISO_CONFIG__ = {json.dumps(sync_cfg, ensure_ascii=False)};"})
             await send(ws, "Page.navigate", {"url": url})
             await asyncio.sleep(0.55)
             for _ in range(45):
@@ -178,7 +147,7 @@ async def render_proof(name: str, style: str, transitions: list[str], fps: int =
                 raise RuntimeError(f"Timeline missing: {comp_id}")
             for fi in range(total_frames):
                 t_sec = fi / fps
-                await send(ws, "Runtime.evaluate", {"expression": f"(function(){{const tl=window.__timelines['{comp_id}'];if(tl)tl.seek({t_sec:.5f},false);if(window.__arispRenderCaption)window.__arispRenderCaption({t_sec:.5f});return true;}})()", "returnByValue": True})
+                await send(ws, "Runtime.evaluate", {"expression": f"(function(){{const tl=window.__timelines['{comp_id}'];if(tl)tl.seek({t_sec:.5f},false);if(window.__arisoRenderCaption)window.__arisoRenderCaption({t_sec:.5f});return true;}})()", "returnByValue": True})
                 shot = await send(ws, "Page.captureScreenshot", {"format": "jpeg", "quality": 86})
                 ff.stdin.write(base64.b64decode(shot["data"]))
     finally:

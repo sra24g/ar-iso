@@ -1,4 +1,4 @@
-# AR-ISP v3.0.1 Motion Design Quality Rules
+# AR-ISO v3.0.1 Motion Design Quality Rules
 *(Adapted from `haidrrrry/claude-remotion-skill` MIT + HyperFrames motion standards + 6 analyzed YouTube Shorts)*
 
 1. **No Linear Easing:** Every tween uses expressive physics (`back.out(1.4)`, `power3.out`, `expo.out`, `sine.inOut`) or Remotion `spring()`. Linear is reserved only for constant-rate typewriter text progression.

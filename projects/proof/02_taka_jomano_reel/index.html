@@ -86,34 +86,34 @@
       </div></div>
     </div>
   </div>
-  <script src="../../../assets/vendor/arisp_runtime.js"></script>
-  <script src="../../../assets/vendor/arisp_anim_lib.js"></script>
+  <script src="../../../assets/vendor/ariso_runtime.js"></script>
+  <script src="../../../assets/vendor/ariso_anim_lib.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const sc = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const sc = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
 
-    const char0 = ARISPLib.createRiggedCharacter(document.getElementById("m0-svg"), { id: "bnr", x: 38, y: 120, scale: 1.12, shirt: "#5f7145", pants: "#1d2d44" });
-    char0.blinkAndNod(tl, ARISP.duration);
+    const char0 = ARISOLib.createRiggedCharacter(document.getElementById("m0-svg"), { id: "bnr", x: 38, y: 120, scale: 1.12, shirt: "#5f7145", pants: "#1d2d44" });
+    char0.blinkAndNod(tl, ARISO.duration);
     char0.point(tl, 0.4, -22, 0.55);
 
-    const c0 = ARISPLib.spawnParticles(document.getElementById("m0-det"), { seed: 5, count: 10, color: "#d4a23c", x: 80, width: 440, y: 30, r: 14 });
-    const c1 = ARISPLib.spawnParticles(document.getElementById("m1-coins"), { seed: 9, count: 8, color: "#d4a23c", x: 260, width: 170, y: 110, r: 13 });
-    const c2 = ARISPLib.spawnParticles(document.getElementById("m2-det"), { seed: 13, count: 8, color: "#5f7145", x: 40, width: 520, y: 20, r: 10 });
-    const c3 = ARISPLib.spawnParticles(document.getElementById("m3-det"), { seed: 17, count: 10, color: "#b85d43", x: 60, width: 480, y: 20, r: 10 });
+    const c0 = ARISOLib.spawnParticles(document.getElementById("m0-det"), { seed: 5, count: 10, color: "#d4a23c", x: 80, width: 440, y: 30, r: 14 });
+    const c1 = ARISOLib.spawnParticles(document.getElementById("m1-coins"), { seed: 9, count: 8, color: "#d4a23c", x: 260, width: 170, y: 110, r: 13 });
+    const c2 = ARISOLib.spawnParticles(document.getElementById("m2-det"), { seed: 13, count: 8, color: "#5f7145", x: 40, width: 520, y: 20, r: 10 });
+    const c3 = ARISOLib.spawnParticles(document.getElementById("m3-det"), { seed: 17, count: 10, color: "#b85d43", x: 60, width: 480, y: 20, r: 10 });
 
     sc.forEach((s, i) => {
-      ARISP.sceneIn(tl, `#m${i}`, s.start, s.transition, 0.45);
-      ARISP.cameraPush(tl, `#mc${i}`, s.start, s.end + 0.25, { z0: 1.0, z1: 1.08 });
-      if (i < sc.length - 1) ARISP.sceneOut(tl, `#m${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.30);
+      ARISO.sceneIn(tl, `#m${i}`, s.start, s.transition, 0.45);
+      ARISO.cameraPush(tl, `#mc${i}`, s.start, s.end + 0.25, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISO.sceneOut(tl, `#m${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.30);
     });
 
     tl.to(c0, { y: -30, duration: 0.7, stagger: { each: 0.1, yoyo: true, repeat: 4 }, ease: "sine.inOut" }, 0.1);
-    ARISPLib.pathDraw(tl, ".arc2", sc[1].start + 0.2, 0.9);
+    ARISOLib.pathDraw(tl, ".arc2", sc[1].start + 0.2, 0.9);
     tl.to(c1, { y: 120, duration: 0.8, stagger: { each: 0.12, repeat: 3 }, ease: "power1.in" }, sc[1].start + 0.2);
 
-    ARISPLib.barChart(tl, document.getElementById("m2-chart"), [
+    ARISOLib.barChart(tl, document.getElementById("m2-chart"), [
       { label: "মাস 1", value: 20, display: "20%" },
       { label: "মাস 2", value: 45, display: "45%" },
       { label: "মাস 3", value: 70, display: "70%" },

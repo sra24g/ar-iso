@@ -1,4 +1,4 @@
-# AR-ISP Error Log
+# AR-ISO Error Log
 
 ## Render Run 2026-12-22 (`perfume_luxury_001_preview`)
 - **Symptom:** Preview render stalled at 100% CPU with `preview.mp4` at 0 KB after 180s.

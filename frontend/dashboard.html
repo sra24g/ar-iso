@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AR-ISP v2.0 — 2D Motion Graphics Dashboard</title>
+  <title>AR-ISO v2.0 — 2D Motion Graphics Dashboard</title>
   <style>
     :root { --bg: #0f1115; --panel: #171a21; --border: rgba(255,255,255,0.10); --text: #f3f1ec; --muted: #9b9ea6; --accent: #c95c3f; --cyan: #00e5ff; --ok: #34d399; --warn: #f59e0b; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,7 +35,7 @@
   <div class="wrap">
     <div class="hdr">
       <div>
-        <div class="brand">AR-ISP v2.0 · 2D MOTION GRAPHICS STUDIO</div>
+        <div class="brand">AR-ISO v2.0 · 2D MOTION GRAPHICS STUDIO</div>
         <div class="sub">HyperFrames + Remotion + Motion Design Craft + FFmpeg + Colab GPU Whisper · CS Skill Integrated</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -78,7 +78,7 @@
       document.getElementById('kpis').innerHTML = `
         <div class="card"><div class="ctitle">PC Health</div><div class="cval">${hw.status}</div><div class="sub">CPU ${hw.cpu_percent}% · Free RAM ${hw.ram_free_gb}/${hw.ram_total_gb} GB</div></div>
         <div class="card"><div class="ctitle">Disk Free (C:)</div><div class="cval">${hw.disk_free_gb} GB</div><div class="sub">Zero local AI weights · No Blender</div></div>
-        <div class="card"><div class="ctitle">Master Skill &amp; CS</div><div class="cval">${d.skill_ready ? 'READY' : 'CHECK'}</div><div class="sub">ar-isp: ${d.skill_ready} · CS v2.2.0: ${d.cs_skill_ready}</div></div>
+        <div class="card"><div class="ctitle">Master Skill &amp; CS</div><div class="cval">${d.skill_ready ? 'READY' : 'CHECK'}</div><div class="sub">ar-iso: ${d.skill_ready} · CS v2.2.0: ${d.cs_skill_ready}</div></div>
         <div class="card"><div class="ctitle">Jobs Completed</div><div class="cval">${q.completed || 0} / ${q.total || 0}</div><div class="sub">Failed: ${q.failed || 0} · Pending: ${q.pending || 0}</div></div>
       `;
       document.querySelector('#tbl-comp tbody').innerHTML = (d.components || []).map(c =>

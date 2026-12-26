@@ -8,7 +8,7 @@
     "declares_bengali_font": false
   },
   "render": {
-    "output": "C:\\ar-isp\\exports\\demo_vector_doc.mp4",
+    "output": "C:\\ar-iso\\exports\\demo_vector_doc.mp4",
     "composition_id": "vector-doc-demo",
     "width": 1280,
     "height": 720,
@@ -16,9 +16,9 @@
     "frames": 240,
     "duration_s": 12.0,
     "qc_frames": [
-      "C:\\ar-isp\\renders\\qc_frames\\demo_vector_doc\\demo_vector_doc_f0028.jpg",
-      "C:\\ar-isp\\renders\\qc_frames\\demo_vector_doc\\demo_vector_doc_f0108.jpg",
-      "C:\\ar-isp\\renders\\qc_frames\\demo_vector_doc\\demo_vector_doc_f0192.jpg"
+      "C:\\ar-iso\\renders\\qc_frames\\demo_vector_doc\\demo_vector_doc_f0028.jpg",
+      "C:\\ar-iso\\renders\\qc_frames\\demo_vector_doc\\demo_vector_doc_f0108.jpg",
+      "C:\\ar-iso\\renders\\qc_frames\\demo_vector_doc\\demo_vector_doc_f0192.jpg"
     ]
   },
   "qa_passed": true

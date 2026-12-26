@@ -1,0 +1,7 @@
+# Copy to .env next to studio.py. Leave missing keys blank.
+ELEVENLABS_API_KEY=
+ELEVENLABS_VOICE_ID=21m00Tcm4TlvDq8ikWAM
+ELEVENLABS_MODEL=eleven_v3
+GEMINI_API_KEY=
+GEMINI_TTS_MODEL=gemini-3.8-flash-tts
+GEMINI_TTS_VOICE=Kore

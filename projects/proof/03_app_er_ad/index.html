@@ -98,33 +98,33 @@
       </div>
     </div>
   </div>
-  <script src="../../../assets/vendor/arisp_runtime.js"></script>
-  <script src="../../../assets/vendor/arisp_anim_lib.js"></script>
+  <script src="../../../assets/vendor/ariso_runtime.js"></script>
+  <script src="../../../assets/vendor/ariso_anim_lib.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const sc = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const sc = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
 
-    const ch0 = ARISPLib.createRiggedCharacter(document.getElementById("p0-det"), { id: "app0", x: 920, y: 200, scale: 1.25, shirt: "#4a647d", pants: "#1d2d44" });
+    const ch0 = ARISOLib.createRiggedCharacter(document.getElementById("p0-det"), { id: "app0", x: 920, y: 200, scale: 1.25, shirt: "#4a647d", pants: "#1d2d44" });
     ch0.blinkAndNod(tl, 4.5);
     ch0.setEmotion(tl, 0.4, "curious");
 
-    const ch2 = ARISPLib.createRiggedCharacter(document.getElementById("p2-char"), { id: "app2", x: 880, y: 200, scale: 1.25, shirt: "#b85d43", pants: "#1d2d44", mouthOpenId: "m2-o", mouthSmileId: "m2-s" });
-    ch2.blinkAndNod(tl, ARISP.duration);
+    const ch2 = ARISOLib.createRiggedCharacter(document.getElementById("p2-char"), { id: "app2", x: 880, y: 200, scale: 1.25, shirt: "#b85d43", pants: "#1d2d44", mouthOpenId: "m2-o", mouthSmileId: "m2-s" });
+    ch2.blinkAndNod(tl, ARISO.duration);
     ch2.point(tl, sc[2].start + 0.3, -14, 0.5);
 
-    const p3d = ARISPLib.spawnParticles(document.getElementById("p3-det"), { seed: 77, count: 14, color: "#d4a23c", x: 160, width: 960, y: 160, r: 9 });
+    const p3d = ARISOLib.spawnParticles(document.getElementById("p3-det"), { seed: 77, count: 14, color: "#d4a23c", x: 160, width: 960, y: 160, r: 9 });
 
     sc.forEach((s, i) => {
-      ARISP.sceneIn(tl, `#p${i}`, s.start, s.transition, 0.45);
-      ARISP.cameraPush(tl, `#pc${i}`, s.start, s.end + 0.25, { z0: 1.0, z1: 1.08 });
-      if (i < sc.length - 1) ARISP.sceneOut(tl, `#p${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.30);
+      ARISO.sceneIn(tl, `#p${i}`, s.start, s.transition, 0.45);
+      ARISO.cameraPush(tl, `#pc${i}`, s.start, s.end + 0.25, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISO.sceneOut(tl, `#p${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.30);
     });
 
     tl.to(".mw", { rotation: 6, y: -14, duration: 0.7, stagger: { each: 0.1, yoyo: true, repeat: 3 }, ease: "sine.inOut" }, 0.1);
-    ARISPLib.uiClick(tl, "#ui-cur", "#sort-btn", sc[1].start + 0.3, 660, -205);
-    ARISPLib.barChart(tl, document.getElementById("tf-chart"), [
+    ARISOLib.uiClick(tl, "#ui-cur", "#sort-btn", sc[1].start + 0.3, 660, -205);
+    ARISOLib.barChart(tl, document.getElementById("tf-chart"), [
       { label: "Q1", value: 42, display: "42" },
       { label: "Q2", value: 64, display: "64" },
       { label: "Q3", value: 88, display: "88" },

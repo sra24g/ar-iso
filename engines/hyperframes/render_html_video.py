@@ -1,4 +1,4 @@
-"""AR-ISP v2.1 Deterministic HyperFrames-Contract Renderer (Chrome CDP + FFmpeg).
+"""AR-ISO v2.1 Deterministic HyperFrames-Contract Renderer (Chrome CDP + FFmpeg).
 
 Features:
   - Relative project paths only (zero hardcoded drive letters)
@@ -18,6 +18,9 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
+import hashlib
+import time
 import tempfile
 import urllib.request
 import wave
@@ -234,11 +237,24 @@ async def _cdp_render_loop(
     audio_file: Path | None = None,
     crf: int = 21,
     qc_dir: Path | None = None,
-    jpeg_quality: int = 88,
+    jpeg_quality: int = 96,
+    cache_dir: Path | None = None,
 ) -> dict[str, Any]:
     browser = find_browser()
+    reused = 0
+    if cache_dir:
+        # Content fingerprint changes with composition, runtime, fonts or render settings.
+        stamp = hashlib.sha256(json.dumps([width, height, fps, duration_s, aspect, sync_config,
+            jpeg_quality, browser, Path(browser).stat().st_mtime_ns], sort_keys=True).encode())
+        assets = Path(__file__).resolve().parents[2] / "assets"
+        for source in [Path(__file__), html_path, *sorted(assets.rglob("*"))]:
+            if source.is_file():
+                stamp.update(str(source).encode())
+                stamp.update(source.read_bytes())
+        cache_dir = cache_dir / stamp.hexdigest()[:24]
+        cache_dir.mkdir(parents=True, exist_ok=True)
     port = _free_port()
-    tmp_profile = Path(tempfile.mkdtemp(prefix="ar_isp_cdp_"))
+    tmp_profile = Path(tempfile.mkdtemp(prefix="ar_iso_cdp_"))
     base_url = html_path.resolve().as_uri()
     url = f"{base_url}?w={width}&h={height}&aspect={aspect}&duration={duration_s:.3f}"
 
@@ -249,7 +265,6 @@ async def _cdp_render_loop(
         f"--user-data-dir={tmp_profile}",
         f"--window-size={width},{height}",
         "--hide-scrollbars",
-        "--disable-gpu-sandbox",
         "--no-first-run",
         "--no-default-browser-check",
         "--disable-background-networking",
@@ -298,7 +313,7 @@ async def _cdp_render_loop(
             "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
             "-i", str(audio_file),
             "-i", str(temp_wav),
-            "-filter_complex", "[2:a]volume=0.22[bed];[1:a][bed]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
+            "-filter_complex", "[2:a]volume=0.22[bed];[1:a][bed]amix=inputs=2:duration=longest:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
             "-map", "0:v", "-map", "[aout]",
             "-vf", f"scale={width}:{height},format=yuv420p",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf),
@@ -350,7 +365,7 @@ async def _cdp_render_loop(
             if sync_config:
                 cfg_json = json.dumps({**sync_config, "width": width, "height": height, "aspect": aspect}, ensure_ascii=False)
                 await send(ws, "Page.addScriptToEvaluateOnNewDocument", {
-                    "source": f"window.__AR_ISP_CONFIG__ = {cfg_json};"
+                    "source": f"window.__AR_ISO_CONFIG__ = {cfg_json};"
                 })
             await send(ws, "Page.navigate", {"url": url})
             await asyncio.sleep(0.55)
@@ -366,30 +381,51 @@ async def _cdp_render_loop(
             else:
                 raise RuntimeError(f"Timeline window.__timelines['{comp_id}'] not registered.")
 
-            qc_indices = {int(total_frames * f) for f in (0.14, 0.46, 0.80)} if qc_dir else set()
+            scenes = (sync_config or {}).get("scenes", [])
+            qc_indices = {min(total_frames-1, int(fps * (scene["start"] + scene["duration"] * f)))
+                          for scene in scenes for f in (0.56, 0.88)} if scenes else {int(total_frames * f) for f in (0.2, 0.55, 0.9)}
+            if qc_dir:
+                qc_indices.add(total_frames-1)
             if qc_dir:
                 qc_dir.mkdir(parents=True, exist_ok=True)
 
+            render_start = time.monotonic()
             for fi in range(total_frames):
+                if fi % max(1, fps * 2) == 0:
+                    eta = round((time.monotonic()-render_start)*(total_frames-fi)/fi) if fi else "?"
+                    print(f"Rendering {fi}/{total_frames} ({fi/total_frames:.0%}) ETA {eta}s", file=sys.stderr, flush=True)
                 t_sec = fi / fps
-                await send(ws, "Runtime.evaluate", {
+                result = await send(ws, "Runtime.evaluate", {
                     "expression": (
                         f"(function(){{"
                         f" const tl = window.__timelines['{comp_id}'];"
                         f" if(tl) tl.seek({t_sec:.5f}, false);"
-                        f" if(window.__arispRenderCaption) window.__arispRenderCaption({t_sec:.5f});"
+                        f" if(window.__arisoRenderCaption) window.__arisoRenderCaption({t_sec:.5f});"
                         f" return true; }})()"
                     ),
                     "returnByValue": True,
                 })
-                shot = await send(ws, "Page.captureScreenshot", {"format": "jpeg", "quality": jpeg_quality})
-                jpg_bytes = base64.b64decode(shot["data"])
+                if "exceptionDetails" in result:
+                    raise RuntimeError(str(result["exceptionDetails"]))
+                cached = cache_dir / f"{fi:07}.jpg" if cache_dir else None
+                if cached and cached.is_file():
+                    jpg_bytes = cached.read_bytes()
+                    reused += 1
+                else:
+                    shot = await send(ws, "Page.captureScreenshot", {"format": "jpeg", "quality": jpeg_quality})
+                    jpg_bytes = base64.b64decode(shot["data"])
+                    if cached:
+                        temp = cached.with_suffix(".tmp")
+                        temp.write_bytes(jpg_bytes)
+                        temp.replace(cached)
                 ff_proc.stdin.write(jpg_bytes)
 
-                if fi in qc_indices and qc_dir:
+                if (fi in qc_indices or fi == 0) and qc_dir:
                     qc_path = qc_dir / f"{output_mp4.stem}_f{fi:04d}.jpg"
                     qc_path.write_bytes(jpg_bytes)
                     saved_qc.append(str(qc_path))
+                    if fi == 0:
+                        continue  # Opening transitions can start outside the frame
                     # Lightweight DOM overflow check on visible text elements
                     chk = await send(ws, "Runtime.evaluate", {
                         "expression": (
@@ -433,6 +469,7 @@ async def _cdp_render_loop(
         "aspect": aspect,
         "fps": fps,
         "frames": total_frames,
+        "cached_frames_used": reused,
         "duration_s": round(duration_s, 3),
         "transitions": trans_events,
         "qc_frames": saved_qc,
@@ -452,6 +489,7 @@ def render_html_video(
     audio_file: str | Path | None = None,
     crf: int = 21,
     qc_dir: str | Path | None = None,
+    cache_dir: Path | None = None,
 ) -> dict[str, Any]:
     hp = Path(html_path)
     info = validate_contract(hp)
@@ -472,6 +510,7 @@ def render_html_video(
             sync_config=sync_config,
             audio_file=Path(audio_file) if audio_file else None,
             crf=crf,
+            cache_dir=cache_dir,
             qc_dir=Path(qc_dir) if qc_dir else None,
         )
     )

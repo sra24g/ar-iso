@@ -1,12 +1,15 @@
-"""AR-ISP Honest Reference Video Style Analyzer.
+"""AR-ISO Honest Reference Video Style Analyzer.
 
 Analyzes local video files (via FFprobe/FFmpeg/OpenCV) or YouTube metadata (via yt-dlp)
-and converts observations into an AR-ISP 2D motion-graphics production spec.
+and converts observations into an AR-ISO 2D motion-graphics production spec.
 Never fabricates visual contents when only title/metadata is accessible.
 """
 from __future__ import annotations
 
 import json
+import re
+import shutil
+from statistics import median
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -26,34 +29,46 @@ def analyze_reference(source: str, output_json: Path | None = None) -> dict[str,
     p = Path(source)
     if p.exists() and p.is_file():
         spec["source_type"] = "local_video"
-        spec["full_visual_access"] = True
         probe = subprocess.run(
             [
                 "ffprobe", "-v", "error",
-                "-show_entries", "format=duration:stream=width,height,r_frame_rate,codec_name",
+                "-show_entries", "format=duration:stream=codec_type,width,height,r_frame_rate,codec_name",
                 "-of", "json", str(p),
             ],
-            capture_output=True, text=True, check=False,
+            capture_output=True, text=True, errors="replace", check=False,
         )
+        dur = 0.0
         if probe.returncode == 0 and probe.stdout.strip():
             data = json.loads(probe.stdout)
             spec["metadata"] = data
-            dur = float(data.get("format", {}).get("duration", 0.0))
+            dur = float(data.get("format", {}).get("duration") or 0.0)
             spec["editing_rhythm"]["duration_s"] = round(dur, 2)
         # Estimate scene cuts safely with ffmpeg scene filter
         sc = subprocess.run(
-            ["ffmpeg", "-i", str(p), "-vf", "select='gt(scene,0.32)',showinfo", "-f", "null", "-"],
-            capture_output=True, text=True, check=False,
+            ["ffmpeg", "-nostdin", "-hide_banner", "-v", "info", "-i", str(p), "-map", "0:v:0", "-an", "-vf", "select='gt(scene,0.32)',showinfo", "-f", "null", "-"],
+            capture_output=True, text=True, errors="replace", check=False,
         )
-        cuts = sc.stderr.count("pts_time:")
-        spec["editing_rhythm"]["detected_scene_cuts"] = cuts
-        spec["notes"].append("Analyzed local video metadata and scene-cut rhythm directly. Recreate with original assets only.")
-    elif source.startswith("http"):
+        if sc.returncode == 0 and dur > 0:
+            spec["full_visual_access"] = True
+            cuts = sorted({round(float(t), 3) for t in re.findall(r"pts_time:\s*([0-9.eE+-]+)", sc.stderr)
+                           if 0 < float(t) < dur})
+            edges = [0.0, *cuts, dur]
+            lengths = [round(end - start, 3) for start, end in zip(edges, edges[1:])]
+            spec["editing_rhythm"].update(detected_scene_cuts=len(cuts),
+                candidate_cut_times_s=cuts, estimated_shot_lengths_s=lengths,
+                estimated_median_shot_s=round(median(lengths), 3))
+            spec["notes"].append("Local video decoded. Threshold 0.32 estimates hard cuts only. Inspect frames, motion and audio separately before writing styles.md.")
+        else:
+            spec["notes"].append("Video decode or duration probe failed. Supply a readable video file.")
+    elif source.startswith(("https://", "http://")) and not shutil.which("yt-dlp"):
+        spec["source_type"] = "remote_url_metadata_only"
+        spec["notes"].append("No metadata reader available. Use a video-capable tool or request an upload.")
+    elif source.startswith(("https://", "http://")):
         spec["source_type"] = "remote_url_metadata_only"
         spec["full_visual_access"] = False
         r = subprocess.run(
-            ["yt-dlp", "--dump-single-json", "--skip-download", source],
-            capture_output=True, text=True, check=False,
+            ["yt-dlp", "--no-playlist", "--dump-single-json", "--skip-download", source],
+            capture_output=True, text=True, errors="replace", check=False,
         )
         if r.returncode == 0 and r.stdout.strip():
             meta = json.loads(r.stdout)
@@ -73,8 +88,8 @@ def analyze_reference(source: str, output_json: Path | None = None) -> dict[str,
             else:
                 spec["recommended_mode"] = "saas-ui"
         spec["notes"].append(
-            "Only metadata was retrieved (not full frame-by-frame video content). "
-            "Supply a local video file or keyframes for exact cut-rhythm and color analysis."
+            "This URL check cannot inspect video frames or audio. "
+            "Inspect the actual video with a video-capable tool or request an upload."
         )
     else:
         spec["notes"].append("Reference not found locally and not a valid URL.")
@@ -87,7 +102,7 @@ def analyze_reference(source: str, output_json: Path | None = None) -> dict[str,
 
 if __name__ == "__main__":
     import argparse
-    p = argparse.ArgumentParser(description="AR-ISP Reference Video Style Analyzer")
+    p = argparse.ArgumentParser(description="AR-ISO Reference Video Style Analyzer")
     p.add_argument("source", help="Local video file path or remote URL")
     p.add_argument("--out", default=None, help="Optional JSON output path")
     args = p.parse_args()

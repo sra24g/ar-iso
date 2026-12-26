@@ -72,21 +72,21 @@
     </div></div></div>
 
     <div class="clip" id="n4" data-start="13.2" data-duration="4.0"><div class="cam" id="nc4"><div class="safe" style="align-items:center;text-align:center;">
-      <div class="tag" style="align-self:center;">AR-ISP DARK TECH</div>
+      <div class="tag" style="align-self:center;">AR-ISO DARK TECH</div>
       <h1 style="margin-top:20px;">Explore How<br/><span style="color:#a78bfa;">Intelligence Scales</span></h1>
     </div></div></div>
   </div>
-  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../../assets/vendor/ariso_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const sc = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const sc = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
-    tl.to("#grid", { x: -56, y: -56, duration: ARISP.duration, ease: "none" }, 0);
+    tl.to("#grid", { x: -56, y: -56, duration: ARISO.duration, ease: "none" }, 0);
     sc.forEach((s, i) => {
-      ARISP.sceneIn(tl, `#n${i}`, s.start, s.transition, 0.48);
-      ARISP.cameraPush(tl, `#nc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
-      if (i < sc.length - 1) ARISP.sceneOut(tl, `#n${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
+      ARISO.sceneIn(tl, `#n${i}`, s.start, s.transition, 0.48);
+      ARISO.cameraPush(tl, `#nc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISO.sceneOut(tl, `#n${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
     });
     tl.to(".p1", { x: 760, y: 115, duration: 1.4, repeat: 2, ease: "power1.inOut" }, sc[1].start)
       .to(".p2", { x: 760, y: 0, duration: 1.3, repeat: 2, ease: "power1.inOut" }, sc[1].start + 0.2)

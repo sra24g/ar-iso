@@ -1,4 +1,4 @@
-"""AR-ISP Self-Diagnosis Engine."""
+"""AR-ISO Self-Diagnosis Engine."""
 from __future__ import annotations
 
 import datetime as dt

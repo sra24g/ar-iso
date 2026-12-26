@@ -1,4 +1,4 @@
-"""AR-ISP v2.0 Lightweight Backend & Command Dashboard Server (2D Motion Graphics Architecture)."""
+"""AR-ISO v2.0 Lightweight Backend & Command Dashboard Server (2D Motion Graphics Architecture)."""
 from __future__ import annotations
 
 import json
@@ -33,9 +33,9 @@ def build_status_payload() -> dict:
     disk_free = round(disk.free / (1024 ** 3), 2)
     hw_status = "OK" if (ram_free > 1.5 and disk_free > 5.0) else "CAUTION"
 
-    skill_ok = (ROOT / ".agents" / "skills" / "ar-isp" / "SKILL.md").exists()
+    skill_ok = (ROOT / ".agents" / "skills" / "ar-iso" / "SKILL.md").exists()
     cs_ok = (Path.home() / ".gemini" / "config" / "plugins" / "cs" / "skills" / "cs" / "SKILL.md").exists()
-    colab_ok = (ROOT / "colab" / "ar_isp_motion_graphics.ipynb").exists()
+    colab_ok = (ROOT / "colab" / "ar_iso_motion_graphics.ipynb").exists()
     hf_runner_ok = (ROOT / "engines" / "hyperframes" / "render_html_video.py").exists()
     hind_ok = (ROOT / "assets" / "fonts" / "HindSiliguri-Bold.ttf").exists()
     noto_ok = (ROOT / "assets" / "fonts" / "NotoSansBengali.ttf").exists()
@@ -74,7 +74,7 @@ def build_status_payload() -> dict:
     ]
 
     return {
-        "architecture": "AR-ISP v2.0 · 2D Motion Graphics (HyperFrames + Remotion + FFmpeg)",
+        "architecture": "AR-ISO v2.0 · 2D Motion Graphics (HyperFrames + Remotion + FFmpeg)",
         "hardware": {
             "status": hw_status,
             "cpu_percent": cpu_pct,
@@ -97,7 +97,7 @@ def build_status_payload() -> dict:
     }
 
 
-class ARISPHandler(SimpleHTTPRequestHandler):
+class ARISOHandler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = unquote(parsed.path)
@@ -161,8 +161,8 @@ class ARISPHandler(SimpleHTTPRequestHandler):
 
 def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8787
-    server = ThreadingHTTPServer(("127.0.0.1", port), ARISPHandler)
-    print(f"AR-ISP v2.0 Dashboard running at http://127.0.0.1:{port}/")
+    server = ThreadingHTTPServer(("127.0.0.1", port), ARISOHandler)
+    print(f"AR-ISO v2.0 Dashboard running at http://127.0.0.1:{port}/")
     server.serve_forever()
 
 

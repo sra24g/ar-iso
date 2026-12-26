@@ -1,6 +1,6 @@
 # Workflow: Reference Video Style Analysis
 
-Convert a local reference video or remote YouTube URL into an original AR-ISP 2D motion-graphics specification without copying copyrighted assets, characters, footage, or music.
+Convert a local reference video or remote YouTube URL into an original AR-ISO 2D motion-graphics specification without copying copyrighted assets, characters, footage, or music.
 
 ## Command
 
@@ -25,9 +25,9 @@ python core/reference_analyzer.py "https://www.youtube.com/watch?v=VIDEO_ID" --o
    - Title, channel, duration, and description excerpt via `yt-dlp --dump-single-json --skip-download`.
    - Never claims to have inspected video frames or audio when only metadata is retrieved.
 
-## Mapping to AR-ISP Production Modes
+## Mapping to AR-ISO Production Modes
 
-| Detected Style Cue | AR-ISP Mode | Suggested Transitions |
+| Detected Style Cue | AR-ISO Mode | Suggested Transitions |
 | --- | --- | --- |
 | SaaS, product launch, UI cards, dashboard | `saas-ui` | `slide` + `wipe` |
 | AI, tech, cyber, neural, dark HUD | `dark-tech` | `zoom` + `wipe` |
@@ -37,5 +37,5 @@ python core/reference_analyzer.py "https://www.youtube.com/watch?v=VIDEO_ID" --o
 ## Safety & Originality Rules
 
 - Do not reuse copyrighted characters, logos, music, or footage directly.
-- Rebuild high-level pacing, palette mood, typography hierarchy, and transition grammar with original AR-ISP templates.
+- Rebuild high-level pacing, palette mood, typography hierarchy, and transition grammar with original AR-ISO templates.
 - Verify font shaping for Bangla before finalizing (`Hind Siliguri` / `Noto Sans Bengali` via Chromium HarfBuzz).

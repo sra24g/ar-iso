@@ -1,4 +1,4 @@
-# AR-ISP v3.0.1 — Reference Short-Form Style Library
+# AR-ISO v3.0.1 — Reference Short-Form Style Library
 
 Measured directly from 6 reference YouTube Shorts (full video frames + audio + FFprobe + FFmpeg `ebur128` + OpenCV motion energy + K-means color extraction) on 2026-12-23.
 
@@ -10,7 +10,7 @@ Measured directly from 6 reference YouTube Shorts (full video frames + audio + F
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- |
 | 1 | `dark_editorial_listicle` | `720×1280 @ 29.97` | 84.9s | 1 | 42.5s | -16.5 | 2.4 LU | 4.86 / 12.86 | 29.6% | `#0a0a0a`, `#f4f1ec`, `#ec552c`, `#458c6a`, `#f8d132` |
 | 2 | `cream_neobrutalist` | `720×1280 @ 30` | 97.8s | 15 | 6.1s | -15.9 | 3.7 LU | 9.30 / 20.87 | 3.1% | `#fef2df`, `#271911`, `#e5d9c1`, `#e67b2f`, `#2d6d68` |
-| 3 | `split_diagram_explainer` | `720×1280 @ 30` | 89.2s | 1 | 44.6s | -14.0 | 2.4 LU | 14.83 / 21.87 | 1.7% | `#030303`, `#d2c4b2`, `#282930`, `#b3a595` *(glows removed in AR-ISP)* |
+| 3 | `split_diagram_explainer` | `720×1280 @ 30` | 89.2s | 1 | 44.6s | -14.0 | 2.4 LU | 14.83 / 21.87 | 1.7% | `#030303`, `#d2c4b2`, `#282930`, `#b3a595` *(glows removed in AR-ISO)* |
 | 4 | `soft_glass_explainer` | `720×1280 @ 30` | 71.5s | 1 | 35.8s | -12.8 | 3.6 LU | 4.11 / 6.97 | 1.4% | `#f1e9fb`, `#dfd2f7`, `#181723`, `#7f78bb`, `#ea9348` |
 | 5 | `deep_navy_browser` | `720×1280 @ 30` | 105.5s | 10 | 9.6s | -21.2 | 3.0 LU | 8.18 / 13.94 | **0.0%** | `#13192b`, `#070a15`, `#f3f5f8`, `#28457b`, `#8c7270` |
 | 6 | `keynote_ice_white` | `720×1280 @ 60` | 100.7s | 9 | 10.1s | -12.1 | 4.8 LU | 9.86 / 21.75 | 23.4% | `#f9fafb`, `#e0e7f9`, `#141311`, `#978b76`, `#2a3eb0` |

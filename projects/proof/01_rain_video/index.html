@@ -97,24 +97,24 @@
       </div>
     </div>
   </div>
-  <script src="../../../assets/vendor/arisp_runtime.js"></script>
-  <script src="../../../assets/vendor/arisp_anim_lib.js"></script>
+  <script src="../../../assets/vendor/ariso_runtime.js"></script>
+  <script src="../../../assets/vendor/ariso_anim_lib.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const sc = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const sc = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
 
     // Seeded deterministic particles (vapor + raindrops)
-    const vap0 = ARISPLib.spawnParticles(document.getElementById("s0-detail"), { seed: 11, count: 16, color: "#f5efe2", x: 160, width: 920, y: 430, r: 9 });
-    const vap1 = ARISPLib.spawnParticles(document.getElementById("s1-detail"), { seed: 22, count: 18, color: "#f5efe2", x: 200, width: 880, y: 440, r: 8 });
-    const wind2 = ARISPLib.spawnParticles(document.getElementById("s2-detail"), { seed: 33, count: 14, color: "#f5efe2", x: 260, width: 760, y: 240, r: 7 });
-    const drops = ARISPLib.spawnParticles(document.getElementById("s3-detail"), { seed: 44, count: 26, color: "#1d2d44", x: 420, width: 440, y: 265, r: 7, shape: "drop" });
+    const vap0 = ARISOLib.spawnParticles(document.getElementById("s0-detail"), { seed: 11, count: 16, color: "#f5efe2", x: 160, width: 920, y: 430, r: 9 });
+    const vap1 = ARISOLib.spawnParticles(document.getElementById("s1-detail"), { seed: 22, count: 18, color: "#f5efe2", x: 200, width: 880, y: 440, r: 8 });
+    const wind2 = ARISOLib.spawnParticles(document.getElementById("s2-detail"), { seed: 33, count: 14, color: "#f5efe2", x: 260, width: 760, y: 240, r: 7 });
+    const drops = ARISOLib.spawnParticles(document.getElementById("s3-detail"), { seed: 44, count: 26, color: "#1d2d44", x: 420, width: 440, y: 265, r: 7, shape: "drop" });
 
     sc.forEach((s, i) => {
-      ARISP.sceneIn(tl, `#r${i}`, s.start, s.transition, 0.45);
-      ARISP.cameraPush(tl, `#rc${i}`, s.start, s.end + 0.25, { z0: 1.0, z1: 1.08 });
-      if (i < sc.length - 1) ARISP.sceneOut(tl, `#r${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.30);
+      ARISO.sceneIn(tl, `#r${i}`, s.start, s.transition, 0.45);
+      ARISO.cameraPush(tl, `#rc${i}`, s.start, s.end + 0.25, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISO.sceneOut(tl, `#r${i}`, sc[i+1].start + 0.22, sc[i+1].transition, 0.30);
     });
 
     // Scene 1: sun pulse + ocean waves + rising vapor
@@ -124,15 +124,15 @@
       .to(vap0, { y: -220, opacity: 0.1, duration: 1.8, stagger: { each: 0.1, repeat: 2 }, ease: "sine.out" }, 0.2);
 
     // Scene 2: pathDraw vapor ribbons + rising droplets
-    ARISPLib.pathDraw(tl, ".vap-path", sc[1].start + 0.2, 1.3);
+    ARISOLib.pathDraw(tl, ".vap-path", sc[1].start + 0.2, 1.3);
     tl.to(vap1, { y: -260, opacity: 0.2, duration: 1.5, stagger: { each: 0.08, repeat: 2 }, ease: "power1.out" }, sc[1].start + 0.15);
 
     // Scene 3: morphing cloud swells & darkens
-    ARISPLib.morphShape(tl, "#morph-cloud", sc[2].start + 0.25, 1.18, 1.16, "#7e96a8", 1.8);
+    ARISOLib.morphShape(tl, "#morph-cloud", sc[2].start + 0.25, 1.18, 1.16, "#7e96a8", 1.8);
     tl.to(wind2, { x: 140, opacity: 0.15, duration: 1.6, stagger: { each: 0.1, repeat: 1 }, ease: "sine.inOut" }, sc[2].start + 0.1);
 
     // Scene 4: falling raindrops + cycle arrows
-    ARISPLib.pathDraw(tl, ".loop-arrow", sc[3].start + 0.2, 1.2);
+    ARISOLib.pathDraw(tl, ".loop-arrow", sc[3].start + 0.2, 1.2);
     tl.to("#heavy-cloud", { x: 24, duration: 1.4, yoyo: true, repeat: 2, ease: "sine.inOut" }, sc[3].start)
       .to(drops, { y: 290, duration: 0.72, stagger: { each: 0.06, repeat: 6 }, ease: "power1.in" }, sc[3].start + 0.1);
 

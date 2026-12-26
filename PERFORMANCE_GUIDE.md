@@ -1,4 +1,4 @@
-# AR-ISP PC Performance Protection Guide
+# AR-ISO PC Performance Protection Guide
 
 Hardware profile: **Intel Core i3-5005U (2C/4T) · 12 GB DDR3 RAM · Intel HD Graphics 5500 · ~15 GB Free Disk**
 
@@ -17,4 +17,4 @@ Hardware profile: **Intel Core i3-5005U (2C/4T) · 12 GB DDR3 RAM · Intel HD Gr
 - Keep at most **1 WebGL browser tab** open while previewing.
 - Close heavy background tabs if `system_health.py` reports free RAM `< 1.5 GB`.
 - Do not modify registry settings, disable Windows Defender, or run stress tests.
-- Archive old exports to Google Drive (`MyDrive/ar-isp/final_ads/`) when free disk drops below `5 GB`.
+- Archive old exports to Google Drive (`MyDrive/ar-iso/final_ads/`) when free disk drops below `5 GB`.

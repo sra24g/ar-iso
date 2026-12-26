@@ -72,16 +72,16 @@
       <div class="price-tag" style="background:#f59e0b;color:#2a0d0b;border-radius:999px;padding:18px 42px;">Sample Demo Only</div>
     </div></div></div>
   </div>
-  <script src="../../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../../assets/vendor/ariso_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const sc = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const sc = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
     sc.forEach((s, i) => {
-      ARISP.sceneIn(tl, `#f${i}`, s.start, s.transition, 0.48);
-      ARISP.cameraPush(tl, `#fc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
-      if (i < sc.length - 1) ARISP.sceneOut(tl, `#f${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
+      ARISO.sceneIn(tl, `#f${i}`, s.start, s.transition, 0.48);
+      ARISO.cameraPush(tl, `#fc${i}`, s.start, s.end + 0.3, { z0: 1.0, z1: 1.08 });
+      if (i < sc.length - 1) ARISO.sceneOut(tl, `#f${i}`, sc[i+1].start + 0.25, sc[i+1].transition, 0.38);
     });
     tl.to(".steam", { y: -24, opacity: 0.2, duration: 0.85, stagger: 0.16, yoyo: true, repeat: 14, ease: "sine.inOut" }, 0);
     window.__timelines["sc06-food"] = tl;

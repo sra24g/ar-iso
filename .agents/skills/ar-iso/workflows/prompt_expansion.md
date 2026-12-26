@@ -8,6 +8,10 @@ Before writing any HTML/CSS/SVG/GSAP code for a short or vague prompt (e.g., `"r
 python core/prompt_expander.py "rain video" --out projects/my_video/plan.json
 ```
 
+## Script handoff
+
+Read [Script Writing Pro](../script_writing_pro.md) for the narrative pass. Use the generated script brief and replace preset sample copy with a reviewed script before generating audio. Keep the first-frame text separate from the narration. Script-only requests use the writing guide directly.
+
 ## Required Steps
 
 1. **Auto-detect:** topic, audience, language (`bn` / `en`), format (`reel`/`short` → `9:16`, default `16:9`), muted editorial palette, and TTS voice.

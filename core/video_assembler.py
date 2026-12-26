@@ -1,4 +1,4 @@
-"""AR-ISP FFmpeg Video Assembly & Export Preset Helper."""
+"""AR-ISO FFmpeg Video Assembly & Export Preset Helper."""
 from __future__ import annotations
 
 import json
@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PRESETS_PATH = ROOT / ".agents" / "skills" / "ar-isp" / "presets" / "export_presets.json"
+PRESETS_PATH = ROOT / ".agents" / "skills" / "ar-iso" / "presets" / "export_presets.json"
 
 
 def load_presets() -> dict:

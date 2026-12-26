@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AR-ISP v2.2 Mode C — 2D Vector Cartoon Documentary</title>
+  <title>AR-ISO v3.0.1 Mode C — 2D Vector Cartoon Documentary</title>
   <script src="../../assets/vendor/gsap.min.js"></script>
   <style>
     :root { --paper: #efe6d5; --ink: #1e2430; --crimson: #a8322d; --gold: #e5b84b; }
@@ -53,7 +53,7 @@
 </head>
 <body>
   <div id="stage" data-composition-id="vector-doc-demo" data-duration="10.9">
-    <div class="bg-grain" id="vd-grain"></div>
+    <div class="bg-grain" id="vd-grain" data-layer="bg"></div>
     <div class="bg-circle" id="vd-ring1" style="width:420px;height:420px;top:-120px;right:-90px;"></div>
     <div class="bg-circle" id="vd-ring2" style="width:280px;height:280px;bottom:80px;left:-90px;"></div>
 
@@ -63,11 +63,11 @@
         <div class="safe">
           <div class="vd-row">
             <div style="flex:1.25;">
-              <div class="kicker vd1">MODE C · VECTOR DOCUMENTARY</div>
+              <div class="kicker vd1" data-layer="detail">CREATIVE CODE</div>
               <h1 class="vd-title vd1-words">The Untold Story of <span style="color:#e5b84b;">Creative Code</span></h1>
               <p class="vd-sub vd1">Flat-shaded vector characters, archival documents, and animated highlights for documentary storytelling.</p>
             </div>
-            <svg id="narrator" viewBox="0 0 350 440">
+            <svg id="narrator" data-layer="subject" viewBox="0 0 350 440">
               <path d="M 85 245 Q 160 220 235 245 L 260 440 L 60 440 Z" fill="#a8322d"/>
               <path d="M 135 240 L 160 320 L 185 240 Z" fill="#efe6d5"/>
               <polygon points="154,252 166,252 169,310 160,322 151,310" fill="#1e2430"/>
@@ -97,9 +97,9 @@
     <div class="clip" id="vd-c2" data-start="3.6" data-duration="4.0" data-transition="wipe">
       <div class="cam" id="vd-cam2">
         <div class="safe" style="align-items:center;justify-content:center;">
-          <div class="doc-card" id="doc">
+          <div class="doc-card" id="doc" data-layer="subject">
             <div style="font-family:'Segoe UI',sans-serif;font-size:18px;font-weight:800;letter-spacing:0.14em;color:#a8322d;margin-bottom:14px;">ARCHIVAL BRIEF · CASE #042</div>
-            <div class="doc-h">In 2026, small studios replaced giant pipelines with <span class="hl-wrap"><span class="hl-bg" id="hl1"></span>code-driven animation</span>.</div>
+            <svg class="process-mark" aria-hidden="true" viewBox="0 0 200 80" style="width:160px;max-width:80%;flex:none;display:block;margin:12px auto" fill="none" stroke="#954a2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8H188V72H12ZM12 20H188M12 60H188M69 20V60M131 20V60"/><circle cx="40" cy="49" r="6"/><circle cx="100" cy="40" r="9"/><circle cx="160" cy="35" r="12"/></svg><div class="doc-h">A few lines of code can move an entire scene with <span class="hl-wrap"><span class="hl-bg" id="hl1" data-layer="detail"></span>code-driven animation</span>.</div>
             <p class="doc-p">Every camera push, highlight sweep, and narrator beat runs deterministically inside clean timelines.</p>
           </div>
         </div>
@@ -110,8 +110,9 @@
     <div class="clip" id="vd-c3" data-start="7.2" data-duration="4.0" data-transition="zoom">
       <div class="cam" id="vd-cam3">
         <div class="safe" style="align-items:center;text-align:center;justify-content:center;">
-          <div class="kicker vd3">DOCUMENTARY ENGINE READY</div>
+          <div class="kicker vd3" data-layer="detail">DOCUMENTARY ENGINE READY</div>
           <h2 class="vd-title vd3-words" style="max-width:920px;">Every Frame Tells a <span style="color:#e5b84b;">Story</span></h2>
+          <svg class="result-mark" data-layer="subject" aria-hidden="true" viewBox="0 0 200 80" style="width:210px;max-width:80%;flex:none;display:block;margin:12px auto" fill="none" stroke="#ddaf50" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8H188V72H12ZM12 20H188M12 60H188M69 20V60M131 20V60"/><circle cx="40" cy="49" r="6"/><circle cx="100" cy="40" r="9"/><circle cx="160" cy="35" r="12"/></svg>
         </div>
       </div>
     </div>
@@ -119,43 +120,50 @@
     <div class="vignette"></div>
   </div>
 
-  <script src="../../assets/vendor/arisp_runtime.js"></script>
+  <script src="../../assets/vendor/ariso_runtime.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    ARISP.setupAutoSubtitles();
-    const [sc0, sc1, sc2] = ARISP.scenes;
+    ARISO.setupAutoSubtitles();
+    const [sc0, sc1, sc2] = ARISO.scenes;
     const tl = gsap.timeline({ paused: true });
 
-    tl.to("#vd-grain", { x: -38, y: -26, duration: ARISP.duration, ease: "none" }, 0)
-      .to("#vd-ring1", { scale: 1.18, x: -24, y: 24, duration: ARISP.duration, ease: "sine.inOut" }, 0)
-      .to("#vd-ring2", { scale: 1.22, x: 30, y: -20, duration: ARISP.duration, ease: "sine.inOut" }, 0);
+    tl.to("#vd-grain", { x: -38, y: -26, duration: ARISO.duration, ease: "none" }, 0)
+      .to("#vd-ring1", { scale: 1.18, x: -24, y: 24, duration: ARISO.duration, ease: "sine.inOut" }, 0)
+      .to("#vd-ring2", { scale: 1.22, x: 30, y: -20, duration: ARISO.duration, ease: "sine.inOut" }, 0);
 
     // Character blinking every ~3.3s + subtle head tilt/nod + hand gestures
-    ARISP.scheduleBlinks(tl, ".eye", "160 140");
+    ARISO.scheduleBlinks(tl, ".eye", "160 140");
     tl.to("#char-head", { rotation: 3.5, svgOrigin: "160 198", duration: 1.2, yoyo: true, repeat: 8, ease: "sine.inOut" }, 0);
 
-    const w1 = ARISP.splitWordsInNode(document.querySelector(".vd1-words"));
-    ARISP.sceneIn(tl, "#vd-c1", sc0.start, "none");
-    ARISP.cameraPush(tl, "#vd-cam1", sc0.start, sc0.end + 0.4, { z0: 1.0, z1: 1.08, x0: 0, x1: -8, y0: 0, y1: -6 });
+    const w1 = ARISO.splitWordsInNode(document.querySelector(".vd1-words"));
+    ARISO.sceneIn(tl, "#vd-c1", sc0.start, "none");
+    ARISO.cameraPush(tl, "#vd-cam1", sc0.start, sc0.end + 0.4, { z0: 1.0, z1: 1.08, x0: 0, x1: -8, y0: 0, y1: -6 });
     tl.from(".vd1", { opacity: 0, y: 24, duration: 0.48, stagger: 0.12, ease: "power3.out" }, sc0.start + 0.08)
       .from(w1, { opacity: 0, y: 26, scale: 0.9, duration: 0.42, stagger: 0.1, ease: "back.out(1.4)" }, sc0.start + 0.14)
       .from("#narrator", { opacity: 0, y: 48, duration: 0.65, ease: "back.out(1.2)" }, sc0.start + 0.2)
       .to("#arm-r", { rotation: 18, svgOrigin: "218 262", duration: 0.52, yoyo: true, repeat: 5, ease: "sine.inOut" }, sc0.start + 0.75);
-    ARISP.sceneOut(tl, "#vd-c1", sc1.start + 0.28, sc1.transition);
+    ARISO.sceneOut(tl, "#vd-c1", sc1.start + 0.28, sc1.transition);
 
-    ARISP.sceneIn(tl, "#vd-c2", sc1.start, sc1.transition, 0.50);
-    ARISP.cameraPush(tl, "#vd-cam2", sc1.start, sc1.end + 0.4, { z0: 1.0, z1: 1.08, x0: -5, x1: 5, y0: 4, y1: -6 });
+    ARISO.sceneIn(tl, "#vd-c2", sc1.start, sc1.transition, 0.50);
+    ARISO.cameraPush(tl, "#vd-cam2", sc1.start, sc1.end + 0.4, { z0: 1.0, z1: 1.08, x0: -5, x1: 5, y0: 4, y1: -6 });
     tl.from("#doc", { opacity: 0, y: 42, rotation: -3.2, scale: 0.92, duration: 0.62, ease: "back.out(1.3)" }, sc1.start + 0.25)
       .from("#hl1", { scaleX: 0, duration: 0.9, ease: "power3.out" }, sc1.start + 0.95)
       .to("#doc", { rotation: -0.4, duration: 1.6, ease: "sine.inOut" }, sc1.start + 1.3);
-    ARISP.sceneOut(tl, "#vd-c2", sc2.start + 0.28, sc2.transition);
+    ARISO.sceneOut(tl, "#vd-c2", sc2.start + 0.28, sc2.transition);
 
-    const w3 = ARISP.splitWordsInNode(document.querySelector(".vd3-words"));
-    ARISP.sceneIn(tl, "#vd-c3", sc2.start, sc2.transition, 0.50);
-    ARISP.cameraPush(tl, "#vd-cam3", sc2.start, ARISP.duration, { z0: 1.0, z1: 1.08, x0: 0, x1: 0, y0: 4, y1: -6 });
+    const w3 = ARISO.splitWordsInNode(document.querySelector(".vd3-words"));
+    ARISO.sceneIn(tl, "#vd-c3", sc2.start, sc2.transition, 0.50);
+    ARISO.cameraPush(tl, "#vd-cam3", sc2.start, ARISO.duration, { z0: 1.0, z1: 1.08, x0: 0, x1: 0, y0: 4, y1: -6 });
     tl.from(".vd3", { opacity: 0, y: 22, duration: 0.48, ease: "power3.out" }, sc2.start + 0.24)
       .from(w3, { opacity: 0, y: 24, scale: 0.88, duration: 0.42, stagger: 0.1, ease: "back.out(1.4)" }, sc2.start + 0.34);
 
+    const marks = document.querySelectorAll(".process-mark");
+    if (marks.length) tl.from(marks, {scale:0.65, opacity:0, transformOrigin:"center", stagger:0.12, duration:0.42, ease:"back.out(1.4)"}, sc1.start+0.46);
+    tl.from(".result-mark", {opacity:0, y:16, duration:0.4, ease:"power2.out"}, sc2.start+0.32);
+    document.querySelectorAll(".result-mark path").forEach(path => {
+      const len = path.getTotalLength();
+      tl.fromTo(path, {strokeDasharray:len, strokeDashoffset:len}, {strokeDashoffset:0, duration:Math.min(1.2, sc2.duration*0.5), ease:"power2.inOut"}, sc2.start+0.44);
+    });
     window.__timelines["vector-doc-demo"] = tl;
   </script>
 </body>
